@@ -1,0 +1,18 @@
+{
+  "challenge_module": "ComparatorChallenges.ErdosHajnalWindow",
+  "solution_module": "Qvanta.Combinatorics.ErdosHajnalThreshold.Window",
+  "theorem_names": [
+    "window_lower_not_achievable"
+  ],
+  "definition_names": [
+    "subsetImage",
+    "coversAtThreshold",
+    "achievable"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}
