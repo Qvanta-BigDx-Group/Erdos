@@ -1,5 +1,72 @@
-# Object file
-*.o
+# ---------- Secrets: never commit ----------
+.env
+.env.*
+!.env.example
+*.env
+.envrc
+secrets/
+.secrets/
+*.secret
+*.secrets
+credentials*.json
+service-account*.json
+*-key.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.kdbx
+id_rsa*
+id_ed25519*
+id_ecdsa*
+.netrc
+.npmrc
+.pypirc
+.aws/
+.ssh/
+.gnupg/
+*.gpg
+*.asc
+.gitleaks-report*
 
-# Ada Library Information
-*.ali
+# ---------- OS and editors ----------
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# ---------- Lean build output and downloaded Mathlib ----------
+.lake/
+lake-packages/
+build/
+!preprints/*/build/
+
+# ---------- LaTeX build files (paper.pdf and overview.pdf are kept) ----------
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.nav
+*.snm
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+
+
+# ---------- Locally built SAT tools ----------
+preprints/*/verification/tools/

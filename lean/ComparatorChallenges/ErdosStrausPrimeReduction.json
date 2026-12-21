@@ -1,0 +1,17 @@
+{
+  "challenge_module": "ComparatorChallenges.ErdosStrausPrimeReduction",
+  "solution_module": "Qvanta.NumberTheory.ErdosStraus.ErdosStraus",
+  "theorem_names": [
+    "ErdosStraus.disproof_requires_prime_counterexample"
+  ],
+  "definition_names": [
+    "ErdosStraus",
+    "ErdosStrausConjecture"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Catalog of papers with a formalized main result. Paths are relative to lean/.
+version: "v0.4"
+
+project:
+  name: "Qvanta Group Erdős problems repository"
+  description: "Lean formalizations accompanying a mathematics manuscript collection on Erdős problems."
+  authors: ["Qvanta Group"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Structural reductions and parametric progress on the Erdős–Straus conjecture"
+    authors: ["Qvanta Group"]
+    id: ../preprints/Structural-reductions-and-parametric-progress-on-the-Erdos-Straus-conjecture-December-21-2026/paper.pdf
+    type: article
+
+  - title: "The Erdős–Hajnal threshold H(n)"
+    authors: ["Qvanta Group"]
+    id: ../preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/paper.pdf
+    type: article
+
+related_formalizations:
+  # Ordered by explicit imports in project Lean sources.
+  - id: https://github.com/leanprover-community/mathlib4
+    relationship: builds-on
+
+  - id: https://github.com/leanprover/lean4
+    relationship: builds-on
+
+  - id: https://github.com/google-deepmind/formal-conjectures
+    relationship: independent
+
+status:
+  scope: "Partial progress."
+  # Entries use source-qualified declaration names and the files containing them.
+  main_results:
+    - comparator_config: ComparatorChallenges/ErdosStrausPrimeReduction.json
+      declaration: ErdosStraus.disproof_requires_prime_counterexample
+      file: Qvanta/NumberTheory/ErdosStraus/ErdosStraus.lean
+
+    - comparator_config: ComparatorChallenges/ErdosStrausFamilies.json
+      declaration: ErdosStraus.erdosStraus_72t17
+      file: Qvanta/NumberTheory/ErdosStraus/ErdosStrausParametric.lean
+
+    - comparator_config: ComparatorChallenges/ErdosStrausFamilies.json
+      declaration: ErdosStraus.erdosStraus_120t41
+      file: Qvanta/NumberTheory/ErdosStraus/ErdosStrausParametric.lean
+
+    - comparator_config: ComparatorChallenges/ErdosStrausFamilies.json
+      declaration: ErdosStraus.erdosStraus_24t17
+      file: Qvanta/NumberTheory/ErdosStraus/ErdosStrausParametric.lean
+
+    - comparator_config: ComparatorChallenges/ErdosStrausFamilies.json
+      declaration: ErdosStraus.erdosStraus_168t97
+      file: Qvanta/NumberTheory/ErdosStraus/ErdosStrausParametric.lean
+
+    - comparator_config: ComparatorChallenges/ErdosStrausFamilies.json
+      declaration: ErdosStraus.erdosStraus_168t145
+      file: Qvanta/NumberTheory/ErdosStraus/ErdosStrausParametric.lean
+
+    - comparator_config: ComparatorChallenges/ErdosStrausFamilies.json
+      declaration: ErdosStraus.erdosStraus_56t17
+      file: Qvanta/NumberTheory/ErdosStraus/ErdosStrausParametric.lean
+
+    - comparator_config: ComparatorChallenges/ErdosHajnalPowerOfTwo.json
+      declaration: not_achievable_pow2_k
+      file: Qvanta/Combinatorics/ErdosHajnalThreshold/AlonBound.lean
+
+    - comparator_config: ComparatorChallenges/ErdosHajnalWindow.json
+      declaration: window_lower_not_achievable
+      file: Qvanta/Combinatorics/ErdosHajnalThreshold/Window.lean
+
+automation:
+  methods:
+    - method: agent
+
+review:
+  status: unchecked
+
+acknowledgements: >-
+  Thank you very much to the authors of Lean 4 and mathlib, as well as to the
+  authors of Lake, Comparator, lean4export, and related tools, and to the
+  contributors of Google DeepMind's Formal Conjectures for Lean statements of
+  Erdős problems.

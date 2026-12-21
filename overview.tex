@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=21mm,right=21mm,top=20mm,bottom=20mm,headheight=12pt,headsep=6mm,footskip=9mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{fancyhdr,lastpage,xcolor,ragged2e,needspace}
+\definecolor{muted}{gray}{0.38}
+\definecolor{linkink}{HTML}{275B59}
+\usepackage[unicode,colorlinks=true,linkcolor=linkink,urlcolor=linkink,pdfauthor={Qvanta Group},pdftitle={Qvanta Group Research Catalog},pdfsubject={2 result families in 2 manuscripts}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape Qvanta Group Research Catalog}
+\fancyhead[R]{\footnotesize\scshape Qvanta Group}
+\fancyfoot[L]{\footnotesize\color{muted}2 result families\enspace\textperiodcentered\enspace2 manuscripts}
+\fancyfoot[R]{\footnotesize\thepage\, /\,\pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\cataloguesection}[2]{%
+  \par\Needspace{10\baselineskip}\addvspace{12pt}%
+  \hypertarget{subject#2}{}\label{subject#2}%
+  \pdfbookmark[0]{#1}{section#2}%
+  {\fontsize{15}{18}\selectfont\bfseries #1\par}%
+  \nobreak\vspace{9pt}\nobreak
+}
+\newcommand{\resultentry}[4]{%
+  \par\noindent\begin{minipage}{\linewidth}%
+  \fontsize{10.5}{12.6}\selectfont\RaggedRight%
+  \hypertarget{result#1}{}%
+  {\bfseries\textcolor{muted}{#1.}\enspace #2.}\enspace #3\par%
+  \vspace{1.2pt}{\fontsize{8}{9.5}\selectfont\color{muted}#4\par}%
+  \end{minipage}\par\vspace{5pt}%
+}
+\begin{document}
+\thispagestyle{firstpage}
+{\small\scshape Mathematics\hfill Qvanta Group\par}
+\vspace{5pt}
+{\LARGE\bfseries Qvanta Group Research Catalog\par}
+\vspace{4pt}
+{\small 2 result families in 2 manuscripts\hfill December 21, 2026\par}
+\vspace{7pt}
+{\small An overview of the \href{https://github.com/Qvanta-BigDx-Group/Erdos/tree/main}{manuscript collection} on open problems from \href{https://www.erdosproblems.com/}{erdosproblems.com}. Results are grouped by subject; entry numbers follow the catalog order and do not indicate a ranking. PDF links follow each summary. Contact: \href{mailto:research@qvanta.io}{research@qvanta.io}\enspace\textperiodcentered\enspace\href{https://qvanta.io/research/math}{qvanta.io/research/math}.\par}
+\vspace{8pt}\hrule height 0.35pt\vspace{5pt}
+
+{\large\bfseries Contents\par}
+\vspace{7pt}
+\noindent\hyperlink{subject1}{Number theory}\nobreak\hfill\pageref*{subject1}\par\vspace{5pt}
+\noindent\hyperlink{subject2}{Combinatorics}\nobreak\hfill\pageref*{subject2}\par\vspace{5pt}
+
+\vspace{8pt}
+
+\cataloguesection{Number theory}{1}
+
+\resultentry{001}{The Erd\H{o}s--Straus conjecture (Erd\H{o}s problem \#242)}{Shows that any counterexample to $4/n=1/x+1/y+1/z$ must be a prime, and collects infinite parametric families of solutions, six of them newly formalized, with every identity and the prime reduction checked in Lean~4. Gives a short self-contained proof that the standard $(L,M)$ templates cannot cover Mordell's six hard residue classes modulo $840$, an elementary case of a classical theorem of Schinzel. Partial results toward the classical (not necessarily distinct) form; the problem remains open.}{\href{https://github.com/Qvanta-BigDx-Group/Erdos/blob/main/preprints/Structural-reductions-and-parametric-progress-on-the-Erdos-Straus-conjecture-December-21-2026/paper.pdf}{Structural reductions and parametric progress on the Erdős–Straus conjecture}}
+
+\cataloguesection{Combinatorics}{2}
+
+\resultentry{002}{The Erd\H{o}s--Hajnal threshold $H(n)$ (Erd\H{o}s problem \#624)}{Lean-checked lower bounds $\lceil\log_2 n\rceil\le H(n)\le n$ and $H(2^k)\ge k+1$ for $k\ge2$, and an extension of the $+1$ to a window just below each power of two. Exact values of $H(n)$ for $n\le 8$ by SAT with DRAT certificates, confirming earlier computations. A written disproof of the conjecture, $H(n)\le\log_2 n+O(1)$, by Howe, Huffman, Kohlmeyer and Kruer (2026, not yet refereed) has Lean formalizations; the bounds here are consistent with it.}{\href{https://github.com/Qvanta-BigDx-Group/Erdos/blob/main/preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/paper.pdf}{The Erdős–Hajnal threshold $H(n)$}}
+
+\end{document}
