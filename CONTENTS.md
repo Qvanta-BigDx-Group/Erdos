@@ -29,7 +29,7 @@ The Erdős–Straus conjecture asserts that every integer $`n\ge 2`$ admits a re
 <tbody><tr>
 <td>
 
-<a id="family-002"></a>**002. The Erdős–Hajnal threshold H(n) ([Erdős problem #624](https://www.erdosproblems.com/624)).** Lean-checked lower bounds for $`H(n)`$: $`\lceil\log_2 n\rceil\le H(n)\le n`$, $`H(2^k)\ge k+1`$ for $`k\ge 2`$, and an extension of the $`+1`$ to a window just below each power of two, which we have not found in the literature. Exact values of $`H(n)`$ for $`n\le 8`$ by SAT with DRAT certificates, confirming earlier computations. A written disproof of the conjecture, $`H(n)\le\log_2 n+O(1)`$, by Howe, Huffman, Kohlmeyer and Kruer (2026, not yet refereed) has Lean formalizations; the bounds here are consistent with it.
+<a id="family-002"></a>**002. The Erdős–Hajnal threshold H(n) ([Erdős problem #624](https://www.erdosproblems.com/624)).** Lean-checked lower bounds for $`H(n)`$: $`\lceil\log_2 n\rceil\le H(n)\le n`$, $`H(2^k)\ge k+1`$ for $`k\ge 4`$ (the cases $`k=2,3`$ follow from the SAT values below), and an extension of the $`+1`$ to a window just below each power of two, which we have not found in the literature. Exact values of $`H(n)`$ for $`n\le 8`$ by SAT with DRAT certificates, confirming earlier computations. A written disproof of the conjecture, $`H(n)\le\log_2 n+O(1)`$, by Howe, Huffman, Kohlmeyer and Kruer (2026, not yet refereed) has Lean formalizations; the bounds here are consistent with it.
 
 </td>
 </tr></tbody>
