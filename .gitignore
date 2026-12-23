@@ -70,3 +70,6 @@ venv/
 
 # ---------- Locally built SAT tools ----------
 preprints/*/verification/tools/
+
+# Privacy and secrets hygiene (workspace cleanup)
+.wrangler/
