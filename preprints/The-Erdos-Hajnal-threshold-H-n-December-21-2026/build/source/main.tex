@@ -34,7 +34,7 @@
 \allowdisplaybreaks[2]
 \title{The Erd\H{o}s--Hajnal threshold $H(n)$}
 \author{Qvanta Group\thanks{\href{mailto:research@qvanta.io}{research@qvanta.io}, \url{https://qvanta.io/research/math}}}
-\date{December 21, 2026}
+\date{December 21, 2026; revised December 25, 2026}
 \begin{document}
 \maketitle
 
@@ -456,7 +456,7 @@ $\lceil\log_2 n\rceil\leq H(n)\leq n$ & proved &
 Props.~\ref{prop:trivial}, \ref{prop:upper-trivial} \\
 $\lceil\log_2 n\rceil$ sharp for some $n$ & proved &
 $H(5)=H(6)=3$; Table~\ref{tab:small-H} \\
-$H(n)=\lceil\log_2 n\rceil+1$ for some $n$ & proved (SAT) &
+$H(n)=\lceil\log_2 n\rceil+1$ for some $n$ & proved (Lean for $n=4$; SAT for $n=7,8$) &
 $n\in\{4,7,8\}$; Table~\ref{tab:small-H} \\
 $H(n)$ non-decreasing in $n$ & known~\cite{herong624,EPaday624} & Prop.~\ref{prop:monotone-n} \\
 $H(n_1+n_2)$, $H(n_1 n_2)$ laws & open & --- \\
@@ -1651,7 +1651,7 @@ We follow the problem statement and attributions on~\cite{EP624}.
 
 \subsection{Lean formalisation}\label{sec:lean}
 
-The Lean~4 development (Lean v4.28.0 with Mathlib~\cite{Mathlib}) is in
+The Lean~4 development (Lean v4.37.1 with Mathlib~\cite{Mathlib} v4.37.1) is in
 \path{lean/Qvanta/Combinatorics/ErdosHajnalThreshold/} of the repository's shared Lean library, under the
 module path \texttt{Qvanta.Combinatorics.ErdosHajnalThreshold}.
 From \path{lean/}, run \texttt{lake exe cache get \&\& lake build}.
@@ -1669,10 +1669,16 @@ In it, \texttt{H1}, \texttt{H2}, \texttt{H3} ($H(1)=0$, $H(2)=1$, $H(3)=2$)
 are proved from the witness $f(A)=\lvert A\rvert\bmod n$ and the counting bound,
 with no SAT input, as are \texttt{H5\_lower}, \texttt{H6\_lower} ($H(5)>2$,
 $H(6)>2$, by counting) and \texttt{H16\_lower} ($H(16)>4$, from Alon's bound).
-The remaining unproved placeholders are \texttt{H4}, \texttt{H5}, \texttt{H6},
-\texttt{H7}, \texttt{H8} (the statements $H(n)=m$ for $4\le n\le 8$), each
-closed by \texttt{sorry}; the corollaries \texttt{H4\_sharp} and
-\texttt{H7\_H8\_sharp} depend on them. No result that this paper describes as
+\texttt{H4} and \texttt{H5} ($H(4)=3$, $H(5)=3$) are also proved. Their upper
+bounds are the witnesses of \S\ref{sec:witnesses}, checked in Lean by
+\texttt{decide}. The lower bound for $n=5$ is the counting bound. For $n=4$ it
+needs no SAT input either: on a pair $\{a,b\}$ the four subsets must take all
+four values, so $f(\emptyset)$ and the four values $f(\{i\})$ would be five
+distinct elements of a $4$-element set. The corollary \texttt{H4\_sharp}
+($H(4)=3>\lceil\log_2 4\rceil$) is therefore sorry-free as well.
+The remaining unproved placeholders are \texttt{H6}, \texttt{H7}, \texttt{H8}
+(the statements $H(n)=m$ for $6\le n\le 8$), each closed by \texttt{sorry};
+the corollary \texttt{H7\_H8\_sharp} depends on them. No result that this paper describes as
 machine-checked uses these placeholders.
 
 \begin{table}[htbp]
@@ -1711,6 +1717,8 @@ Reduction~\eqref{eq:badY} $\Rightarrow$ Lem.~\ref{lem:equivalent} form &
 \texttt{erdos624\_from\_obstruction} (\texttt{Threshold.lean}) \\
 $H(1)=0$, $H(2)=1$, $H(3)=2$ &
 \texttt{H1}, \texttt{H2}, \texttt{H3} (\texttt{SmallCases.lean}) \\
+$H(4)=3$, $H(5)=3$ &
+\texttt{H4}, \texttt{H4\_sharp}, \texttt{H5} (\texttt{SmallCases.lean}) \\
 \bottomrule
 \end{tabular}
 \end{table}
