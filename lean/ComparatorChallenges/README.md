@@ -13,6 +13,7 @@ nothing else needs installing. From `lean/`:
 lake exe cache get
 lake comparator --config ComparatorChallenges/ErdosStrausPrimeReduction.json
 lake comparator --config ComparatorChallenges/ErdosStrausFamilies.json
+lake comparator --config ComparatorChallenges/ErdosStrausDispatch.json
 lake comparator --config ComparatorChallenges/ErdosHajnalPowerOfTwo.json
 lake comparator --config ComparatorChallenges/ErdosHajnalWindow.json
 ```
@@ -26,5 +27,5 @@ which exists only on Linux. On macOS, pass `--inadvisably-no-sandbox`. That is
 fine for checking this repository's own proofs, but not for judging an
 untrusted solution.
 
-All four challenges were accepted on December 25, 2026 by Lean v4.37.1 with
+All five challenges were accepted on December 25, 2026 by Lean v4.37.1 with
 `--paranoid` (all six kernels; run on macOS without the sandbox).

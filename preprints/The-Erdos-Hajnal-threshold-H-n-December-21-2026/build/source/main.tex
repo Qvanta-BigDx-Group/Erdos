@@ -1669,15 +1669,16 @@ In it, \texttt{H1}, \texttt{H2}, \texttt{H3} ($H(1)=0$, $H(2)=1$, $H(3)=2$)
 are proved from the witness $f(A)=\lvert A\rvert\bmod n$ and the counting bound,
 with no SAT input, as are \texttt{H5\_lower}, \texttt{H6\_lower} ($H(5)>2$,
 $H(6)>2$, by counting) and \texttt{H16\_lower} ($H(16)>4$, from Alon's bound).
-\texttt{H4} and \texttt{H5} ($H(4)=3$, $H(5)=3$) are also proved. Their upper
-bounds are the witnesses of \S\ref{sec:witnesses}, checked in Lean by
-\texttt{decide}. The lower bound for $n=5$ is the counting bound. For $n=4$ it
+\texttt{H4}, \texttt{H5} and \texttt{H6} ($H(4)=H(5)=H(6)=3$) are also proved.
+Their upper bounds are the witnesses of \S\ref{sec:witnesses}, checked in Lean
+by \texttt{decide} (by \texttt{decide +kernel} for $n=6$). The lower bounds
+for $n=5,6$ are the counting bound. For $n=4$ it
 needs no SAT input either: on a pair $\{a,b\}$ the four subsets must take all
 four values, so $f(\emptyset)$ and the four values $f(\{i\})$ would be five
 distinct elements of a $4$-element set. The corollary \texttt{H4\_sharp}
 ($H(4)=3>\lceil\log_2 4\rceil$) is therefore sorry-free as well.
-The remaining unproved placeholders are \texttt{H6}, \texttt{H7}, \texttt{H8}
-(the statements $H(n)=m$ for $6\le n\le 8$), each closed by \texttt{sorry};
+The remaining unproved placeholders are \texttt{H7} and \texttt{H8}
+(the statements $H(7)=H(8)=4$), each closed by \texttt{sorry};
 the corollary \texttt{H7\_H8\_sharp} depends on them. No result that this paper describes as
 machine-checked uses these placeholders.
 
@@ -1717,8 +1718,8 @@ Reduction~\eqref{eq:badY} $\Rightarrow$ Lem.~\ref{lem:equivalent} form &
 \texttt{erdos624\_from\_obstruction} (\texttt{Threshold.lean}) \\
 $H(1)=0$, $H(2)=1$, $H(3)=2$ &
 \texttt{H1}, \texttt{H2}, \texttt{H3} (\texttt{SmallCases.lean}) \\
-$H(4)=3$, $H(5)=3$ &
-\texttt{H4}, \texttt{H4\_sharp}, \texttt{H5} (\texttt{SmallCases.lean}) \\
+$H(4)=3$, $H(5)=3$, $H(6)=3$ &
+\texttt{H4}, \texttt{H4\_sharp}, \texttt{H5}, \texttt{H6} (\texttt{SmallCases.lean}) \\
 \bottomrule
 \end{tabular}
 \end{table}
