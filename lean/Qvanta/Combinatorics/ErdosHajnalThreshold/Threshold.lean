@@ -55,7 +55,7 @@ theorem failsAtThreshold_iff_exists_bad_boundary {n m : ℕ}
     exact hYne (hcov Y hYcard.ge)
 
 /-- Trivial counting lower bound: `⌈log₂ n⌉ ≤ H(n)` in predicate form. -/
-theorem lower_bound_predicate (n : ℕ) (hn : 0 < n) (m : ℕ)
+theorem lower_bound_predicate (n : ℕ) (_hn : 0 < n) (m : ℕ)
     (hm : m < ceilLog2 n) : belowThreshold n m := by
   rintro ⟨f, hf⟩
   exact no_cover_below_log f m (pow_lt_of_lt_ceilLog2 hm) hf

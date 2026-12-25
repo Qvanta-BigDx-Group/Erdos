@@ -4,6 +4,8 @@ open Lake DSL
 
 package Qvanta where
   version := v!"0.1.0"
+  -- Mathlib uses the module system; these files deliberately do not.
+  allowNonModules := true
   leanOptions := #[⟨`autoImplicit, false⟩]
 
 require mathlib from git
