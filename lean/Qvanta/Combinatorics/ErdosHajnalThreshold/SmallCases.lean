@@ -6,9 +6,9 @@ Certificates:
     `2^m < n`; otherwise an UNSAT certificate (DRAT/LRAT in `preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/proofs/`)
   * Upper bound `atMostThreshold n m`: explicit witness `f`
 
-Status: `H1`–`H4` and the counting halves `H5_lower`, `H6_lower` are proved.
-`H4` uses the witness from `verification/witnesses/H_n4_m3.json`, checked by `decide`,
-and a pigeonhole argument instead of the UNSAT certificate. `H5`–`H8` remain `sorry`
+Status: `H1`–`H5` and the counting half `H6_lower` are proved. `H4` and `H5` use the
+witnesses from `verification/witnesses/`, checked by `decide`; `H4`'s lower bound is a
+pigeonhole argument instead of the UNSAT certificate. `H6`–`H8` remain `sorry`
 placeholders: their upper bounds need the explicit witnesses of
 `preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/witnesses/` and the lower bounds of `H7`,
 `H8` need imported UNSAT certificates. No other file depends on them.
@@ -85,9 +85,24 @@ theorem H4_lower : belowThreshold 4 2 := by
 
 theorem H4 : isThreshold 4 3 := ⟨H4_upper, Or.inr H4_lower⟩
 
+/-! ### `H(5) = 3` -/
+
+/-- The witness for `H(5) ≤ 3`, from
+`preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/witnesses/H_n5_m3.json`.
+Sets not listed map to `0`. -/
+def f5 (A : Finset (Fin 5)) : Fin 5 :=
+  if A = {0} then 3 else if A = {1} then 1 else if A = {2} then 3 else if A = {3} then 4 else
+  if A = {4} then 2 else if A = {0, 1} then 3 else if A = {0, 2} then 4 else
+  if A = {0, 3} then 2 else if A = {0, 4} then 1 else if A = {1, 2} then 2 else
+  if A = {1, 3} then 3 else if A = {1, 4} then 4 else if A = {2, 3} then 1 else 0
+
+theorem H5_upper : atMostThreshold 5 3 :=
+  ⟨f5, by unfold coversAtThreshold subsetImage f5; decide⟩
+
+theorem H5 : isThreshold 5 3 := ⟨H5_upper, Or.inr H5_lower⟩
+
 /-! ### SAT-assisted placeholders (witness + UNSAT; reproducible via `preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/`) -/
 
-theorem H5 : isThreshold 5 3 := by sorry
 
 theorem H6 : isThreshold 6 3 := by sorry
 
