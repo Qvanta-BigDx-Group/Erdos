@@ -6,9 +6,10 @@ Certificates:
     `2^m < n`; otherwise an UNSAT certificate (DRAT/LRAT in `preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/proofs/`)
   * Upper bound `atMostThreshold n m`: explicit witness `f`
 
-Status: `H1`–`H5` and the counting half `H6_lower` are proved. `H4` and `H5` use the
-witnesses from `verification/witnesses/`, checked by `decide`; `H4`'s lower bound is a
-pigeonhole argument instead of the UNSAT certificate. `H6`–`H8` remain `sorry`
+Status: `H1`–`H6` are proved. `H4`–`H6` use the witnesses from
+`verification/witnesses/`, checked by `decide` (`decide +kernel` for `H6`, whose table is
+too deep for the elaborator); `H4`'s lower bound is a pigeonhole argument instead of the
+UNSAT certificate. `H7` and `H8` remain `sorry`
 placeholders: their upper bounds need the explicit witnesses of
 `preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/witnesses/` and the lower bounds of `H7`,
 `H8` need imported UNSAT certificates. No other file depends on them.
@@ -101,10 +102,33 @@ theorem H5_upper : atMostThreshold 5 3 :=
 
 theorem H5 : isThreshold 5 3 := ⟨H5_upper, Or.inr H5_lower⟩
 
+/-! ### `H(6) = 3` -/
+
+/-- The witness for `H(6) ≤ 3`, from
+`preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/witnesses/H_n6_m3.json`.
+Sets not listed map to `0`. -/
+def f6 (A : Finset (Fin 6)) : Fin 6 :=
+  if A = {0} then 4 else if A = {1} then 1 else if A = {2} then 5 else if A = {3} then 4 else
+  if A = {4} then 3 else if A = {5} then 3 else if A = {0, 1} then 5 else
+  if A = {0, 2} then 3 else if A = {0, 3} then 2 else if A = {0, 4} then 5 else
+  if A = {0, 5} then 1 else if A = {1, 2} then 3 else if A = {1, 3} then 4 else
+  if A = {1, 4} then 5 else if A = {1, 5} then 2 else if A = {2, 3} then 1 else
+  if A = {2, 4} then 2 else if A = {2, 5} then 2 else if A = {3, 4} then 2 else
+  if A = {3, 5} then 1 else if A = {4, 5} then 1 else if A = {0, 1, 2} then 2 else
+  if A = {0, 1, 3} then 3 else if A = {0, 1, 4} then 2 else if A = {0, 2, 4} then 1 else
+  if A = {0, 3, 4} then 1 else if A = {0, 3, 5} then 5 else if A = {0, 4, 5} then 2 else
+  if A = {1, 2, 3} then 2 else if A = {1, 2, 4} then 4 else if A = {1, 2, 5} then 4 else
+  if A = {1, 3, 5} then 5 else if A = {1, 4, 5} then 4 else if A = {2, 4, 5} then 4 else
+  if A = {3, 4, 5} then 5 else 0
+
+theorem H6_upper : atMostThreshold 6 3 :=
+  ⟨f6, by unfold coversAtThreshold subsetImage f6; decide +kernel⟩
+
+theorem H6 : isThreshold 6 3 := ⟨H6_upper, Or.inr H6_lower⟩
+
 /-! ### SAT-assisted placeholders (witness + UNSAT; reproducible via `preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/`) -/
 
 
-theorem H6 : isThreshold 6 3 := by sorry
 
 theorem H7 : isThreshold 7 4 := by sorry
 

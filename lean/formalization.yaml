@@ -62,6 +62,30 @@ status:
       declaration: ErdosStraus.erdosStraus_56t17
       file: Qvanta/NumberTheory/ErdosStraus/ErdosStrausParametric.lean
 
+    - comparator_config: ComparatorChallenges/ErdosStrausDispatch.json
+      declaration: ErdosStraus.of_primes_le
+      file: Qvanta/NumberTheory/ErdosStraus/ErdosStrausDispatch.lean
+
+    - comparator_config: ComparatorChallenges/ErdosStrausDispatch.json
+      declaration: ErdosStraus.crt_ext
+      file: Qvanta/NumberTheory/ErdosStraus/ErdosStrausDispatch.lean
+
+    - comparator_config: ComparatorChallenges/ErdosStrausDispatch.json
+      declaration: ErdosStraus.LM_nogo_A
+      file: Qvanta/NumberTheory/ErdosStraus/ErdosStrausDispatch.lean
+
+    - comparator_config: ComparatorChallenges/ErdosStrausDispatch.json
+      declaration: ErdosStraus.LM_nogo_B
+      file: Qvanta/NumberTheory/ErdosStraus/ErdosStrausDispatch.lean
+
+    - comparator_config: ComparatorChallenges/ErdosStrausDispatch.json
+      declaration: ErdosStraus.LM_nogo_C
+      file: Qvanta/NumberTheory/ErdosStraus/ErdosStrausDispatch.lean
+
+    - comparator_config: ComparatorChallenges/ErdosStrausDispatch.json
+      declaration: ErdosStraus.LM_nogo_D
+      file: Qvanta/NumberTheory/ErdosStraus/ErdosStrausDispatch.lean
+
     - comparator_config: ComparatorChallenges/ErdosHajnalPowerOfTwo.json
       declaration: not_achievable_pow2_k
       file: Qvanta/Combinatorics/ErdosHajnalThreshold/AlonBound.lean
