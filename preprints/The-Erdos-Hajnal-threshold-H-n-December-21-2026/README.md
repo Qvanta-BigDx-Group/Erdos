@@ -89,9 +89,9 @@ bound `H(2^k) >= k + 1` for `k >= 4`, and the window corollary) are formalized
 in Lean 4 in the shared library [`../../lean`](../../lean/README.md), under the
 module path `Qvanta.Combinatorics.ErdosHajnalThreshold` (files in
 `lean/Qvanta/Combinatorics/ErdosHajnalThreshold/`; `Main.lean` imports all of
-them). `H(4) = 3` is proved in Lean (theorem `H4`). The only `sorry`s are the
-placeholders `H5`–`H8` in `SmallCases.lean` for the SAT-computed values
-`H(5), ..., H(8)`; no result described in the
+them). `H(4) = 3` and `H(5) = 3` are proved in Lean (theorems `H4`, `H5`). The only
+`sorry`s are the placeholders `H6`–`H8` in `SmallCases.lean` for the
+SAT-computed values `H(6), H(7), H(8)`; no result described in the
 paper as machine-checked uses them. From `lean/`:
 
 ```sh
