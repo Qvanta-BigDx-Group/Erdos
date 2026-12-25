@@ -22,4 +22,4 @@ lake exe cache get
 lake build
 ```
 
-The only `sorry` warnings are the placeholders `H4`–`H8` in `Qvanta/Combinatorics/ErdosHajnalThreshold/SmallCases.lean`, for the values $H(4),\dots,H(8)$ that the paper certifies outside Lean. Only the corollaries `H4_sharp` and `H7_H8_sharp` depend on them.
+The only `sorry` warnings are the placeholders `H5`–`H8` in `Qvanta/Combinatorics/ErdosHajnalThreshold/SmallCases.lean`, for the values $H(5),\dots,H(8)$ that the paper certifies outside Lean; $H(4) = 3$ is proved in Lean. Only the corollary `H7_H8_sharp` depends on them.
