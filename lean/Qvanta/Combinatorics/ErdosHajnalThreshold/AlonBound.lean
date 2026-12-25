@@ -73,9 +73,9 @@ theorem edge_concentration {k : ℕ} (hk : 4 ≤ k)
           intro P hP; specialize h_vertex_cover P hP; aesop;
         exact le_trans ( Finset.card_le_card h_vertex_cover ) ( Finset.card_biUnion_le );
       refine le_trans h_vertex_cover <| le_trans ( Finset.sum_le_sum fun x hx => h_case2 x ) ?_;
-      simp +arith +decide [ mul_assoc, mul_comm, mul_left_comm, Finset.card_biUnion, hM.2.1 ];
+      simp +arith +decide [ mul_assoc ];
       rw [ Finset.card_biUnion ];
-      · simp +arith +decide [ mul_assoc, mul_comm, mul_left_comm, Finset.sum_congr rfl hM.2.1 ];
+      · simp +arith +decide [ mul_assoc, mul_comm, Finset.sum_congr rfl hM.2.1 ];
       · exact fun x hx y hy hxy => Finset.disjoint_iff_inter_eq_empty.mpr ( hM.2.2.1 x hx y hy hxy );
     -- Since $|S| \geq \frac{2^k - 1}{2}$, we have $2 * M.card * (k / 2 - 1) \geq \frac{2^k - 1}{2}$.
     have h_card_M : M.card ≥ k / 2 := by
