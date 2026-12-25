@@ -1,0 +1,17 @@
+{
+  "challenge_module": "ComparatorChallenges.ErdosStrausDispatch",
+  "solution_module": "Qvanta.NumberTheory.ErdosStraus.ErdosStrausDispatch",
+  "theorem_names": [
+    "ErdosStraus.of_primes_le",
+    "ErdosStraus.crt_ext",
+    "ErdosStraus.LM_nogo_A",
+    "ErdosStraus.LM_nogo_B",
+    "ErdosStraus.LM_nogo_C",
+    "ErdosStraus.LM_nogo_D"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

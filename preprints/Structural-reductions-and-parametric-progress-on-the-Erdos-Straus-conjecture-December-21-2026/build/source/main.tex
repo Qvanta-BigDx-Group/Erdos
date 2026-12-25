@@ -69,9 +69,9 @@ satisfies, and each family that enters it sits in a quadratic non-residue
 class modulo \(5\) or \(7\) (\Cref{rem:mod24}).
 
 Every parametric identity above---including six newly formalized infinite
-families---and the prime reduction are machine-checked in Lean~4 (no
-\texttt{sorry}); the second half of \Cref{cor:search}, the case analysis in
-\Cref{thm:crt-ext}, and \Cref{thm:mordell-nogo} are proved on paper only.
+families---the prime and search reductions, the dispatch of
+\Cref{thm:crt-ext}, and the no-go theorem \Cref{thm:mordell-nogo} are
+machine-checked in Lean~4 (no \texttt{sorry}).
 Companion Python scripts document discovery.
 We situate this work against Mordell's modular reduction, Vaughan's density
 bound, and published large-scale verification, and identify the six residue
@@ -295,9 +295,9 @@ The theorems of this paper are the prime reduction
 (\Cref{thm:mordell-nogo}), an elementary instance of Schinzel's theorem.
 The identities and the prime reduction
 (\Cref{lem:lift,lem:prime-factor,prop:n1,thm:prime-disproof}) are
-machine-checked in Lean~4 with no \texttt{sorry}; the second half of
-\Cref{cor:search}, the case analysis in \Cref{thm:crt-ext}, and
-\Cref{thm:mordell-nogo} are proved on paper only. Akaka's cubic count,
+machine-checked in Lean~4 with no \texttt{sorry}, as are both halves of
+\Cref{cor:search}, the case analysis in \Cref{thm:crt-ext}, and the no-go
+results \Cref{thm:mordell-nogo,rem:nogo-other}. Akaka's cubic count,
 Vaughan's exceptional-set bound, and the six residue classes modulo \(840\)
 stay outside that certificate.
 
@@ -334,9 +334,9 @@ in Lean, plus piecewise templates found by search.
     \item \textbf{Formal verification (\Cref{sec:formal}).}
           Every parametric identity in item~(2) and the prime reduction
           (\Cref{lem:lift,lem:prime-factor,prop:n1,thm:prime-disproof}) are
-          encoded in a sorry-free Lean~4 development. The second half of
+          encoded in a sorry-free Lean~4 development, together with
           \Cref{cor:search}, the case analysis in \Cref{thm:crt-ext}, and
-          \Cref{thm:mordell-nogo} are proved on paper only; the search
+          \Cref{thm:mordell-nogo,rem:nogo-other}; the search
           outcomes are computations in Python.
           \Cref{tab:verification} separates what is proved here
           from classical literature and external computation.
@@ -384,8 +384,8 @@ written \(\ES(n)\), if there exist positive integers \(x,y,z\) with
 
 These results are elementary, but they bind any disproof. The proofs follow;
 \Cref{sec:formal} lists the Lean counterparts of
-\Cref{lem:lift,lem:prime-factor,prop:n1,thm:prime-disproof}; the second
-half of \Cref{cor:search} is proved on paper only.
+\Cref{lem:lift,lem:prime-factor,prop:n1,thm:prime-disproof} and of both
+halves of \Cref{cor:search}.
 
 \begin{lemma}[Lifting]\label{lem:lift}
 If \(\ES(n)\) and \(m\ge 1\), then \(\ES(mn)\).
@@ -616,7 +616,7 @@ The identities below are the ones used in the rest of the paper.
 Each parametric identity is checked in Lean~4 (\Cref{sec:formal}); the
 proofs are elementary substitutions into~\eqref{eq:symmetric}. The case
 analysis in \Cref{thm:crt-ext} and the results of the form ``no template
-exists'' (\Cref{thm:mordell-nogo,rem:nogo-other}) are proved on paper only.
+exists'' (\Cref{thm:mordell-nogo,rem:nogo-other}) are checked in Lean as well.
 
 \subsection{Elementary infinite families}
 
@@ -776,8 +776,8 @@ Then \(n\equiv 2\pmod 5\) gives \(n\equiv 97\pmod{120}\) (\Cref{thm:salez-lean})
 \(n\equiv 6\pmod 7\) gives \(n\equiv 97\pmod{168}\) (\Cref{thm:new-six}).
 \end{proof}
 
-The case analysis in this proof is not formalized; each family it calls is
-checked in Lean. The Lean wrapper lemmas that route \(n\equiv 2\pmod 5\) with
+The case analysis in this proof is checked in Lean
+(\texttt{ErdosStraus.crt\_ext}), as is each family it calls. The Lean wrapper lemmas that route \(n\equiv 2\pmod 5\) with
 \(n\equiv 1\pmod{24}\) to \Cref{thm:salez-lean}, and \(n\equiv 5\pmod 7\)
 with \(n\equiv 1\pmod 8\) to \Cref{thm:mordell56-lean}, take \(n\) in the
 form \(120t-23\) or \(56t+33\) and so say nothing beyond the families
@@ -941,7 +941,8 @@ computation gives \(\gcd\bigl(420,(r+1)/2\bigr)\in\{1,5\}\) for all six~\(r\).
         \(2d(a-105)=105\), impossible by parity.
 \end{enumerate}
 The script \path{verification/mordell_analysis.py} checks the numerical facts used
-here and in the proof of \Cref{thm:mordell-nogo}.
+here and in the proof of \Cref{thm:mordell-nogo}. Both results are proved in
+Lean (\texttt{ErdosStraus.LM\_nogo\_A}--\texttt{LM\_nogo\_D}; \Cref{sec:formal}).
 \end{remark}
 
 \begin{remark}[The mod-24 barrier]\label{rem:mod24}
@@ -1185,13 +1186,12 @@ v4.37.1): \Cref{def:es}; the prime reduction
 \Cref{lem:lift,lem:prime-factor,prop:n1,thm:prime-disproof}; every
 parametric identity of \Cref{sec:parametric-results}
 (\Cref{thm:even-lean,thm:mod3-lean,thm:mod4-lean,thm:mod8-lean,thm:salez-lean,thm:mordell56-lean,thm:new-six});
-the wrapper lemmas of \Cref{rem:crt-dispatch}; and the witnesses at
-\(n=9,49,129\) and at six small primes. The following are \emph{not} in
-Lean and are proved on paper only: the second half of \Cref{cor:search}
-(primes \(\le B\) imply all \(2\le n\le B\); it follows from
-\Cref{lem:lift} but is not stated in Lean), the case analysis in the proof
-of \Cref{thm:crt-ext}, and \Cref{thm:mordell-nogo} with
-\Cref{rem:nogo-other}. The search outcomes are Python computations.
+the wrapper lemmas of \Cref{rem:crt-dispatch}; the second half of
+\Cref{cor:search}; the case analysis of \Cref{thm:crt-ext};
+\Cref{thm:mordell-nogo} and \Cref{rem:nogo-other}, with the key identity
+required for every integer~\(t\) (equivalently, as a polynomial identity)
+and positivity of \(L\) and \(M\) for all large~\(t\); and the witnesses at
+\(n=9,49,129\) and at six small primes. The search outcomes are Python computations.
 
 The development defines \(\ES(n)\) (\Cref{def:es}), proves the structural
 results, and certifies the parametric families by explicit witnesses closed
@@ -1215,9 +1215,10 @@ for the definition; e.g.\ \(4/7 = 1/2 + 1/15 + 1/210\).
 
 \Cref{thm:new-six}: \(72t+17\), \(120t+41\), \(24t+17\) & \texttt{erdosStraus\_72t17}, \texttt{erdosStraus\_120t41}, \texttt{erdosStraus\_24t17} \\
 \Cref{thm:new-six}: \(168t+97\), \(168t+145\), \(56t+17\) & \texttt{erdosStraus\_168t97}, \texttt{erdosStraus\_168t145}, \texttt{erdosStraus\_56t17} \\
-\Cref{cor:search}, second half & Not in Lean (paper proof) \\
-\Cref{thm:crt-ext}, case analysis & Not in Lean (paper proof; each family is in Lean) \\
-\Cref{thm:mordell-nogo,rem:nogo-other} & Not in Lean (paper proof; numbers checked in \path{verification/mordell_analysis.py}) \\
+\Cref{cor:search}, second half & \texttt{ErdosStraus.of\_primes\_le} \\
+\Cref{thm:crt-ext}, case analysis & \texttt{ErdosStraus.crt\_ext} \\
+\Cref{thm:mordell-nogo}, Variants A and B & \texttt{ErdosStraus.LM\_nogo\_A}, \texttt{LM\_nogo\_B} \\
+\Cref{rem:nogo-other}, both shapes & \texttt{ErdosStraus.LM\_nogo\_C}, \texttt{LM\_nogo\_D} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1265,8 +1266,8 @@ remains open.}
 
 \paragraph{Reproducibility.}
 The Lean sources are the files \path{ErdosStraus.lean},
-\path{ErdosStrausParametric.lean} and \path{ErdosStrausAnalysis.lean}
-in the repository directory
+\path{ErdosStrausParametric.lean}, \path{ErdosStrausAnalysis.lean} and
+\path{ErdosStrausDispatch.lean} in the repository directory
 \path{lean/Qvanta/NumberTheory/ErdosStraus/}. From \path{lean/}, run
 \texttt{lake exe cache get \&\& lake build} (Lean
 4.37.1). From this preprint's directory, optionally run the four scripts
@@ -1332,9 +1333,9 @@ Every parametric identity in this paper (the infinite families, the six
 newly formalized \((L,M)\) families, and the base cases for small primes)
 and the prime reduction
 (\Cref{lem:lift,lem:prime-factor,prop:n1,thm:prime-disproof}) are sorry-free
-Lean~4 proofs built on Mathlib~\cite{Mathlib}. The second half of
-\Cref{cor:search}, the case analysis in \Cref{thm:crt-ext}, and
-\Cref{thm:mordell-nogo} are proved on paper only. Discovery scripts use
+Lean~4 proofs built on Mathlib~\cite{Mathlib}, as are both halves of
+\Cref{cor:search}, the case analysis in \Cref{thm:crt-ext}, and the no-go
+results \Cref{thm:mordell-nogo,rem:nogo-other}. Discovery scripts use
 Python~3.9+ (standard library only).
 
 \bibliographystyle{plain}

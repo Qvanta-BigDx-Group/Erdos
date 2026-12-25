@@ -44,10 +44,11 @@ A successful run exits with status 0; any mismatch with the paper raises an
   Mordell's six classes (every line `Mordell6 hits: NONE`) and the coefficient
   conditions used in the proof of the obstruction theorem (under a second).
 
-These scripts document discovery and the numerical facts behind the paper-only
-arguments; they are not part of the Lean proof.
+These scripts document discovery and the numerical facts behind the no-go
+arguments, which are also proved in Lean; they are not part of the Lean proof.
 
-The structural reductions and every parametric identity are formalized in
+The structural reductions, every parametric identity, the extended dispatch
+theorem and the no-go results for Mordell's six classes are formalized in
 Lean 4 in the shared library [`../../lean`](../../lean/README.md), under the
 module path `Qvanta.NumberTheory.ErdosStraus` (files in
 `lean/Qvanta/NumberTheory/ErdosStraus/`; `Main.lean` imports all of them).
