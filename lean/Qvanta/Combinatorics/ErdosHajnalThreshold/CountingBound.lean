@@ -57,5 +57,5 @@ theorem achievable_n_n {n : ℕ} (hn : 0 < n) : achievable n n := by
   use fun x => if h : ∃ i, {i} = x then h.choose else ⟨0, hn⟩;
   intro Y hY;
   ext i; simp [subsetImage];
-  use {i}; simp [hY];
+  use {i}; simp;
   exact Finset.eq_of_subset_of_card_le ( Finset.subset_univ Y ) ( by simpa ) ▸ Finset.mem_univ i
