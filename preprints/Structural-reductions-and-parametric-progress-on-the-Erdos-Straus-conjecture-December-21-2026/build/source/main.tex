@@ -36,7 +36,7 @@
 \newcommand{\ES}{\mathrm{ErdosStraus}}
 \title{Structural reductions and parametric progress on the Erd\H{o}s--Straus conjecture}
 \author{Qvanta Group\thanks{\href{mailto:research@qvanta.io}{research@qvanta.io}, \url{https://qvanta.io/research/math}}}
-\date{December 21, 2026}
+\date{December 21, 2026; revised December 25, 2026}
 \begin{document}
 \maketitle
 
@@ -1180,8 +1180,8 @@ problem into proof-assistant libraries.
 
 \section{Machine-checked formalization}\label{sec:formal}
 
-The following are encoded in a sorry-free Lean~4 project (v4.28.0, Mathlib
-v4.28.0): \Cref{def:es}; the prime reduction
+The following are encoded in a sorry-free Lean~4 project (Lean v4.37.1, Mathlib
+v4.37.1): \Cref{def:es}; the prime reduction
 \Cref{lem:lift,lem:prime-factor,prop:n1,thm:prime-disproof}; every
 parametric identity of \Cref{sec:parametric-results}
 (\Cref{thm:even-lean,thm:mod3-lean,thm:mod4-lean,thm:mod8-lean,thm:salez-lean,thm:mordell56-lean,thm:new-six});
@@ -1269,7 +1269,7 @@ The Lean sources are the files \path{ErdosStraus.lean},
 in the repository directory
 \path{lean/Qvanta/NumberTheory/ErdosStraus/}. From \path{lean/}, run
 \texttt{lake exe cache get \&\& lake build} (Lean
-4.28.0). From this preprint's directory, optionally run the four scripts
+4.37.1). From this preprint's directory, optionally run the four scripts
 in \path{verification/}
 (\texttt{verify\_identities.py}, \texttt{search\_parametric.py},
 \texttt{coverage\_report.py}, \texttt{mordell\_analysis.py}; each runs in a
