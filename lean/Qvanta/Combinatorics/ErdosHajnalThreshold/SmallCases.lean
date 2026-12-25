@@ -6,10 +6,12 @@ Certificates:
     `2^m < n`; otherwise an UNSAT certificate (DRAT/LRAT in `preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/proofs/`)
   * Upper bound `atMostThreshold n m`: explicit witness `f`
 
-Status: `H1`, `H2`, `H3` and the counting halves `H5_lower`, `H6_lower` are
-proved. `H4`–`H8` remain `sorry` placeholders: their upper bounds need the
-explicit witnesses of `preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/witnesses/` and the lower bounds of `H4`,
-`H7`, `H8` need imported UNSAT certificates. No other file depends on them.
+Status: `H1`–`H4` and the counting halves `H5_lower`, `H6_lower` are proved.
+`H4` uses the witness from `verification/witnesses/H_n4_m3.json`, checked by `decide`,
+and a pigeonhole argument instead of the UNSAT certificate. `H5`–`H8` remain `sorry`
+placeholders: their upper bounds need the explicit witnesses of
+`preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/witnesses/` and the lower bounds of `H7`,
+`H8` need imported UNSAT certificates. No other file depends on them.
 -/
 import Qvanta.Combinatorics.ErdosHajnalThreshold.Threshold
 
@@ -43,9 +45,47 @@ theorem H5_lower : belowThreshold 5 2 := fun ⟨f, hf⟩ => no_cover_below_log f
 /-- Counting half of `H(6) = 3`: `2^2 < 6`. -/
 theorem H6_lower : belowThreshold 6 2 := fun ⟨f, hf⟩ => no_cover_below_log f 2 (by norm_num) hf
 
-/-! ### SAT-assisted placeholders (witness + UNSAT; reproducible via `preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/`) -/
+/-! ### `H(4) = 3` -/
 
-theorem H4 : isThreshold 4 3 := by sorry
+/-- The witness for `H(4) ≤ 3`, from
+`preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/witnesses/H_n4_m3.json`.
+Sets not listed map to `0`. -/
+def f4 (A : Finset (Fin 4)) : Fin 4 :=
+  if A = {0} then 2 else if A = {1} then 1 else if A = {2} then 2 else if A = {3} then 3
+  else if A = {0, 1} then 3 else if A = {0, 2} then 1 else 0
+
+theorem H4_upper : atMostThreshold 4 3 :=
+  ⟨f4, by unfold coversAtThreshold subsetImage f4; decide⟩
+
+/-- `H(4) > 2`: on a pair `{a, b}` the four subsets must take all four values, so `f` is
+injective there; then `f ∅` and the four `f {i}` are five distinct values in `Fin 4`. -/
+theorem H4_lower : belowThreshold 4 2 := by
+  rintro ⟨f, hf⟩
+  have key : ∀ a b : Fin 4, a ≠ b →
+      Set.InjOn f (({a, b} : Finset (Fin 4)).powerset : Set (Finset (Fin 4))) := by
+    intro a b hab
+    have hY : subsetImage f {a, b} = Finset.univ := hf _ (by simp [Finset.card_pair hab])
+    apply Finset.card_image_iff.mp
+    change (subsetImage f {a, b}).card = _
+    rw [hY, Finset.card_powerset, Finset.card_pair hab]
+    rfl
+  let g : Option (Fin 4) → Fin 4 := fun o => o.elim (f ∅) (fun i => f {i})
+  have other : ∀ j : Fin 4, ∃ b, j ≠ b := fun j => ⟨j + 1, by fin_cases j <;> decide⟩
+  have hg : Function.Injective g := by
+    rintro (_ | i) (_ | j) h
+    · rfl
+    · obtain ⟨b, hb⟩ := other j
+      exact absurd (key j b hb (by simp) (by simp) h) (Finset.singleton_nonempty j).ne_empty.symm
+    · obtain ⟨b, hb⟩ := other i
+      exact absurd (key i b hb (by simp) (by simp) h) (Finset.singleton_nonempty i).ne_empty
+    · by_cases hij : i = j
+      · rw [hij]
+      · exact absurd (Finset.singleton_inj.mp (key i j hij (by simp) (by simp) h)) hij
+  simpa using Fintype.card_le_of_injective g hg
+
+theorem H4 : isThreshold 4 3 := ⟨H4_upper, Or.inr H4_lower⟩
+
+/-! ### SAT-assisted placeholders (witness + UNSAT; reproducible via `preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/`) -/
 
 theorem H5 : isThreshold 5 3 := by sorry
 
