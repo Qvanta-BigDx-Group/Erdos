@@ -26,9 +26,10 @@ theorem ErdosStraus.counterexample_has_prime_counterexample
     {n : ℕ} (hn : ¬ ErdosStraus n) (hn_pos : 0 < n)
     {p : ℕ} (_hp : p.Prime) (hdvd : p ∣ n) :
     ¬ ErdosStraus p := by
-  contrapose! hn;
+  intro hp
+  apply hn
   obtain ⟨ k, hk ⟩ := hdvd;
-  convert ErdosStraus.mul_left hn ( Nat.pos_of_ne_zero ( by aesop_cat : k ≠ 0 ) ) using 1 ; linarith
+  convert ErdosStraus.mul_left hp ( Nat.pos_of_ne_zero ( by aesop_cat : k ≠ 0 ) ) using 1 ; linarith
 
 /-
 `ErdosStraus 1` is false.
