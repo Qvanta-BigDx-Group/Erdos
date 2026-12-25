@@ -51,7 +51,7 @@ theorem ceilLog2_eq_floorLog2_add_one (n : ℕ) (hpos : 0 < n)
     rwa [Nat.clog_pow 2 (L + 1) hb] at h
   have hlo : L + 1 ≤ Nat.clog 2 n := by
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have hle : Nat.clog 2 n ≤ L := Nat.lt_succ_iff.mp hc
     have : n ≤ 2 ^ L :=
       le_trans (Nat.le_pow_clog hb n) (Nat.pow_le_pow_right (by norm_num) hle)

@@ -44,7 +44,7 @@ theorem failsAtThreshold_iff_exists_bad_boundary {n m : ℕ}
   · intro h
     -- some `Y'` of size `≥ m` fails; shrink it to exact size `m` using monotonicity.
     unfold coversAtThreshold at h
-    push_neg at h
+    push Not at h
     obtain ⟨Y', hY'card, hY'ne⟩ := h
     obtain ⟨Y, hYsub, hYcard⟩ := Finset.exists_subset_card_eq hY'card
     refine ⟨Y, hYcard, fun hcov => hY'ne ?_⟩

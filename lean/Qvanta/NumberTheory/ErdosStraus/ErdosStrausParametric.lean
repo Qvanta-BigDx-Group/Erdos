@@ -23,7 +23,7 @@ theorem erdosStraus_of_even {n : ℕ} (hn : 2 ≤ n) (heven : Even n) : ErdosStr
   obtain ⟨m, hm_eq⟩ := heven
   have hm : 0 < m := by
     by_contra h
-    push_neg at h
+    push Not at h
     have hm0 : m = 0 := by omega
     simp [hm0, hm_eq] at hn
   convert erdosStraus_even m hm using 1
