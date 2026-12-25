@@ -20,7 +20,7 @@ def floorLog2 (n : ℕ) : ℕ := Nat.log 2 n
 theorem ceilLog2_spec (n : ℕ) (hn : 1 < n) :
     2 ^ (ceilLog2 n - 1) < n ∧ n ≤ 2 ^ (ceilLog2 n) := by
   refine ⟨?_, Nat.le_pow_clog (by norm_num) n⟩
-  have h := Nat.pow_pred_clog_lt_self (b := 2) (by norm_num) hn
+  have h := Nat.pow_pred_clog_lt_self 2 hn
   simpa [ceilLog2, Nat.pred_eq_sub_one] using h
 
 theorem floorLog2_spec (n : ℕ) (hn : 0 < n) :
