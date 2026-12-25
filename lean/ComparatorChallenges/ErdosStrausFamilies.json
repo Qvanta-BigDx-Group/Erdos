@@ -9,13 +9,9 @@
     "ErdosStraus.erdosStraus_168t145",
     "ErdosStraus.erdosStraus_56t17"
   ],
-  "definition_names": [
-    "ErdosStraus"
-  ],
   "permitted_axioms": [
     "propext",
     "Quot.sound",
     "Classical.choice"
-  ],
-  "enable_nanoda": false
+  ]
 }

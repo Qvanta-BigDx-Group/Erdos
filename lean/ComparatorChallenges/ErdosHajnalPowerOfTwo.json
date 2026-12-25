@@ -4,15 +4,9 @@
   "theorem_names": [
     "not_achievable_pow2_k"
   ],
-  "definition_names": [
-    "subsetImage",
-    "coversAtThreshold",
-    "achievable"
-  ],
   "permitted_axioms": [
     "propext",
     "Quot.sound",
     "Classical.choice"
-  ],
-  "enable_nanoda": false
+  ]
 }
