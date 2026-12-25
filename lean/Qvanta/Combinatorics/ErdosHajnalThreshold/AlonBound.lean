@@ -42,7 +42,6 @@ For k ≥ 4, n = 2^k, if S is a set of ≥ (n-1)/2 two-element subsets of Fin n,
 then there exists Y ⊆ Fin n with |Y| = k such that Y contains ≥ ⌊k/2⌋ elements of S
 as subsets.
 -/
-set_option maxHeartbeats 400000 in
 theorem edge_concentration {k : ℕ} (hk : 4 ≤ k)
     (S : Finset (Finset (Fin (2 ^ k))))
     (hS_pairs : ∀ P ∈ S, P.card = 2)

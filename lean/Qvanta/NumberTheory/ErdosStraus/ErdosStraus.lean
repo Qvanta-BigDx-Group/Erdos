@@ -1,7 +1,5 @@
 import Mathlib
 
-set_option maxHeartbeats 800000
-
 open Nat
 
 /-- A natural number `n` satisfies the Erdős–Straus property if there exist positive
