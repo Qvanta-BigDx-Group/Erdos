@@ -32,7 +32,6 @@ theorem sq_le_pow (k : ℕ) (hk : 4 ≤ k) : k * k ≤ 2 ^ k := by
       rw [pow_succ]
       nlinarith [ih', hm]
 
-set_option maxHeartbeats 1000000 in
 /-- **Edge concentration, general `n`** (Lemma 2.19, `lem:induced-edges-gen`;
 generalises `edge_concentration`).
 A set `S` of ≥ `(n-1)/2` pairs in `Fin n`, with `4·⌊k/2⌋·(⌊k/2⌋-1) ≤ n-1` and
