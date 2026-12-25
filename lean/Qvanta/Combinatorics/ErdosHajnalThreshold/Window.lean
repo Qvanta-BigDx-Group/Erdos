@@ -77,7 +77,7 @@ theorem edge_concentration_gen {n k : ℕ} (hk : 4 ≤ k) (hkn : k ≤ n)
         rw [Nat.le_div_iff_mul_le (by norm_num)]
         nlinarith [hhyp]
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       have hchain : (n - 1) / 2 ≤ 2 * M.card * (k / 2 - 1) := le_trans hS_size h_vertex_cover
       obtain ⟨u, hu⟩ : ∃ u, k / 2 = u + 1 := ⟨k / 2 - 1, by omega⟩
       have hu1 : k / 2 - 1 = u := by omega
