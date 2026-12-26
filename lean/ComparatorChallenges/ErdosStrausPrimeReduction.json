@@ -1,12 +1,14 @@
 {
   "challenge_module": "ComparatorChallenges.ErdosStrausPrimeReduction",
-  "solution_module": "Qvanta.NumberTheory.ErdosStraus.ErdosStraus",
+  "solution_module": "Qvanta.NumberTheory.ErdosStraus.Main",
   "theorem_names": [
     "ErdosStraus.disproof_requires_prime_counterexample"
   ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
-    "Quot.sound",
-    "Classical.choice"
-  ]
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
 }

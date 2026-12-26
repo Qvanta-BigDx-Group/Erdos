@@ -4,6 +4,7 @@ open Lake DSL
 
 package Qvanta where
   version := v!"0.1.0"
+  fixedToolchain := true
   -- Mathlib uses the module system; these files deliberately do not.
   allowNonModules := true
   leanOptions := #[⟨`autoImplicit, false⟩]
