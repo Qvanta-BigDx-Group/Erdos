@@ -1,31 +1,40 @@
-# Comparator challenges
+# [Comparator](https://github.com/leanprover/comparator) challenges
 
-Each `.json` file pairs a challenge statement in this folder with the theorem
-that proves it in `Qvanta/`. Comparator checks that the solution proves exactly
-the challenge statement (including every definition it uses), uses no axioms
-beyond `propext`, `Quot.sound` and `Classical.choice`, and is accepted by the
-kernel.
+Install `comparator`, `landrun`, and `lean4export`, and make them available on `PATH`.
+Then, from `lean/`:
 
-Comparator ships with Lean as `lake comparator` (Lean v4.35.0 and later), so
-nothing else needs installing. From `lean/`:
+```sh
+lake update
+lake exe cache get
+lake env comparator ComparatorChallenges/ErdosStrausPrimeReduction.json
+```
+
+The other challenges are checked the same way:
+
+```sh
+lake env comparator ComparatorChallenges/ErdosStrausFamilies.json
+lake env comparator ComparatorChallenges/ErdosStrausDispatch.json
+lake env comparator ComparatorChallenges/ErdosHajnalPowerOfTwo.json
+lake env comparator ComparatorChallenges/ErdosHajnalWindow.json
+```
+
+Each `.json` file pairs a challenge statement in this folder with the paper's `Main`
+module in `Qvanta/`. Comparator checks that the named theorems prove exactly the
+challenge statements (including every definition they use), use no axioms beyond
+`propext`, `Classical.choice` and `Quot.sound`, and are accepted by the kernel.
+
+## With `lake comparator`
+
+Since Lean v4.35.0, comparator also ships with Lean as `lake comparator`, which needs
+no separate installation:
 
 ```sh
 lake exe cache get
 lake comparator --config ComparatorChallenges/ErdosStrausPrimeReduction.json
-lake comparator --config ComparatorChallenges/ErdosStrausFamilies.json
-lake comparator --config ComparatorChallenges/ErdosStrausDispatch.json
-lake comparator --config ComparatorChallenges/ErdosHajnalPowerOfTwo.json
-lake comparator --config ComparatorChallenges/ErdosHajnalWindow.json
 ```
 
-Each run exits with status 0 when the solution is accepted. Add `--paranoid` to
-also check with every independent kernel bundled with Lean (`leanchecker-paranoid`,
-`lean4lean`, `nanoda`, `con-leche`, `con-ron`).
-
-The sandbox comparator uses for building the solution needs `bubblewrap`,
-which exists only on Linux. On macOS, pass `--inadvisably-no-sandbox`. That is
-fine for checking this repository's own proofs, but not for judging an
-untrusted solution.
-
-All five challenges were accepted on December 25, 2026 by Lean v4.37.1 with
-`--paranoid` (all six kernels; run on macOS without the sandbox).
+Add `--paranoid` to also check with every independent kernel bundled with Lean
+(`leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`). Its sandbox
+needs `bubblewrap`, which exists only on Linux; on macOS, pass
+`--inadvisably-no-sandbox`, which is fine for checking this repository's own proofs
+but not for judging an untrusted solution.

@@ -1,6 +1,6 @@
 {
   "challenge_module": "ComparatorChallenges.ErdosStrausFamilies",
-  "solution_module": "Qvanta.NumberTheory.ErdosStraus.ErdosStrausParametric",
+  "solution_module": "Qvanta.NumberTheory.ErdosStraus.Main",
   "theorem_names": [
     "ErdosStraus.erdosStraus_72t17",
     "ErdosStraus.erdosStraus_120t41",
@@ -9,9 +9,11 @@
     "ErdosStraus.erdosStraus_168t145",
     "ErdosStraus.erdosStraus_56t17"
   ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
-    "Quot.sound",
-    "Classical.choice"
-  ]
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
 }

@@ -1,12 +1,14 @@
 {
   "challenge_module": "ComparatorChallenges.ErdosHajnalPowerOfTwo",
-  "solution_module": "Qvanta.Combinatorics.ErdosHajnalThreshold.AlonBound",
+  "solution_module": "Qvanta.Combinatorics.ErdosHajnalThreshold.Main",
   "theorem_names": [
     "not_achievable_pow2_k"
   ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
-    "Quot.sound",
-    "Classical.choice"
-  ]
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
 }
