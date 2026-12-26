@@ -6,19 +6,30 @@ Certificates:
     `2^m < n`; otherwise an UNSAT certificate (DRAT/LRAT in `preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/proofs/`)
   * Upper bound `atMostThreshold n m`: explicit witness `f`
 
-Status: `H1`–`H6` are proved. `H4`–`H6` use the witnesses from
-`verification/witnesses/`, checked by `decide` (`decide +kernel` for `H6`, whose table is
-too deep for the elaborator); `H4`'s lower bound is a pigeonhole argument instead of the
-UNSAT certificate. `H7_upper` ($H(7) \le 4$) is proved the same way, by
-`decide +kernel`. `H7_lower` and `H8` remain `sorry` placeholders: the lower bounds
-$H(7) > 3$ and $H(8) > 3$ are certified outside Lean by DRAT proofs (see
-`preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/proofs/MANIFEST.md`),
-and the upper bound $H(8) \le 4$ by the witness `verification/witnesses/H_n8_m4.json`.
-Only the corollary `H7_H8_sharp` depends on them.
+Status: `H1`–`H6` are proved, and so are the upper bounds `H7_upper` ($H(7) \le 4$)
+and `H8_upper` ($H(8) \le 4$). The upper bounds use the witnesses from
+`verification/witnesses/`, written as decision trees and checked by `decide +kernel` on the
+sets of exactly `m` elements (`covers_of_card_eq`). `H4`'s lower bound is a pigeonhole
+argument instead of the UNSAT certificate. Only the lower bounds `H7_lower` ($H(7) > 3$) and
+`H8_lower` ($H(8) > 3$) remain `sorry` placeholders; they are certified outside Lean by
+DRAT proofs (see
+`preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/proofs/MANIFEST.md`).
+Only `H7`, `H8` and the corollary `H7_H8_sharp` depend on them.
 -/
 import Qvanta.Combinatorics.ErdosHajnalThreshold.Threshold
 
 open Erdos624
+
+/-- Covering only needs checking on the sets of exactly `m` elements
+(`failsAtThreshold_iff_exists_bad_boundary`). Checking just those `C(n, m)` sets,
+with the witness written as a decision tree, keeps the `decide +kernel` checks below
+to seconds. -/
+theorem covers_of_card_eq {n m : ℕ} (f : Finset (Fin n) → Fin n)
+    (h : ∀ Y ∈ (Finset.univ : Finset (Fin n)).powersetCard m, subsetImage f Y = Finset.univ) :
+    coversAtThreshold f m := by
+  by_contra hc
+  obtain ⟨Y, hY, hne⟩ := (failsAtThreshold_iff_exists_bad_boundary f).mp hc
+  exact hne (h Y (Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _, hY⟩))
 
 /-! ### Values with pen-and-paper certificates -/
 
@@ -51,14 +62,28 @@ theorem H6_lower : belowThreshold 6 2 := fun ⟨f, hf⟩ => no_cover_below_log f
 /-! ### `H(4) = 3` -/
 
 /-- The witness for `H(4) ≤ 3`, from
-`preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/witnesses/H_n4_m3.json`.
-Sets not listed map to `0`. -/
+`preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/witnesses/H_n4_m3.json`,
+written as a decision tree on membership of `0, 1, …, 3`. -/
 def f4 (A : Finset (Fin 4)) : Fin 4 :=
-  if A = {0} then 2 else if A = {1} then 1 else if A = {2} then 2 else if A = {3} then 3
-  else if A = {0, 1} then 3 else if A = {0, 2} then 1 else 0
+  if (0 : Fin 4) ∈ A then
+    if (1 : Fin 4) ∈ A then
+      if (2 : Fin 4) ∈ A then 0 else if (3 : Fin 4) ∈ A then 0 else 3
+    else
+      if (2 : Fin 4) ∈ A then
+        if (3 : Fin 4) ∈ A then 0 else 1
+      else
+        if (3 : Fin 4) ∈ A then 0 else 2
+  else
+    if (1 : Fin 4) ∈ A then
+      if (2 : Fin 4) ∈ A then 0 else if (3 : Fin 4) ∈ A then 0 else 1
+    else
+      if (2 : Fin 4) ∈ A then
+        if (3 : Fin 4) ∈ A then 0 else 2
+      else
+        if (3 : Fin 4) ∈ A then 3 else 0
 
 theorem H4_upper : atMostThreshold 4 3 :=
-  ⟨f4, by unfold coversAtThreshold subsetImage f4; decide⟩
+  ⟨f4, covers_of_card_eq f4 (by unfold subsetImage f4; decide +kernel)⟩
 
 /-- `H(4) > 2`: on a pair `{a, b}` the four subsets must take all four values, so `f` is
 injective there; then `f ∅` and the four `f {i}` are five distinct values in `Fin 4`. -/
@@ -91,40 +116,131 @@ theorem H4 : isThreshold 4 3 := ⟨H4_upper, Or.inr H4_lower⟩
 /-! ### `H(5) = 3` -/
 
 /-- The witness for `H(5) ≤ 3`, from
-`preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/witnesses/H_n5_m3.json`.
-Sets not listed map to `0`. -/
+`preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/witnesses/H_n5_m3.json`,
+written as a decision tree on membership of `0, 1, …, 4`. -/
 def f5 (A : Finset (Fin 5)) : Fin 5 :=
-  if A = {0} then 3 else if A = {1} then 1 else if A = {2} then 3 else if A = {3} then 4 else
-  if A = {4} then 2 else if A = {0, 1} then 3 else if A = {0, 2} then 4 else
-  if A = {0, 3} then 2 else if A = {0, 4} then 1 else if A = {1, 2} then 2 else
-  if A = {1, 3} then 3 else if A = {1, 4} then 4 else if A = {2, 3} then 1 else 0
+  if (0 : Fin 5) ∈ A then
+    if (1 : Fin 5) ∈ A then
+      if (2 : Fin 5) ∈ A then
+        0
+      else
+        if (3 : Fin 5) ∈ A then 0 else if (4 : Fin 5) ∈ A then 0 else 3
+    else
+      if (2 : Fin 5) ∈ A then
+        if (3 : Fin 5) ∈ A then 0 else if (4 : Fin 5) ∈ A then 0 else 4
+      else
+        if (3 : Fin 5) ∈ A then
+          if (4 : Fin 5) ∈ A then 0 else 2
+        else
+          if (4 : Fin 5) ∈ A then 1 else 3
+  else
+    if (1 : Fin 5) ∈ A then
+      if (2 : Fin 5) ∈ A then
+        if (3 : Fin 5) ∈ A then 0 else if (4 : Fin 5) ∈ A then 0 else 2
+      else
+        if (3 : Fin 5) ∈ A then
+          if (4 : Fin 5) ∈ A then 0 else 3
+        else
+          if (4 : Fin 5) ∈ A then 4 else 1
+    else
+      if (2 : Fin 5) ∈ A then
+        if (3 : Fin 5) ∈ A then
+          if (4 : Fin 5) ∈ A then 0 else 1
+        else
+          if (4 : Fin 5) ∈ A then 0 else 3
+      else
+        if (3 : Fin 5) ∈ A then
+          if (4 : Fin 5) ∈ A then 0 else 4
+        else
+          if (4 : Fin 5) ∈ A then 2 else 0
 
 theorem H5_upper : atMostThreshold 5 3 :=
-  ⟨f5, by unfold coversAtThreshold subsetImage f5; decide⟩
+  ⟨f5, covers_of_card_eq f5 (by unfold subsetImage f5; decide +kernel)⟩
 
 theorem H5 : isThreshold 5 3 := ⟨H5_upper, Or.inr H5_lower⟩
 
 /-! ### `H(6) = 3` -/
 
 /-- The witness for `H(6) ≤ 3`, from
-`preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/witnesses/H_n6_m3.json`.
-Sets not listed map to `0`. -/
+`preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/witnesses/H_n6_m3.json`,
+written as a decision tree on membership of `0, 1, …, 5`. -/
 def f6 (A : Finset (Fin 6)) : Fin 6 :=
-  if A = {0} then 4 else if A = {1} then 1 else if A = {2} then 5 else if A = {3} then 4 else
-  if A = {4} then 3 else if A = {5} then 3 else if A = {0, 1} then 5 else
-  if A = {0, 2} then 3 else if A = {0, 3} then 2 else if A = {0, 4} then 5 else
-  if A = {0, 5} then 1 else if A = {1, 2} then 3 else if A = {1, 3} then 4 else
-  if A = {1, 4} then 5 else if A = {1, 5} then 2 else if A = {2, 3} then 1 else
-  if A = {2, 4} then 2 else if A = {2, 5} then 2 else if A = {3, 4} then 2 else
-  if A = {3, 5} then 1 else if A = {4, 5} then 1 else if A = {0, 1, 2} then 2 else
-  if A = {0, 1, 3} then 3 else if A = {0, 1, 4} then 2 else if A = {0, 2, 4} then 1 else
-  if A = {0, 3, 4} then 1 else if A = {0, 3, 5} then 5 else if A = {0, 4, 5} then 2 else
-  if A = {1, 2, 3} then 2 else if A = {1, 2, 4} then 4 else if A = {1, 2, 5} then 4 else
-  if A = {1, 3, 5} then 5 else if A = {1, 4, 5} then 4 else if A = {2, 4, 5} then 4 else
-  if A = {3, 4, 5} then 5 else 0
+  if (0 : Fin 6) ∈ A then
+    if (1 : Fin 6) ∈ A then
+      if (2 : Fin 6) ∈ A then
+        if (3 : Fin 6) ∈ A then
+          0
+        else
+          if (4 : Fin 6) ∈ A then 0 else if (5 : Fin 6) ∈ A then 0 else 2
+      else
+        if (3 : Fin 6) ∈ A then
+          if (4 : Fin 6) ∈ A then 0 else if (5 : Fin 6) ∈ A then 0 else 3
+        else
+          if (4 : Fin 6) ∈ A then
+            if (5 : Fin 6) ∈ A then 0 else 2
+          else
+            if (5 : Fin 6) ∈ A then 0 else 5
+    else
+      if (2 : Fin 6) ∈ A then
+        if (3 : Fin 6) ∈ A then
+          0
+        else
+          if (4 : Fin 6) ∈ A then
+            if (5 : Fin 6) ∈ A then 0 else 1
+          else
+            if (5 : Fin 6) ∈ A then 0 else 3
+      else
+        if (3 : Fin 6) ∈ A then
+          if (4 : Fin 6) ∈ A then
+            if (5 : Fin 6) ∈ A then 0 else 1
+          else
+            if (5 : Fin 6) ∈ A then 5 else 2
+        else
+          if (4 : Fin 6) ∈ A then
+            if (5 : Fin 6) ∈ A then 2 else 5
+          else
+            if (5 : Fin 6) ∈ A then 1 else 4
+  else
+    if (1 : Fin 6) ∈ A then
+      if (2 : Fin 6) ∈ A then
+        if (3 : Fin 6) ∈ A then
+          if (4 : Fin 6) ∈ A then 0 else if (5 : Fin 6) ∈ A then 0 else 2
+        else
+          if (4 : Fin 6) ∈ A then
+            if (5 : Fin 6) ∈ A then 0 else 4
+          else
+            if (5 : Fin 6) ∈ A then 4 else 3
+      else
+        if (3 : Fin 6) ∈ A then
+          if (4 : Fin 6) ∈ A then 0 else if (5 : Fin 6) ∈ A then 5 else 4
+        else
+          if (4 : Fin 6) ∈ A then
+            if (5 : Fin 6) ∈ A then 4 else 5
+          else
+            if (5 : Fin 6) ∈ A then 2 else 1
+    else
+      if (2 : Fin 6) ∈ A then
+        if (3 : Fin 6) ∈ A then
+          if (4 : Fin 6) ∈ A then 0 else if (5 : Fin 6) ∈ A then 0 else 1
+        else
+          if (4 : Fin 6) ∈ A then
+            if (5 : Fin 6) ∈ A then 4 else 2
+          else
+            if (5 : Fin 6) ∈ A then 2 else 5
+      else
+        if (3 : Fin 6) ∈ A then
+          if (4 : Fin 6) ∈ A then
+            if (5 : Fin 6) ∈ A then 5 else 2
+          else
+            if (5 : Fin 6) ∈ A then 1 else 4
+        else
+          if (4 : Fin 6) ∈ A then
+            if (5 : Fin 6) ∈ A then 1 else 3
+          else
+            if (5 : Fin 6) ∈ A then 3 else 0
 
 theorem H6_upper : atMostThreshold 6 3 :=
-  ⟨f6, by unfold coversAtThreshold subsetImage f6; decide +kernel⟩
+  ⟨f6, covers_of_card_eq f6 (by unfold subsetImage f6; decide +kernel)⟩
 
 theorem H6 : isThreshold 6 3 := ⟨H6_upper, Or.inr H6_lower⟩
 
@@ -133,29 +249,145 @@ theorem H6 : isThreshold 6 3 := ⟨H6_upper, Or.inr H6_lower⟩
 
 
 /-- The witness for `H(7) ≤ 4`, from
-`preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/witnesses/H_n7_m4.json`.
-Sets not listed map to `0`. -/
+`preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/witnesses/H_n7_m4.json`,
+written as a decision tree on membership of `0, 1, …, 6`. -/
 def f7 (A : Finset (Fin 7)) : Fin 7 :=
-  if A = {0} then 5 else if A = {1} then 1 else if A = {2} then 5 else if A = {3} then 3 else
-  if A = {4} then 4 else if A = {5} then 5 else if A = {6} then 6 else
-  if A = {0, 1} then 2 else if A = {0, 2} then 2 else if A = {0, 3} then 2 else
-  if A = {0, 4} then 2 else if A = {1, 2} then 2 else if A = {1, 3} then 1 else
-  if A = {1, 4} then 3 else if A = {2, 3} then 4 else if A = {2, 4} then 1 else
-  if A = {2, 5} then 6 else if A = {2, 6} then 3 else if A = {3, 4} then 2 else
-  if A = {3, 5} then 1 else if A = {0, 1, 5} then 6 else if A = {0, 2, 3} then 6 else
-  if A = {0, 2, 5} then 4 else if A = {0, 5, 6} then 3 else if A = {1, 3, 4} then 6 else
-  if A = {1, 3, 6} then 4 else if A = {0, 1, 2, 4} then 6 else if A = {0, 1, 2, 5} then 3 else
-  if A = {0, 1, 2, 6} then 4 else if A = {0, 1, 3, 5} then 4 else
-  if A = {0, 1, 5, 6} then 4 else if A = {0, 2, 3, 6} then 1 else
-  if A = {0, 2, 4, 5} then 3 else if A = {0, 2, 5, 6} then 1 else
-  if A = {0, 3, 4, 5} then 6 else if A = {0, 3, 4, 6} then 1 else
-  if A = {0, 3, 5, 6} then 4 else if A = {0, 4, 5, 6} then 1 else
-  if A = {1, 2, 5, 6} then 4 else if A = {1, 3, 4, 6} then 5 else
-  if A = {1, 3, 5, 6} then 2 else if A = {1, 4, 5, 6} then 2 else
-  if A = {2, 3, 5, 6} then 2 else if A = {2, 4, 5, 6} then 2 else 0
+  if (0 : Fin 7) ∈ A then
+    if (1 : Fin 7) ∈ A then
+      if (2 : Fin 7) ∈ A then
+        if (3 : Fin 7) ∈ A then
+          0
+        else
+          if (4 : Fin 7) ∈ A then
+            if (5 : Fin 7) ∈ A then 0 else if (6 : Fin 7) ∈ A then 0 else 6
+          else
+            if (5 : Fin 7) ∈ A then
+              if (6 : Fin 7) ∈ A then 0 else 3
+            else
+              if (6 : Fin 7) ∈ A then 4 else 0
+      else
+        if (3 : Fin 7) ∈ A then
+          if (4 : Fin 7) ∈ A then
+            0
+          else
+            if (5 : Fin 7) ∈ A then if (6 : Fin 7) ∈ A then 0 else 4 else 0
+        else
+          if (4 : Fin 7) ∈ A then
+            0
+          else
+            if (5 : Fin 7) ∈ A then
+              if (6 : Fin 7) ∈ A then 4 else 6
+            else
+              if (6 : Fin 7) ∈ A then 0 else 2
+    else
+      if (2 : Fin 7) ∈ A then
+        if (3 : Fin 7) ∈ A then
+          if (4 : Fin 7) ∈ A then
+            0
+          else
+            if (5 : Fin 7) ∈ A then 0 else if (6 : Fin 7) ∈ A then 1 else 6
+        else
+          if (4 : Fin 7) ∈ A then
+            if (5 : Fin 7) ∈ A then if (6 : Fin 7) ∈ A then 0 else 3 else 0
+          else
+            if (5 : Fin 7) ∈ A then
+              if (6 : Fin 7) ∈ A then 1 else 4
+            else
+              if (6 : Fin 7) ∈ A then 0 else 2
+      else
+        if (3 : Fin 7) ∈ A then
+          if (4 : Fin 7) ∈ A then
+            if (5 : Fin 7) ∈ A then
+              if (6 : Fin 7) ∈ A then 0 else 6
+            else
+              if (6 : Fin 7) ∈ A then 1 else 0
+          else
+            if (5 : Fin 7) ∈ A then
+              if (6 : Fin 7) ∈ A then 4 else 0
+            else
+              if (6 : Fin 7) ∈ A then 0 else 2
+        else
+          if (4 : Fin 7) ∈ A then
+            if (5 : Fin 7) ∈ A then
+              if (6 : Fin 7) ∈ A then 1 else 0
+            else
+              if (6 : Fin 7) ∈ A then 0 else 2
+          else
+            if (5 : Fin 7) ∈ A then
+              if (6 : Fin 7) ∈ A then 3 else 0
+            else
+              if (6 : Fin 7) ∈ A then 0 else 5
+  else
+    if (1 : Fin 7) ∈ A then
+      if (2 : Fin 7) ∈ A then
+        if (3 : Fin 7) ∈ A then
+          0
+        else
+          if (4 : Fin 7) ∈ A then
+            0
+          else
+            if (5 : Fin 7) ∈ A then
+              if (6 : Fin 7) ∈ A then 4 else 0
+            else
+              if (6 : Fin 7) ∈ A then 0 else 2
+      else
+        if (3 : Fin 7) ∈ A then
+          if (4 : Fin 7) ∈ A then
+            if (5 : Fin 7) ∈ A then 0 else if (6 : Fin 7) ∈ A then 5 else 6
+          else
+            if (5 : Fin 7) ∈ A then
+              if (6 : Fin 7) ∈ A then 2 else 0
+            else
+              if (6 : Fin 7) ∈ A then 4 else 1
+        else
+          if (4 : Fin 7) ∈ A then
+            if (5 : Fin 7) ∈ A then
+              if (6 : Fin 7) ∈ A then 2 else 0
+            else
+              if (6 : Fin 7) ∈ A then 0 else 3
+          else
+            if (5 : Fin 7) ∈ A then 0 else if (6 : Fin 7) ∈ A then 0 else 1
+    else
+      if (2 : Fin 7) ∈ A then
+        if (3 : Fin 7) ∈ A then
+          if (4 : Fin 7) ∈ A then
+            0
+          else
+            if (5 : Fin 7) ∈ A then
+              if (6 : Fin 7) ∈ A then 2 else 0
+            else
+              if (6 : Fin 7) ∈ A then 0 else 4
+        else
+          if (4 : Fin 7) ∈ A then
+            if (5 : Fin 7) ∈ A then
+              if (6 : Fin 7) ∈ A then 2 else 0
+            else
+              if (6 : Fin 7) ∈ A then 0 else 1
+          else
+            if (5 : Fin 7) ∈ A then
+              if (6 : Fin 7) ∈ A then 0 else 6
+            else
+              if (6 : Fin 7) ∈ A then 3 else 5
+      else
+        if (3 : Fin 7) ∈ A then
+          if (4 : Fin 7) ∈ A then
+            if (5 : Fin 7) ∈ A then 0 else if (6 : Fin 7) ∈ A then 0 else 2
+          else
+            if (5 : Fin 7) ∈ A then
+              if (6 : Fin 7) ∈ A then 0 else 1
+            else
+              if (6 : Fin 7) ∈ A then 0 else 3
+        else
+          if (4 : Fin 7) ∈ A then
+            if (5 : Fin 7) ∈ A then 0 else if (6 : Fin 7) ∈ A then 0 else 4
+          else
+            if (5 : Fin 7) ∈ A then
+              if (6 : Fin 7) ∈ A then 0 else 5
+            else
+              if (6 : Fin 7) ∈ A then 6 else 0
 
 theorem H7_upper : atMostThreshold 7 4 :=
-  ⟨f7, by unfold coversAtThreshold subsetImage f7; decide +kernel⟩
+  ⟨f7, covers_of_card_eq f7 (by unfold subsetImage f7; decide +kernel)⟩
 
 /-- `H(7) > 3`. Certified outside Lean: UNSAT of the symmetry-reduced instance
 `H_n7_m3_sym.cnf` (DRAT proof checked by `drat-trim`, see `verification/proofs/MANIFEST.md`)
@@ -164,7 +396,277 @@ theorem H7_lower : belowThreshold 7 3 := by sorry
 
 theorem H7 : isThreshold 7 4 := ⟨H7_upper, Or.inr H7_lower⟩
 
-theorem H8 : isThreshold 8 4 := by sorry
+/-! ### `H(8) = 4` -/
+
+/-- The witness for `H(8) ≤ 4`, from
+`preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/witnesses/H_n8_m4.json`,
+written as a decision tree on membership of `0, 1, …, 7`. -/
+def f8 (A : Finset (Fin 8)) : Fin 8 :=
+  if (0 : Fin 8) ∈ A then
+    if (1 : Fin 8) ∈ A then
+      if (2 : Fin 8) ∈ A then
+        if (3 : Fin 8) ∈ A then
+          0
+        else
+          if (4 : Fin 8) ∈ A then
+            if (5 : Fin 8) ∈ A then
+              0
+            else
+              if (6 : Fin 8) ∈ A then 0 else if (7 : Fin 8) ∈ A then 0 else 3
+          else
+            if (5 : Fin 8) ∈ A then
+              if (6 : Fin 8) ∈ A then 0 else if (7 : Fin 8) ∈ A then 0 else 3
+            else
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 0 else 3
+              else
+                if (7 : Fin 8) ∈ A then 6 else 2
+      else
+        if (3 : Fin 8) ∈ A then
+          if (4 : Fin 8) ∈ A then
+            if (5 : Fin 8) ∈ A then
+              0
+            else
+              if (6 : Fin 8) ∈ A then 0 else if (7 : Fin 8) ∈ A then 0 else 7
+          else
+            if (5 : Fin 8) ∈ A then
+              0
+            else
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 0 else 1
+              else
+                if (7 : Fin 8) ∈ A then 1 else 3
+        else
+          if (4 : Fin 8) ∈ A then
+            if (5 : Fin 8) ∈ A then
+              if (6 : Fin 8) ∈ A then 0 else if (7 : Fin 8) ∈ A then 0 else 3
+            else
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 0 else 3
+              else
+                if (7 : Fin 8) ∈ A then 2 else 6
+          else
+            if (5 : Fin 8) ∈ A then
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 0 else 3
+              else
+                if (7 : Fin 8) ∈ A then 2 else 7
+            else
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 1 else 0
+              else
+                if (7 : Fin 8) ∈ A then 7 else 5
+    else
+      if (2 : Fin 8) ∈ A then
+        if (3 : Fin 8) ∈ A then
+          if (4 : Fin 8) ∈ A then
+            0
+          else
+            if (5 : Fin 8) ∈ A then
+              0
+            else
+              if (6 : Fin 8) ∈ A then 0 else if (7 : Fin 8) ∈ A then 0 else 3
+        else
+          if (4 : Fin 8) ∈ A then
+            if (5 : Fin 8) ∈ A then
+              if (6 : Fin 8) ∈ A then 0 else if (7 : Fin 8) ∈ A then 0 else 2
+            else
+              if (6 : Fin 8) ∈ A then 0 else if (7 : Fin 8) ∈ A then 2 else 7
+          else
+            if (5 : Fin 8) ∈ A then
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 0 else 3
+              else
+                if (7 : Fin 8) ∈ A then 2 else 5
+            else
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 0 else 7
+              else
+                if (7 : Fin 8) ∈ A then 7 else 1
+      else
+        if (3 : Fin 8) ∈ A then
+          if (4 : Fin 8) ∈ A then
+            if (5 : Fin 8) ∈ A then
+              if (6 : Fin 8) ∈ A then 0 else if (7 : Fin 8) ∈ A then 0 else 3
+            else
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 0 else 3
+              else
+                if (7 : Fin 8) ∈ A then 0 else 5
+          else
+            if (5 : Fin 8) ∈ A then
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 0 else 3
+              else
+                if (7 : Fin 8) ∈ A then 0 else 7
+            else
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 1 else 7
+              else
+                if (7 : Fin 8) ∈ A then 6 else 4
+        else
+          if (4 : Fin 8) ∈ A then
+            if (5 : Fin 8) ∈ A then
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 0 else 3
+              else
+                if (7 : Fin 8) ∈ A then 2 else 5
+            else
+              if (6 : Fin 8) ∈ A then 5 else if (7 : Fin 8) ∈ A then 0 else 1
+          else
+            if (5 : Fin 8) ∈ A then
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 5 else 6
+              else
+                if (7 : Fin 8) ∈ A then 6 else 0
+            else
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 6 else 0
+              else
+                if (7 : Fin 8) ∈ A then 0 else 4
+  else
+    if (1 : Fin 8) ∈ A then
+      if (2 : Fin 8) ∈ A then
+        if (3 : Fin 8) ∈ A then
+          if (4 : Fin 8) ∈ A then
+            0
+          else
+            if (5 : Fin 8) ∈ A then
+              0
+            else
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 0 else 1
+              else
+                if (7 : Fin 8) ∈ A then 0 else 3
+        else
+          if (4 : Fin 8) ∈ A then
+            if (5 : Fin 8) ∈ A then
+              0
+            else
+              if (6 : Fin 8) ∈ A then 0 else if (7 : Fin 8) ∈ A then 0 else 2
+          else
+            if (5 : Fin 8) ∈ A then
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 0 else 3
+              else
+                if (7 : Fin 8) ∈ A then 2 else 5
+            else
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 1 else 0
+              else
+                if (7 : Fin 8) ∈ A then 0 else 7
+      else
+        if (3 : Fin 8) ∈ A then
+          if (4 : Fin 8) ∈ A then
+            if (5 : Fin 8) ∈ A then
+              0
+            else
+              if (6 : Fin 8) ∈ A then 0 else if (7 : Fin 8) ∈ A then 0 else 3
+          else
+            if (5 : Fin 8) ∈ A then
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 0 else 3
+              else
+                if (7 : Fin 8) ∈ A then 0 else 7
+            else
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 1 else 7
+              else
+                if (7 : Fin 8) ∈ A then 7 else 6
+        else
+          if (4 : Fin 8) ∈ A then
+            if (5 : Fin 8) ∈ A then
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 0 else 3
+              else
+                if (7 : Fin 8) ∈ A then 0 else 2
+            else
+              if (6 : Fin 8) ∈ A then 0 else if (7 : Fin 8) ∈ A then 0 else 5
+          else
+            if (5 : Fin 8) ∈ A then
+              if (6 : Fin 8) ∈ A then if (7 : Fin 8) ∈ A then 5 else 6 else 0
+            else
+              if (6 : Fin 8) ∈ A then 0 else if (7 : Fin 8) ∈ A then 0 else 4
+    else
+      if (2 : Fin 8) ∈ A then
+        if (3 : Fin 8) ∈ A then
+          if (4 : Fin 8) ∈ A then
+            0
+          else
+            if (5 : Fin 8) ∈ A then
+              0
+            else
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 0 else 3
+              else
+                if (7 : Fin 8) ∈ A then 1 else 7
+        else
+          if (4 : Fin 8) ∈ A then
+            if (5 : Fin 8) ∈ A then
+              if (6 : Fin 8) ∈ A then 0 else if (7 : Fin 8) ∈ A then 2 else 5
+            else
+              if (7 : Fin 8) ∈ A then 0 else 3
+          else
+            if (5 : Fin 8) ∈ A then
+              if (6 : Fin 8) ∈ A then 0 else if (7 : Fin 8) ∈ A then 0 else 6
+            else
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 0 else 6
+              else
+                if (7 : Fin 8) ∈ A then 5 else 4
+      else
+        if (3 : Fin 8) ∈ A then
+          if (4 : Fin 8) ∈ A then
+            if (5 : Fin 8) ∈ A then
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 0 else 3
+              else
+                if (7 : Fin 8) ∈ A then 0 else 4
+            else
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 0 else 6
+              else
+                if (7 : Fin 8) ∈ A then 7 else 6
+          else
+            if (5 : Fin 8) ∈ A then
+              if (6 : Fin 8) ∈ A then 0 else if (7 : Fin 8) ∈ A then 5 else 6
+            else
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 0 else 5
+              else
+                if (7 : Fin 8) ∈ A then 4 else 2
+        else
+          if (4 : Fin 8) ∈ A then
+            if (5 : Fin 8) ∈ A then
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 0 else 5
+              else
+                if (7 : Fin 8) ∈ A then 7 else 0
+            else
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 4 else 7
+              else
+                if (7 : Fin 8) ∈ A then 6 else 1
+          else
+            if (5 : Fin 8) ∈ A then
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 7 else 0
+              else
+                if (7 : Fin 8) ∈ A then 0 else 1
+            else
+              if (6 : Fin 8) ∈ A then
+                if (7 : Fin 8) ∈ A then 0 else 2
+              else
+                if (7 : Fin 8) ∈ A then 3 else 0
+
+theorem H8_upper : atMostThreshold 8 4 :=
+  ⟨f8, covers_of_card_eq f8 (by unfold subsetImage f8; decide +kernel)⟩
+
+/-- `H(8) > 3`. Certified outside Lean: UNSAT of `H_n8_m3.cnf` (DRAT proof checked by
+`drat-trim`, see `verification/proofs/MANIFEST.md`). -/
+theorem H8_lower : belowThreshold 8 3 := by sorry
+
+theorem H8 : isThreshold 8 4 := ⟨H8_upper, Or.inr H8_lower⟩
 
 /-! ### Corollaries of the placeholders: strict improvements over ⌈log₂ n⌉ -/
 

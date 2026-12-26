@@ -90,9 +90,10 @@ in Lean 4 in the shared library [`../../lean`](../../lean/README.md), under the
 module path `Qvanta.Combinatorics.ErdosHajnalThreshold` (files in
 `lean/Qvanta/Combinatorics/ErdosHajnalThreshold/`; `Main.lean` imports all of
 them). `H(4) = H(5) = H(6) = 3` are proved in Lean (theorems `H4`, `H5`,
-`H6`), and so is the upper bound `H(7) <= 4` (`H7_upper`). The only
-`sorry`s are the placeholders `H7_lower` and `H8` in `SmallCases.lean`, for
-the SAT-certified bounds `H(7) > 3` and `H(8) = 4`; no result described in the
+`H6`), and so are the upper bounds `H(7) <= 4` and `H(8) <= 4` (`H7_upper`,
+`H8_upper`). The only `sorry`s are the placeholders `H7_lower` and
+`H8_lower` in `SmallCases.lean`, for the SAT-certified lower bounds
+`H(7) > 3` and `H(8) > 3`; no result described in the
 paper as machine-checked uses them. From `lean/`:
 
 ```sh

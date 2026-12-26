@@ -22,4 +22,4 @@ lake exe cache get
 lake build
 ```
 
-The only `sorry` warnings are the placeholders `H7_lower` and `H8` in `Qvanta/Combinatorics/ErdosHajnalThreshold/SmallCases.lean`, for the SAT-certified lower bounds $H(7) > 3$ and $H(8) > 3$ and the value $H(8)$; $H(4) = H(5) = H(6) = 3$ and the upper bound $H(7) \le 4$ (`H7_upper`) are proved in Lean. Only the corollary `H7_H8_sharp` depends on them.
+The only `sorry` warnings are the placeholders `H7_lower` and `H8_lower` in `Qvanta/Combinatorics/ErdosHajnalThreshold/SmallCases.lean`, for the SAT-certified lower bounds $H(7) > 3$ and $H(8) > 3$; $H(4) = H(5) = H(6) = 3$ and the upper bounds $H(7) \le 4$, $H(8) \le 4$ (`H7_upper`, `H8_upper`) are proved in Lean. Only `H7`, `H8` and the corollary `H7_H8_sharp` depend on them.
