@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+  - package-ecosystem: "pip"
+    directory: "/preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
