@@ -73,3 +73,7 @@ preprints/*/verification/tools/
 
 # Privacy and secrets hygiene (workspace cleanup)
 .wrangler/
+
+# ---------- Proof surfaces: intermediate data (Proof.html is kept) ----------
+visualization/decls.json
+visualization/graph.json

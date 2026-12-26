@@ -2,6 +2,16 @@
 
 For any withdrawn papers, their README files explain the gap and link to the retracted manuscript. For any updated papers, previously published editions remain accessible through the version notes in their README.
 
+## December 25, 2026
+
+**Revision**
+
+*The Erdős–Straus conjecture* ([family 001](CONTENTS.md#family-001)). The second half of the search reduction, the extended dispatch theorem and the no-go theorems for the standard templates, earlier proved on paper only, are now proved in Lean. Citations to Yamamoto, Li Delang and Terzi were checked against the original articles, and the six classes modulo 840 are credited to Yamamoto and Mordell.
+
+*The Erdős–Hajnal threshold* ([family 002](CONTENTS.md#family-002)). H(4), H(5) and H(6) are now proved in Lean, as are the upper bounds H(7) ≤ 4 and H(8) ≤ 4; only the SAT-certified lower bounds H(7) > 3 and H(8) > 3 remain outside Lean. A new lemma proves H(n) ≤ H_EH(n) ≤ H(n) + 1 for the set-mapping convention. The list of n ≤ 20 with H(n) > ⌈log₂ n⌉ no longer includes n = 17.
+
+Both manuscripts were reviewed for mathematics, scope of claims and wording, and now build with Lean and Mathlib 4.37.1. The README shows each Lean proof as a [dependency surface](README.md#two-views-of-the-proofs).
+
 ## December 21, 2026
 
 **Initial Release**

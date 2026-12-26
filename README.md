@@ -18,12 +18,24 @@ The current catalogue contains 2 manuscripts organized into 2 families. A family
 - Use the [manuscript map](CONTENTS.md) to find individual papers and their supporting materials.
 - The [`preprints/`](preprints/) directory contains PDFs, source files, and manuscript-specific citation, build and verification instructions.
 - The [Lean library](lean/README.md) and [formalization catalogue](lean/formalization.yaml) describe the available formal proofs, their associated papers, and verification configurations. See the [Comparator instructions](lean/ComparatorChallenges/README.md) for additional checking instructions.
+- [Two views of the proofs](#two-views-of-the-proofs) shows each paper's Lean proof as a dependency surface.
 - Updates to the repo are described in the [history](history.md).
 
 | Family | Erdős problem | Subject | Status on [erdosproblems.com](https://www.erdosproblems.com/) |
 |---|---|---|---|
 | 001 | [#242](https://www.erdosproblems.com/242) | [Structural reductions and parametric progress on the Erdős–Straus conjecture](preprints/Structural-reductions-and-parametric-progress-on-the-Erdos-Straus-conjecture-December-21-2026/paper.pdf) | Open |
 | 002 | [#624](https://www.erdosproblems.com/624) | [The Erdős–Hajnal threshold H(n)](preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/paper.pdf) | Open on the site; a disproof by Howe, Huffman, Kohlmeyer and Kruer (November 2026, not yet refereed) has Lean proofs, and Formal Conjectures marks the problem solved (false) |
+
+## Two views of the proofs
+
+| Erdős–Straus | Erdős–Hajnal threshold |
+|---|---|
+| ![Erdős–Straus proof surface: one broad lobe over a ring of short branches](figures/erdos-straus.png) | ![Erdős–Hajnal threshold proof surface: several long arms around a folded core](figures/erdos-hajnal.png) |
+| 52 declarations · 80 dependencies · depth 3 | 67 declarations · 166 dependencies · depth 6 |
+
+Each dot is a theorem or definition in the paper's Lean files, reachable from `Main`, which links to the results no other declaration of the paper uses. A dependency is a declaration whose type or proof uses another, as Lean records it in the compiled proof; Mathlib and Lean core are excluded. The Erdős–Straus proof is shallow: most of its results are independent parametric families resting on a few shared lemmas. The Erdős–Hajnal proof builds the threshold bounds in layers, from the counting and pair-collision lemmas up to the window bound and the small values. Each surface uses the same camera, lighting and algorithm; its relief reflects a smoothed density of dependency connections plus an artistic ripple. The colors group source files and do not measure correctness, difficulty or mathematical importance.
+
+Open [`visualization/Proof.html`](visualization/Proof.html) in a browser to rotate the surfaces, switch to the 2D map and inspect each declaration, with a link to its Lean source. To rebuild it after `lake build` in `lean/`, run `python3 visualization/map.py`; `python3 visualization/render.py <path-to-Chrome>` redraws the two figures. The geometry and drawing code are those of Qvanta Group's Riemann hypothesis reproduction; Mr. Mathematik's [Inside the 17-Million-Line Proof of the Riemann Hypothesis](https://www.youtube.com/watch?v=rO9WQuGAUh4) inspired the organism metaphor.
 
 ## How the results were produced
 
