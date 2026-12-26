@@ -668,7 +668,7 @@ theorem H8_lower : belowThreshold 8 3 := by sorry
 
 theorem H8 : isThreshold 8 4 := ⟨H8_upper, Or.inr H8_lower⟩
 
-/-! ### Corollaries of the placeholders: strict improvements over ⌈log₂ n⌉ -/
+/-! ### Strict improvements over ⌈log₂ n⌉ (`H7_H8_sharp` depends on the SAT placeholders; `H4_sharp` does not) -/
 
 theorem H4_sharp : ceilLog2 4 < 3 ∧ isThreshold 4 3 := by
   refine ⟨?_, H4⟩
