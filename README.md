@@ -18,13 +18,32 @@ The current catalogue contains 2 manuscripts organized into 2 families. A family
 - Use the [manuscript map](CONTENTS.md) to find individual papers and their supporting materials.
 - The [`preprints/`](preprints/) directory contains PDFs, source files, and manuscript-specific citation, build and verification instructions.
 - The [Lean library](lean/README.md) and [formalization catalogue](lean/formalization.yaml) describe the available formal proofs, their associated papers, and verification configurations. See the [Comparator instructions](lean/ComparatorChallenges/README.md) for additional checking instructions.
-- [Two views of the proofs](#two-views-of-the-proofs) shows each paper's Lean proof as a dependency surface.
+- [What is proved](#what-is-proved) lists each result and how it is checked, and [Two views of the proofs](#two-views-of-the-proofs) shows each paper's Lean proof as a dependency surface.
 - Updates to the repo are described in the [history](history.md).
 
 | Family | Erdős problem | Subject | Status on [erdosproblems.com](https://www.erdosproblems.com/) |
 |---|---|---|---|
 | 001 | [#242](https://www.erdosproblems.com/242) | [Structural reductions and parametric progress on the Erdős–Straus conjecture](preprints/Structural-reductions-and-parametric-progress-on-the-Erdos-Straus-conjecture-December-21-2026/paper.pdf) | Open |
 | 002 | [#624](https://www.erdosproblems.com/624) | [The Erdős–Hajnal threshold H(n)](preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/paper.pdf) | Open on the site; a disproof by Howe, Huffman, Kohlmeyer and Kruer (November 2026, not yet refereed) has Lean proofs, and Formal Conjectures marks the problem solved (false) |
+
+## What is proved
+
+Every result marked **Lean** below is checked by Lean 4.37.1 with Mathlib, uses only the axioms `propext`, `Classical.choice` and `Quot.sound` (no `sorry`). The headline results are catalogued in [`lean/formalization.yaml`](lean/formalization.yaml), and the theorems in the five [Comparator challenges](lean/ComparatorChallenges/README.md) were also accepted by all six kernels that Comparator runs.
+
+| Paper | Result | How it is checked |
+|---|---|---|
+| Erdős–Straus (#242) | A counterexample to the conjecture would have to include a prime (`disproof_requires_prime_counterexample`) | Lean, Comparator |
+| | Six new parametric families, n = 72t + 17, 120t + 41, 24t + 17, 168t + 97, 168t + 145 and 56t + 17, each with an explicit solution (`erdosStraus_72t17`, …) | Lean, Comparator |
+| | If every prime p ≤ B has a solution, so does every n with 2 ≤ n ≤ B (`of_primes_le`) | Lean, Comparator |
+| | Every n ≥ 2 with n ≡ 2 (mod 5), or n ≡ 3, 5 or 6 (mod 7), has a solution (`crt_ext`) | Lean, Comparator |
+| | No family of the paper's linear forms covers a Mordell residue class modulo 840 (`LM_nogo_A` to `LM_nogo_D`) | Lean, Comparator |
+| Erdős–Hajnal (#624) | H(2^k) ≥ k + 1 for every k ≥ 4 (`not_achievable_pow2_k`) | Lean, Comparator |
+| | H(n) ≥ k + 1 for k ≥ 4 and 2^k − ⌊k/2⌋ + 2 ≤ n ≤ 2^k (`window_lower_not_achievable`) | Lean, Comparator |
+| | H(1), …, H(6) = 0, 1, 2, 3, 3, 3 (`H1` to `H6`) | Lean |
+| | H(7) ≤ 4 and H(8) ≤ 4 (`H7_upper`, `H8_upper`) | Lean |
+| | H(7) > 3 and H(8) > 3, so H(7) = H(8) = 4 | SAT solver, with DRAT proofs checked by `drat-trim`; these are the only two `sorry`s in the Lean library (`H7_lower`, `H8_lower`) |
+
+The computations behind each paper (identity checks, coverage searches, witnesses and SAT certificates) are in its `verification/` folder, with instructions in the paper's README. Neither paper proves or disproves its Erdős problem.
 
 ## Two views of the proofs
 
