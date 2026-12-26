@@ -11,8 +11,6 @@
 \usepackage{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.18}
 \definecolor{linkblue}{RGB}{28,65,105}
 \usepackage[colorlinks=true,allcolors=linkblue]{hyperref}
 \hypersetup{pdftitle={Structural reductions and parametric progress on the Erdos-Straus conjecture},
@@ -77,10 +75,7 @@ We situate this work against Mordell's modular reduction, Vaughan's density
 bound, and published large-scale verification, and identify the six residue
 classes modulo~\(840\) as the outstanding analytic target.
 On Bloom's Erd\H{o}s Problems site the distinct-denominator form is
-problem~\#242. The aim of this paper is to use machine learning and Lean
-proofs on problems from that site, in order to prove a statement, find a
-counterexample, or record partial results that Lean can check. The
-certificate below gives partial results toward the classical (not
+problem~\#242. The results here are partial results toward the classical (not
 necessarily distinct) form of the conjecture underlying \#242; problem \#242
 itself asks, for every \(n>2\), for distinct denominators \(x<y<z\). Akaka's 2026 preprint gives a
 cubic lower bound for one restricted class of solutions at almost all primes;
@@ -154,40 +149,11 @@ verification through \(10^{18}\), Mordell's six classes modulo \(840\),
 Terzi's refinement, Vaughan's exceptional-set bound, the equivalent
 congruence formulation for primes in Theorem~1 of Bloom and
 Elsholtz~\cite{bloomelsholtz2022}, and the counting theorems of Elsholtz--Tao
-and Elsholtz--Planitzer. Since 6 October 2026 the site prints neither an
-open/solved label nor a solved percentage~\cite{EPchanges}. The counts in
-\Cref{fig:ep-status} are read from the external database linked on each
-problem page~\cite{EPdb}, commit \texttt{c2fa0ff} of 26 October 2026, which
-lists the same \(1221\) problems the site reported on 27 October 2026.
+and Elsholtz--Planitzer. A single counterexample \(n\) would decide it, and none is known.
 
-In that database a problem is settled when a human reading records it as
-proved (\(336\)), disproved (\(139\)), or otherwise solved (\(101\)): \(576\)
-problems. The other \(645\) are unresolved. Of those, \(593\) are open with no
-finite criterion on record; \(40\) remain open and would be settled by a
-finite witness or a finite check (\(25\) falsifiable, \(7\) verifiable, \(8\)
-decidable); and \(12\) are recorded as independent of \(\mathrm{ZFC}\) or as
-holding in only one direction (\(3\) independent, \(3\) not provable, \(6\)
-not disprovable). Problem \#242 is one of the \(25\) falsifiable entries: one
-counterexample \(n\) would decide it, and none is known. Problem \#623 on the
-same site is a different question, on set mappings of a set of cardinality
-\(\aleph_\omega\)~\cite{EP623}.
-
-Of the \(1221\) statements, \(974\) are formalized in the Formal Conjectures
-repository. A solution, as opposed to the statement, is formalized in Lean
-for \(318\) problems: \(183\) of the proved ones, \(97\) of the disproved ones,
-\(33\) of the otherwise solved ones, and \(5\) that remain informally open
-while a Lean script is on record. The database has no difficulty grade.
-Bloom's note of 8 October 2026 on one machine-assisted release lists claims
-touching \(25\) problems, \(21\) of them with Lean scripts, and treats the
-scripts as material still to be read~\cite{EPopenai}.
-
-\paragraph{Aim.}
-The aim is to use machine learning and Lean proofs on problems from this
-list, and thereby to prove a statement, find a counterexample, or record a
-partial result that a proof assistant can check. For problem \#242 the
-outcome here is a set of partial results toward the classical (not
-necessarily distinct) form of the conjecture underlying \#242: the prime
-reduction and the parametric families are checked in Lean~4 with no
+\paragraph{Scope of the formalization.}
+The results here are partial results toward the classical (not necessarily
+distinct) form of the conjecture underlying \#242, checked in Lean~4 with no
 \texttt{sorry}. The Lean predicate allows repeated denominators (for
 example the witness \((u,t,t)\) for \(n\equiv 3\pmod 4\), or
 \((43,258,258)\) for \(n=129\)), whereas \#242 asks for distinct
@@ -205,37 +171,8 @@ of the parameter and the prime reduction, not finite checks.
 A counterexample to the classical form would be
 a single integer \(n\) in one of Mordell's six classes modulo \(840\). The
 conjecture for every \(n\ge 2\) remains open, and those six classes lie
-outside the certificate. \Cref{fig:ep-status} shows where \#242 sits in the
-list: among the \(25\) falsifiable problems.
+outside the certificate.
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-    ybar,
-    bar width=16pt,
-    width=0.92\textwidth,
-    height=6.4cm,
-    ymin=0, ymax=780,
-    ylabel={Problems},
-    symbolic x coords={Settled,Open,Finite test,Set-theoretic},
-    xtick=data,
-    nodes near coords,
-    every node near coord/.append style={font=\small,/pgf/number format/fixed,/pgf/number format/precision=0},
-    enlarge x limits=0.18,
-    tick label style={font=\small},
-    label style={font=\small},
-]
-\addplot coordinates {(Settled,576) (Open,593) (Finite test,40) (Set-theoretic,12)};
-\end{axis}
-\end{tikzpicture}
-\caption{Informal status of the \(1221\) problems in the Erd\H{o}s Problems
-database~\cite{EPdb} on 26 October 2026. Settled means proved, disproved, or
-otherwise solved (\(336+139+101\)). Finite test means falsifiable, verifiable,
-or decidable (\(25+7+8\)); problem \#242 is falsifiable. Set-theoretic means
-independent, not provable, or not disprovable (\(3+3+6\)).}
-\label{fig:ep-status}
-\end{figure}
 
 \paragraph{A counting claim, and what is proved here.}
 On 27 October 2026 the proof-claim entry on~\cite{EP242} pointed to Akaka's

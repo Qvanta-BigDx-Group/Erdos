@@ -11,8 +11,6 @@
 \usepackage{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.18}
 \definecolor{linkblue}{RGB}{28,65,105}
 \usepackage[colorlinks=true,allcolors=linkblue]{hyperref}
 \hypersetup{pdftitle={The Erdos-Hajnal threshold H(n)},
@@ -73,10 +71,7 @@ Scripts: \path{verification/}; Lean~4 formalisation of the proved results:
 On the Erd\H{o}s Problems site this statement is problem \#624.
 Problem \#623 is a different question of Erd\H{o}s and Hajnal, on set mappings
 of a set of cardinality $\aleph_\omega$.
-The paper is one test of what machine learning and Lean can do on problems
-from that site: prove a statement, find a counterexample, or at least record a
-partial proof that Lean can check. For \#624 the outcome here is a partial
-proof of lower bounds. None of the results proved here would be contradicted by
+The results here are partial: lower bounds, checked in Lean. None of the results proved here would be contradicted by
 the disproof of~\cite{HHKK624}: they give only
 $H(n)\geq\lceil\log_2 n\rceil+1$ for particular $n$.
 
@@ -156,67 +151,12 @@ constant and the values of $\liminf$ and $\limsup$ of $H(n)-\log_2 n$
 either way: they give only $H(n)\geq\lceil\log_2 n\rceil+1$ for particular
 $n$, which is compatible with $H(n)\leq\log_2 n+O(1)$.
 
-\paragraph{The Erd\H{o}s Problems site.}
-Bloom's site~\cite{EPsite} held $1221$ problems on 27 October 2026. The status
-counts below are those of the linked database at commit \texttt{c2fa0ff}
-(26 October 2026), the same total; they predate the December 2026 changes
-to the record of \#624 described above. A problem is settled there when a human
-reading records it as proved ($336$), disproved ($139$), or otherwise solved
-($101$): $576$ problems. The other $645$ are unresolved: $593$ open with no
-finite criterion on record, $40$ still open but reduced to a finite witness
-or a finite check ($25$ falsifiable, $7$ verifiable, $8$ decidable), and $12$
-recorded as independent of ZFC or as holding in only one direction
-($3$ independent, $3$ not provable, $6$ not disprovable).
-Of the $1221$ statements, $974$ are formalized. A solution is formalized in
-Lean for $318$ problems ($183$ proved, $97$ disproved, $33$ otherwise solved,
-and $5$ still informally open). The database has no difficulty grade. Bloom's
-note of 8 October 2026 on one machine-assisted release lists claims touching
-$25$ problems, $21$ of them with Lean scripts, and treats those scripts as
-material still to be read~\cite{EPopenai}.
-
-\paragraph{Aim.}
-We use machine learning and Lean on problems from this list, looking for a
-proof, a counterexample, or at least a partial proof that a proof assistant
-can check. For problem \#624 the outcome here is a partial proof of lower bounds:
- the counting bounds, Alon's bound $H(2^k)\ge k+1$
-for $k\ge 4$, and the window bound of Corollary~\ref{thm:window-lower} are
-checked in Lean~4 with no \texttt{sorry}. A counterexample to \#624 is
-a sequence of ground sets along which $H(n)-\log_2 n$ stays bounded; this is
-what~\cite{HHKK624} claims, along $n=2^d$.
-Figure~\ref{fig:ep-status} shows where
-\#624 sat in the list at commit \texttt{c2fa0ff}: among the $593$ open problems.
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-    ybar,
-    bar width=16pt,
-    width=0.92\textwidth,
-    height=6.4cm,
-    ymin=0, ymax=780,
-    ylabel={Problems},
-    symbolic x coords={Settled,Open,Finite test,Set-theoretic},
-    xtick=data,
-    nodes near coords,
-    every node near coord/.append style={font=\small,/pgf/number format/fixed,/pgf/number format/precision=0},
-    enlarge x limits=0.18,
-    tick label style={font=\small},
-    label style={font=\small},
-]
-\addplot coordinates {(Settled,576) (Open,593) (Finite test,40) (Set-theoretic,12)};
-\end{axis}
-\end{tikzpicture}
-\caption{Informal status of the $1221$ problems in the Erd\H{o}s Problems
-database~\cite{EPdb} on 26 October 2026. Settled means proved, disproved, or
-otherwise solved ($336+139+101$). Finite test means falsifiable, verifiable,
-or decidable ($25+7+8$). Set-theoretic means independent, not provable, or
-not disprovable ($3+3+6$). Problem \#624 is one of the $593$ open problems.
-Problem \#623~\cite{EP623} is the set-mapping question for a ground set of
-cardinality $\aleph_\omega$, also open in the same database, and is not the
-threshold $H(n)$ studied here.}
-\label{fig:ep-status}
-\end{figure}
+\paragraph{Scope of the formalization.}
+The counting bounds, Alon's bound $H(2^k)\ge k+1$ for $k\ge 4$, and the
+window bound of Corollary~\ref{thm:window-lower} are checked in Lean~4 with
+no \texttt{sorry}. A counterexample to \#624 is a sequence of ground sets
+along which $H(n)-\log_2 n$ stays bounded; this is what~\cite{HHKK624}
+claims, along $n=2^d$.
 
 The Lean~4 files in \path{lean/Qvanta/Combinatorics/ErdosHajnalThreshold/} are the partial proof named
 above. The limit~\eqref{eq:target} is not among the checked theorems, and
