@@ -1,0 +1,16 @@
+{
+ "Qvanta.Combinatorics.ErdosHajnalThreshold.AlonBound": 12.4,
+ "Qvanta.Combinatorics.ErdosHajnalThreshold.CountingBound": 6.3,
+ "Qvanta.Combinatorics.ErdosHajnalThreshold.Defs": 2.1,
+ "Qvanta.Combinatorics.ErdosHajnalThreshold.FiberBound": 3.4,
+ "Qvanta.Combinatorics.ErdosHajnalThreshold.Log2": 4.6,
+ "Qvanta.Combinatorics.ErdosHajnalThreshold.Main": 3.3,
+ "Qvanta.Combinatorics.ErdosHajnalThreshold.SmallCases": 12.9,
+ "Qvanta.Combinatorics.ErdosHajnalThreshold.Threshold": 3.6,
+ "Qvanta.Combinatorics.ErdosHajnalThreshold.Window": 10.7,
+ "Qvanta.NumberTheory.ErdosStraus.ErdosStraus": 4.9,
+ "Qvanta.NumberTheory.ErdosStraus.ErdosStrausAnalysis": 1.6,
+ "Qvanta.NumberTheory.ErdosStraus.ErdosStrausDispatch": 10.6,
+ "Qvanta.NumberTheory.ErdosStraus.ErdosStrausParametric": 9.5,
+ "Qvanta.NumberTheory.ErdosStraus.Main": 2.6
+}

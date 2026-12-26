@@ -4,17 +4,63 @@
 *{box-sizing:border-box}body{margin:0;background:#06141b;color:#d7e9ee;font:14px/1.5 system-ui;display:grid;grid-template-columns:1fr 320px;height:100dvh}main{position:relative;min-height:0;min-width:0;overflow:hidden}canvas{width:100%;height:100%;touch-action:none;cursor:crosshair}aside{overflow:auto;padding:23px;background:#0b2029;border-left:1px solid #22404a}header,footer{position:absolute;left:24px;pointer-events:none;text-shadow:0 1px 5px black}header{top:18px}footer{bottom:18px}h1{font:34px Georgia;margin:0}small,label,footer{color:#88b7bf}button,input,select{background:#12323e;border:1px solid #295061;color:inherit;padding:7px;border-radius:6px;max-width:100%;margin:3px 0;cursor:pointer}button:hover{background:#245361}button,h3{overflow-wrap:anywhere;text-align:left}input,select{width:100%}b,a{color:#82f5ce}hr{border:0;border-top:1px solid #28505c;margin:16px 0}h3{margin:6px 0}#links button{display:block;font-size:12px} @media(max-width:730px){body{grid-template-columns:100%;grid-template-rows:52% 48%}aside{padding:12px}h1{font-size:24px}}
 body.figure{grid-template-columns:100%;grid-template-rows:100%;height:100vh}
 .figure aside,.figure header,.figure footer{display:none}
+
+#focus{position:absolute;bottom:44px;left:23px;padding:9px 14px;max-width:85%;border-left:2px solid #ffd18b;background:#06141be8;overflow-wrap:anywhere;pointer-events:none}
+#focus strong{color:#ffd18b}summary{cursor:pointer;color:#93ddda}details{margin:10px 0}
+#facts{padding:10px 0;overflow-wrap:anywhere}#facts b{display:block}
+#trace{overflow-wrap:anywhere;color:#bad5de;font-size:13px}#theorem{color:#ffd18b}
 </style>
-<main><canvas id=body3 hidden></canvas><canvas id=c></canvas><header><small>ERDŐS PROBLEMS　 /　 LEAN 4</small><h1>Proof anatomy</h1><div id=stats></div></header><footer id=tip>Scroll to zoom · Drag to pan · Click to inspect</footer></main>
-<aside><select id=view><option value=body>3D organism</option><option value=flat>2D import map</option></select><div id=controls><label><input type=checkbox id=skin checked style="width:auto"> Surface</label> · <label>Relief<input type=range min=0 max=140 value=95 id=relief></label></div><div id=note></div><select id=edition><option>Erdős–Straus</option><option>Erdős–Hajnal threshold</option></select><select id=mode><option>Shortest paths</option><option>All dependencies</option><option>Selected neighborhood</option></select>
-<p>Start at <b>Main</b>, which links to the paper's top results. Each dot is a theorem or definition in the paper's Lean files; a line joins a result to one its proof uses. In 3D, related branches share patches. Dense clusters of dependencies raise the surface. Gold marks the selected declaration. Turn off Surface to see internal connections. In 2D, gold traces a shortest path to Main. Mathlib and Lean core are excluded. Colors group source files.</p>
-<label id=level></label><input id=depth type=range min=0><button id=play>Grow</button> <button id=reset>Fit</button>
-<hr><input type=search id=query placeholder="Find a theorem…" autocomplete=off><div id=hits></div><hr><div id=info></div><div id=links></div></aside>
+<main><canvas id=body3 hidden></canvas><canvas id=c></canvas><header><small>ERDŐS PROBLEMS　 /　 LEAN 4</small><h1>Proof anatomy</h1><div id=stats></div></header><div id=focus></div><footer id=tip>Drag to rotate · Scroll to zoom · Click a dot</footer></main>
+<aside><small>QVANTA GROUP　/　LEAN 4</small>
+<select id=theorem>THEOREM_OPTIONS</select>
+<div id=summary></div><button id=locate>Locate result</button> <button id=slow>Slowest file</button><button id=arm>Longest arm</button><button id=math>Mathlib root</button>
+<details><summary>What gives an arm its length?</summary><p>Starting at Main, one shortest path places each dot. Branches receive area according to the number of dots below them. A dot adds 1 + min(100, uses + users)<sup>1.7</sup> to its patch.</p><p>Three smoothing scales combine the weights. Relief pushes dense patches outward. A small sine ripple adds texture only. The longest arm selector uses the underlying radius before this decorative ripple.</p><p>With Mathlib roots, violet dots are the first Mathlib declarations each proof uses. Their internal prerequisites are outside this graph. Gold marks your selection.</p></details>
+<div id=facts></div><details><summary>How was this checked?</summary><p>Lean 4.37.1 and Mathlib v4.37.1 build every file shown here; <b>lake build</b> reports no errors. Each dot lists the axioms its statement and proof use, as <b>#print axioms</b> reports them. Standard means only propext, Classical.choice and Quot.sound.</p><p>Only <b>H7_lower</b> and <b>H8_lower</b> are sorry: the lower bounds H(7) &gt; 3 and H(8) &gt; 3, certified outside Lean by SAT proofs that drat-trim verifies. Dots that depend on them say so.</p><p>Comparator accepts all five challenges in <b>lean/ComparatorChallenges</b>: each statement matches its challenge, uses only the standard axioms, and passes six independent kernels. A dot names its challenge. File times are each file's elaboration time, measured once with <b>lean --profile</b>.</p></details><hr>
+<select id=view><option value=body>3D organism</option><option value=flat>2D import map</option></select><div id=controls><label><input type=checkbox id=skin checked style="width:auto"> Surface</label> · <label>Relief<input type=range min=0 max=140 value=95 id=relief></label></div><div id=note></div><select id=edition><option>Erdős–Straus</option><option>Erdős–Hajnal threshold</option><option>Erdős–Straus · with Mathlib roots</option><option>Erdős–Hajnal · with Mathlib roots</option></select><select id=mode><option>Shortest paths</option><option>All dependencies</option><option>Selected neighborhood</option></select>
+<details><summary>Reading the organism</summary><p><b>● Dot</b> · one theorem or definition of the paper, or, with Mathlib roots, one Mathlib declaration it uses.<br>
+ <b>━ Edge</b> · a use: the statement or proof of one declaration uses the other. Select a dot to see the direction under <b>Uses</b> and <b>Used by</b>.</p>
+ <details><summary style="cursor:pointer;color:#82f5ce">Why are some edges longer?</summary>
+ <p>Each direct use counts as one step. A line stretches farther when the layout puts its endpoints in distant branches. Rotation and perspective also change the length you see. Length says nothing about proof difficulty, size or checking time.</p>
+ <p><b>3D</b> · branches share patches of a sphere. Relief moves dots radially. Gold marks your selection. Turn off Surface to see lines through the body.</p>
+ <p><b>2D</b> · rings show the fewest steps from Main. Colors group source files. Gold traces a shortest path. Mint lines lead to uses, coral lines to users.</p>
+ <p>Shortest paths keeps one parent per declaration. All dependencies restores the cross-links. Lean core is omitted.</p></details>
+</details><label id=level></label><input id=depth type=range min=0><button id=play>Grow</button> <button id=reset>Fit</button>
+<hr><input type=search id=query placeholder="Find a declaration…" autocomplete=off><div id=hits></div><hr><div id=info></div><details><summary>Shortest path to Main</summary><div id=trace></div></details><div id=links></div></aside>
 <script>
 const data=GRAPH_DATA, $=s=>document.getElementById(s),c=$('c'),g=c.getContext('2d'),slider=$('depth'),fmt=n=>n.toLocaleString('en-US')
-let folder,N,E,L,U,Q,D,P,X,Y,C,R,chosen,zoom,ox,oy,scale,timer,drag
+const info=INFO_DATA,STD=['propext','Classical.choice','Quot.sound']
+const isTerm=()=>true
+function isRoot(i){return !!M[i][7]}
+function source(i){return M[i][5]}
+function stats(){let r=Q.filter(isRoot).length;return fmt(Q.length-1-r)+' declarations · '+(r?fmt(r)+' Mathlib roots':fmt(Q.reduce((s,i)=>s+(N[i]==='Main'?0:E[i].length),0))+' dependencies')}
+function syncTheorem(){let p=$('edition').selectedIndex%2;if(info.theorems[$('theorem').selectedIndex][1]!==p)$('theorem').selectedIndex=info.theorems.findIndex(t=>t[1]===p)}
+function locate(){let t=info.theorems[$('theorem').selectedIndex],e=$('edition').selectedIndex
+ if(e%2!==t[1]){$('edition').selectedIndex=t[1]+(e>1?2:0);init()}
+ go(N.indexOf(t[2]))}
+function describe(i){
+ let n=N[i],[m,k,a,b,ax,url,mu,root]=M[i],t=info.times[m],f=$('facts'),first=true
+ $('summary').textContent=info.theorems[$('theorem').selectedIndex][3]
+ $('math').hidden=!Q.some(isRoot)
+ $('focus').innerHTML='<strong></strong><br>'+fmt(L[i])+' lines · '+E[i].length+' uses · '+R[i].length+' users'+(t!=null?' · file '+t+' s':'')
+ $('focus').querySelector('strong').textContent=n==='Main'?'Main · '+E[i].length+' top results':n
+ f.textContent='';let title=document.createElement('b');title.textContent=n;f.append(title)
+ let line=s=>{if(!first)f.append(document.createElement('br'));first=false;f.append(s)}
+ if(n==='Main')line('Root · links to the '+E[i].length+' declarations that no other declaration of the paper uses')
+ else{
+  line(k+' · '+m)
+  if(root)line('Mathlib boundary · internal links omitted')
+  else{
+   line(ax.includes('sorryAx')?'Lean check · uses sorry: a lower bound H(7) > 3 or H(8) > 3, SAT-certified outside Lean':!ax.length?'Lean check · no axioms':'Lean check · axioms '+ax.join(', ')+(ax.every(x=>STD.includes(x))?' · standard only':''))
+   if(info.comparator[n])line('Comparator · challenge '+info.comparator[n]+' accepted')
+   if(t!=null)line('Containing file '+t+' s')
+   line('Mathlib declarations used directly · '+mu)}
+  line('Dot weight '+(1+Math.min(100,E[i].length+R[i].length)**1.7).toFixed(1))}
+ let path=[];for(let j=i;j!=null;j=P[j])path.unshift(N[j])
+ $('trace').textContent=path.join(' → ')
+}
+let folder,N,E,L,Q,D,P,X,Y,C,R,chosen,zoom,ox,oy,scale,timer,drag
 function init(){
- stop();[folder,N,E,L,U]=data[$('edition').selectedIndex];Q=[N.indexOf('Main')];D=[];P=[];X=[];Y=[];R=N.map(()=>[]);C=[];D[Q[0]]=0
+ stop();[folder,N,E,L,M]=data[$('edition').selectedIndex];Q=[N.indexOf('Main')];D=[];P=[];X=[];Y=[];R=N.map(()=>[]);C=[];D[Q[0]]=0
  let kids=N.map(()=>[]),w=[],groups=new Map()
  E.forEach((a,i)=>a.forEach(j=>R[j].push(i)))
  for(let i of Q){let key=N[i].split('.')[0];if(!groups.has(key))groups.set(key,groups.size)
@@ -24,11 +70,11 @@ function init(){
  for(let k=Q.length-1;k>=0;k--){let i=Q[k];w[i]=kids[i].reduce((s,j)=>s+w[j],0)||1}
  function place(i,a,b){let t=(a+b)/2,r=Math.sqrt(D[i]/max);X[i]=r*Math.cos(t);Y[i]=r*Math.sin(t)
  let step=(b-a)/w[i];for(let j of kids[i]){place(j,a,a+step*w[j]);a+=step*w[j]}}
- place(Q[0],0,Math.PI*2);$('stats').textContent=fmt(Q.length)+' reachable declarations · '+fmt(Q.reduce((s,i)=>s+E[i].length,0))+' dependencies'
+ place(Q[0],0,Math.PI*2);$('stats').textContent=stats()
  $('query').value='';$('hits').replaceChildren();chosen=Q[0];fit();inspect(chosen)}
 function fit(){zoom=1;ox=oy=0;draw()}
-function draw(){if($('view').value!=='flat'&&ready){$('level').textContent='Import depth  '+slider.value+' / '+slider.max;build3();return}let W=c.clientWidth,H=c.clientHeight;c.width=2*W;c.height=2*H;scale=Math.min(W,H)*.42*zoom;g.scale(2,2);g.translate(W/2+ox,H/2+oy)
- let limit=+slider.value;$('level').textContent='Import depth  '+limit+' / '+slider.max
+function draw(){if($('view').value!=='flat'&&ready){$('level').textContent='Depth  '+slider.value+' / '+slider.max;build3();return}let W=c.clientWidth,H=c.clientHeight;c.width=2*W;c.height=2*H;scale=Math.min(W,H)*.42*zoom;g.scale(2,2);g.translate(W/2+ox,H/2+oy)
+ let limit=+slider.value;$('level').textContent='Depth  '+limit+' / '+slider.max
  function line(i,j,color,width){g.strokeStyle=color;g.lineWidth=width;g.beginPath();g.moveTo(X[i]*scale,Y[i]*scale);g.lineTo(X[j]*scale,Y[j]*scale);g.stroke()}
  g.globalAlpha=Q.length>2000?.12:.52
  if($('mode').selectedIndex===1){
@@ -36,27 +82,157 @@ function draw(){if($('view').value!=='flat'&&ready){$('level').textContent='Impo
  for(let i of Q){if(D[i]>limit)break;for(let j of E[i])if(D[j]<=limit){g.moveTo(X[i]*scale,Y[i]*scale);g.lineTo(X[j]*scale,Y[j]*scale);if(++count%1000===0){g.stroke();g.beginPath()}}}g.stroke()
  }else if(!$('mode').selectedIndex)for(let i of Q){if(D[i]>limit)break;if(P[i]!=null)line(i,P[i],C[i],.7)}
  g.globalAlpha=.8;let r=Q.length>2000?Math.min(3,.65*Math.sqrt(zoom)):3
- for(let i of Q){if(D[i]>limit)break;g.fillStyle=C[i];g.fillRect(X[i]*scale-r/2,Y[i]*scale-r/2,r,r)}
+ for(let i of Q){if(D[i]>limit)break;g.fillStyle=isRoot(i)?'#d397ff':C[i];g.fillRect(X[i]*scale-r/2,Y[i]*scale-r/2,r,r)}
  g.globalAlpha=1;if(D[chosen]<=limit){
  for(let j of E[chosen])if(D[j]<=limit)line(chosen,j,'#69ffd0',1.5)
  for(let j of R[chosen])if(D[j]<=limit)line(chosen,j,'#ff8e79',1.5)
  for(let i=chosen;P[i]!=null;i=P[i])line(i,P[i],'#fff4ba',2)
  g.strokeStyle='#fff';g.beginPath();g.arc(X[chosen]*scale,Y[chosen]*scale,6,0,7);g.stroke()}}
-function list(el,a){for(let i of a){let b=document.createElement('button');b.textContent=N[i];b.onclick=()=>{stop();slider.value=Math.max(+slider.value,D[i]);ox=-X[i]*scale;oy=-Y[i]*scale;inspect(i)};el.append(b)}}
-function inspect(i){chosen=i;draw();$('info').innerHTML='<small>SELECTED DECLARATION</small><h3></h3>'+fmt(L[i])+' lines · depth '+D[i]+'<p><a target="_blank">Open Lean source ↗</a></p>';$('info').querySelector('h3').textContent=N[i];$('info').querySelector('a').href=U[i]
- let el=$('links');el.replaceChildren();for(let [title,a] of [['Uses',E[i]],['Used by',R[i].filter(j=>D[j]!=null)]]){let h=document.createElement('p');h.textContent=title+' · '+a.length;el.append(h);list(el,a)}}
+function list(el,a){for(let i of a.slice(0,100)){let b=document.createElement('button');b.textContent=N[i];b.onclick=()=>{stop();slider.value=Math.max(+slider.value,D[i]);ox=-X[i]*scale;oy=-Y[i]*scale;inspect(i);face(i)};el.append(b)}}
+function inspect(i){chosen=i;describe(i);draw();$('info').innerHTML='<small>SELECTED MODULE</small><h3></h3>'+fmt(L[i])+' lines · depth '+D[i]+'<p><a target="_blank">Open Lean source ↗</a></p>';$('info').querySelector('h3').textContent=N[i];$('info').querySelector('a').href=source(i)
+ if(isTerm())$('info').querySelector('small').textContent='SELECTED DECLARATION'
+ let el=$('links');el.replaceChildren();for(let [title,a] of [[isTerm()?'Uses':'Imports',E[i]],[isTerm()?'Used by':'Imported by',R[i].filter(j=>D[j]!=null)]]){let h=document.createElement('p');h.textContent=title+' · '+a.length;el.append(h);list(el,a);if(a.length>100){let more=document.createElement('button');more.textContent='Show more';let k=100;more.onclick=()=>{let box=document.createElement('div');list(box,a.slice(k,k+100));more.before(box);k+=100;if(k>=a.length)more.remove()};el.append(more)}}}
 $('query').oninput=e=>{let v=e.target.value.toLowerCase();$('hits').replaceChildren();if(v)list($('hits'),Q.filter(i=>N[i].toLowerCase().includes(v)).slice(0,8))}
 function stop(){clearInterval(timer);timer=null;$('play').textContent='Grow'}
 $('play').onclick=()=>{if(timer)return stop();if(slider.value==slider.max)slider.value=0;$('play').textContent='Pause';timer=setInterval(()=>{slider.value=+slider.value+1;draw();if(slider.value==slider.max)stop()},100)}
-$('mode').onchange=draw;slider.oninput=()=>{stop();draw()};$('edition').onchange=init;$('reset').onclick=fit;onresize=draw
+$('mode').onchange=draw;slider.oninput=()=>{stop();draw()};$('edition').onchange=()=>{syncTheorem();init()};$('reset').onclick=fit;onresize=draw
 c.onwheel=e=>{e.preventDefault();let z=Math.min(500,Math.max(.5,zoom*Math.exp(-e.deltaY*.003))),k=z/zoom;ox=ox*k+(1-k)*(e.offsetX-c.clientWidth/2);oy=oy*k+(1-k)*(e.offsetY-c.clientHeight/2);zoom=z;draw()}
 c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,ox,oy]}
 c.onpointermove=e=>{if(drag){ox=drag[2]+e.clientX-drag[0];oy=drag[3]+e.clientY-drag[1];draw()}}
 c.onpointerup=e=>{let d=drag;drag=null;if(!d||Math.hypot(ox-d[2],oy-d[3])>4)return;let best=12,id;for(let i of Q){if(D[i]>+slider.value)break;let r=Math.hypot(e.offsetX-c.clientWidth/2-ox-X[i]*scale,e.offsetY-c.clientHeight/2-oy-Y[i]*scale);if(r<best){id=i;best=r}}if(id!=null)inspect(id)}
-let ready=false
-$('edition').selectedIndex=Number(location.hash.slice(1))||0
+let ready=false,radii=[]
+$('edition').selectedIndex=location.hash?Number(location.hash.slice(1)):0;syncTheorem()
 if(location.hash)document.body.classList.add('figure')
 init()
-BODY_CODE
+const cv=$('body3'),gl=cv.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true})
+let yaw=1.45,pitch=-.2,mag=1,hold,mesh,points,veins,prog,xyz=[],ids3=[],pulse=0
+function setup3(){
+ if(!gl){$('view').value='flat';$('note').textContent='WebGL 2 unavailable. Enable hardware acceleration for 3D.';return}
+ prog=gl.createProgram()
+ function shader(type,source){
+ let s=gl.createShader(type);gl.shaderSource(s,'#version 300 es\n'+source);gl.compileShader(s)
+ if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(prog,s)}
+ shader(gl.VERTEX_SHADER,`precision highp float;
+ layout(location=0) in vec3 p;layout(location=1) in vec3 n;layout(location=2) in float value;
+ uniform vec2 angles,aspect;uniform float size;out vec3 normal,pos;out float f;
+ vec3 rot(vec3 a){vec2 c=cos(angles),s=sin(angles);a.xz=mat2(c.x,s.x,-s.x,c.x)*a.xz;a.yz=mat2(c.y,s.y,-s.y,c.y)*a.yz;return a;}
+ void main(){pos=rot(p);normal=rot(n);f=value;gl_Position=vec4(pos.xy*aspect,-pos.z*.18,1.-pos.z*.105);gl_PointSize=size;}`)
+ shader(gl.FRAGMENT_SHADER,`precision highp float;
+ in vec3 normal,pos;in float f;uniform int mode;out vec4 color;
+ void main(){
+ if(mode==1){color=vec4(.23,.96,.82,.11);return;}
+ if(mode==2||mode==3){float d=length(gl_PointCoord-.5)*2.;if(d>1.)discard;
+ color=vec4(mode==3?vec3(1.,.62,.18):f<0.?vec3(.84,.54,1.):mix(vec3(.24,.89,.86),vec3(1.,.88,.48),f),1.-smoothstep(.45,1.,d));return;}
+ vec3 N=normalize(normal);if(dot(N,pos)<0.)N=-N;
+ vec3 L=normalize(vec3(-.55,.8,.65));float diffuse=max(0.,dot(N,L));
+ float rim=pow(1.-abs(N.z),2.8);float spec=pow(max(0.,dot(N,normalize(L+vec3(0,0,1)))),28.);
+ vec3 base=mix(vec3(.05,.11,.24),vec3(.09,.69,.59),smoothstep(.04,.61,f));
+ color=vec4(base*(.28+.82*diffuse)+vec3(.18,.5,.6)*rim+vec3(.8,1.,.9)*spec*.36,1.);}`)
+ gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog))
+ gl.useProgram(prog);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA)
+}
+function buffer3(old,a){
+ let buf=old?.buf||gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW)
+ return {buf,count:a.length/7}}
+function build3(){
+ if(!gl||$('view').value==='flat')return
+ let limit=+slider.value,rows=128,cols=256,M=rows*cols,field=new Float32Array(M),uv=[],kids=N.map(()=>[]),w=[]
+ for(let i of Q)if(P[i]!=null)kids[P[i]].push(i)
+ for(let k=Q.length-1;k>=0;k--){let i=Q[k];w[i]=1+kids[i].reduce((s,j)=>s+w[j],0)}
+ function split(i,a,b,x,y){
+ uv[i]=[(a+b)/2,(x+y)/2];let vertical=(b-a)*2>y-x
+ let t=vertical?a:x
+ for(let j of kids[i]){let end=t+(vertical?b-a:y-x)*w[j]/w[i];if(vertical)split(j,t,end,x,y);else split(j,a,b,t,end);t=end}}
+ split(Q[0],0,1,0,1)
+ ids3=Q.filter(i=>D[i]<=limit)
+ for(let i of ids3){let [u,v]=uv[i],x=Math.floor(u*cols)%cols,y=Math.min(rows-1,Math.floor(Math.acos(2*v-1)*rows/Math.PI))
+ field[y*cols+x]+=1+Math.pow(Math.min(100,R[i].length+E[i].length),1.7)}
+ function blur(arr,r){
+ let tmp=new Float32Array(M),out=new Float32Array(M)
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){let sum=0;for(let k=-r;k<=r;k++)sum+=arr[y*cols+(x+k+cols)%cols];tmp[y*cols+x]=sum/(2*r+1)}
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){let sum=0;for(let k=-r;k<=r;k++)sum+=tmp[Math.min(rows-1,Math.max(0,y+k))*cols+x];out[y*cols+x]=sum/(2*r+1)}
+ return out}
+ let fine=blur(blur(field,2),2),mid=blur(blur(fine,5),5),wide=blur(blur(mid,13),13)
+ for(let a of [fine,mid,wide]){let mx=Math.max(...a);for(let k=0;k<M;k++)a[k]=Math.pow(a[k]/mx,.72)}
+ let h=+ $('relief').value/100,grid=[],norm=[],strength=[]
+ function coord(u,v,r){let t=2*Math.PI*u,s=Math.sin(Math.PI*v);let x=s*Math.cos(t),y=Math.cos(Math.PI*v),z=s*Math.sin(t)
+ let bend=h*(.13*Math.sin(4*x+3*z)*Math.sin(5*y-2*z)+.085*Math.sin(7*z-2*y)*Math.cos(6*x+y))
+ r+=bend;return [r*x*1.08,r*y*.95,r*z]}
+ function idx(x,y){return Math.max(0,Math.min(rows,y))*cols+(x+cols)%cols}
+ for(let y=0;y<=rows;y++)for(let x=0;x<cols;x++){
+ let k=Math.min(rows-1,y)*cols+x,v=y/rows,s=Math.min(1,Math.sin(Math.PI*v)*5)
+ let f=(.38*fine[k]+.42*mid[k]+.35*wide[k])*s
+ strength.push(f);grid.push(coord(x/cols,v,.96+h*(f-.23)*1.72))}
+ function sub(a,b){return a.map((v,k)=>v-b[k])}
+ function cross([a,b,c],[d,e,f]){let t=[b*f-c*e,c*d-a*f,a*e-b*d],l=Math.hypot(...t);return l?t.map(v=>v/l):[0,1,0]}
+ for(let y=0;y<=rows;y++)for(let x=0;x<cols;x++)norm.push(cross(sub(grid[idx(x+1,y)],grid[idx(x-1,y)]),sub(grid[idx(x,y+1)],grid[idx(x,y-1)])))
+ let a=new Float32Array(M*6*7),k=0
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+ let p=idx(x,y),q=idx(x+1,y)
+ for(let i of [p,q,p+cols,q,q+cols,p+cols]){a.set(grid[i],k);a.set(norm[i],k+3);a[k+6]=strength[i];k+=7}}
+ mesh=buffer3(mesh,a);a=new Float32Array(ids3.length*7);k=0
+ for(let i of ids3){
+ let [u,v]=uv[i];v=Math.acos(2*v-1)/Math.PI
+ let x=u*cols,y=v*rows,b=Math.floor(x),d=Math.floor(y),r=0
+ for(let m=0;m<2;m++)for(let n=0;n<2;n++)r+=((.96+h*(strength[idx(b+m,d+n)]-.23)*1.72))*(m?x-b:1-x+b)*(n?y-d:1-y+d)
+ radii[i]=r;xyz[i]=coord(u,v,r+.009);a.set(xyz[i],k);a[k+6]=isRoot(i)?-1:Math.min(1,Math.log1p(R[i].length)/5);k+=7}
+ points=buffer3(points,a);edges3()
+}
+function edges3(){
+ if(!gl||$('view').value==='flat')return
+ let mode=$('mode').selectedIndex,limit=+slider.value
+ let a=new Float32Array(14*(mode===1?ids3.reduce((s,i)=>s+E[i].length,0):mode===0?ids3.length:E[chosen].length+R[chosen].length)),k=0
+ function add(i,j){if(D[i]<=limit&&D[j]<=limit){a.set(xyz[i],k);a.set(xyz[j],k+7);k+=14}}
+ if(mode===2){for(let i of E[chosen])add(chosen,i);for(let i of R[chosen])add(i,chosen)}
+ else for(let i of ids3){if(mode===1){for(let j of E[i])add(i,j)}else if(P[i]!=null)add(i,P[i])}
+ veins=buffer3(veins,a.subarray(0,k));render3()
+}
+function render3(){
+ if(!gl||!mesh||$('view').value==='flat')return
+ let W=cv.clientWidth*2,H=cv.clientHeight*2;if(!W||!H)return
+ if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+ gl.viewport(0,0,W,H);gl.clearColor(.022,.068,.094,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+ let loc=n=>gl.getUniformLocation(prog,n),s=Math.min(W,H)*.46*mag
+ gl.uniform2f(loc('angles'),yaw,pitch);gl.uniform2f(loc('aspect'),s/W,s/H)
+ function show(b,m,type,size,start=0,count=b.count){
+ gl.bindBuffer(gl.ARRAY_BUFFER,b.buf)
+ for(let j=0;j<3;j++){gl.enableVertexAttribArray(j);gl.vertexAttribPointer(j,j===2?1:3,gl.FLOAT,false,28,j*12)}
+ gl.uniform1i(loc('mode'),m);gl.uniform1f(loc('size'),size);gl.drawArrays(type,start,count)}
+ if($('skin').checked)show(mesh,0,gl.TRIANGLES,1)
+ gl.depthMask(false);show(veins,1,gl.LINES,1);show(points,2,gl.POINTS,ids3.length>3000?2.3:6)
+ let ix=ids3.indexOf(chosen);if(ix>=0){gl.disable(gl.DEPTH_TEST);show(points,3,gl.POINTS,21,ix,1);gl.enable(gl.DEPTH_TEST)}gl.depthMask(true)
+}
+function switchView(){
+ let flat=$('view').value==='flat';cv.hidden=flat;c.hidden=!flat;$('controls').hidden=flat
+ $('tip').textContent=flat?'Scroll to zoom · Drag to pan · Click to inspect':'Drag to rotate · Scroll to zoom · Click a dot'
+ if(flat)draw();else build3()
+}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);hold=[e.clientX,e.clientY,yaw,pitch]}
+cv.onpointermove=e=>{if(hold){yaw=hold[2]-(e.clientX-hold[0])*.008;pitch=hold[3]-(e.clientY-hold[1])*.008;render3()}}
+cv.onpointerup=e=>{
+ let b=hold;hold=null;if(!b||Math.hypot(e.clientX-b[0],e.clientY-b[1])>4)return
+ let best=12,id,W=cv.clientWidth,H=cv.clientHeight,s=Math.min(W,H)*.23*mag
+ for(let i of ids3){let [x,y,z]=xyz[i],a=x*Math.cos(yaw)-z*Math.sin(yaw),t=x*Math.sin(yaw)+z*Math.cos(yaw),v=y*Math.cos(pitch)-t*Math.sin(pitch),q=y*Math.sin(pitch)+t*Math.cos(pitch)
+ if(q<0&&$('skin').checked)continue
+ let dist=Math.hypot(W/2+a*s/(1-.105*q)-e.offsetX,H/2-v*s/(1-.105*q)-e.offsetY)
+ if(dist<best){best=dist;id=i}}
+ if(id!=null)inspect(id)}
+cv.onwheel=e=>{e.preventDefault();mag=Math.max(.45,Math.min(12,mag*Math.exp(-e.deltaY*.002)));render3()}
+$('view').onchange=switchView;$('skin').onchange=render3;$('relief').onchange=build3
+$('reset').onclick=()=>{mag=1;yaw=1.45;pitch=-.2;fit()}
+$('mode').onchange=()=>{if($('view').value==='flat')draw();else edges3()}
+setup3();switchView()
+
 ready=true
+function face(i){
+ if($('view').value==='flat'||!xyz[i])return
+ let [x,y,z]=xyz[i];yaw=Math.atan2(x,z);pitch=Math.atan2(y,Math.hypot(x,z));render3()}
+function go(i){if(i==null||i<0)return;stop();slider.value=Math.max(D[i],+slider.value);inspect(i);face(i)}
+$('locate').onclick=$('theorem').onchange=locate
+$('arm').onclick=()=>{stop();if($('view').value==='flat'){$('view').value='body';switchView()}
+ let i=ids3.reduce((a,b)=>radii[b]>radii[a]?b:a);go(i)}
+$('math').onclick=()=>{let a=Q.filter(isRoot);go(a.reduce((a,b)=>R[b].length>R[a].length?b:a))}
+
+$('slow').onclick=()=>{let ms=Object.entries(info.times).filter(([m])=>Q.some(i=>M[i][0]===m)).sort((a,b)=>b[1]-a[1]);if(!ms.length)return
+ let a=Q.filter(i=>M[i][0]===ms[0][0]);go(a.reduce((x,y)=>L[y]>L[x]?y:x))}
 </script>
