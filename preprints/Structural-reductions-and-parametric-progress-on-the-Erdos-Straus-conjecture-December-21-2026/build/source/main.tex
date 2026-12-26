@@ -100,11 +100,11 @@ Vaughan's exponent \(2/3\) has recently been claimed to be improved to
 Egyptian fractions more broadly, and Pomerance and
 Weingartner~\cite{pomeranceweingartner2025} review progress on Schinzel's
 generalization to \(m/n\).
-Mordell~\cite{mordell1969}
+Yamamoto~\cite[\S3, (16)]{yamamoto1965} and Mordell~\cite{mordell1969}
 showed that only six residue classes modulo~\(840\) remain unsettled by
-known constructions; Terzi~\cite{terzi1971} extended this to a condition
-modulo \(120120\), leaving \(198\) possible bad residue classes (as recorded
-on~\cite{EP242}).
+known constructions; Terzi~\cite{terzi1971} extended this, for primes, to a
+condition modulo \(120120\), leaving \(198\) possible bad residue classes
+(Table~2 there).
 Every hypothetical counterexample must therefore lie in one of those six
 classes, all of which satisfy \(n\equiv 1\pmod{24}\).
 Schinzel~\cite{schinzel2000} proved that no polynomial identity can cover a
@@ -472,11 +472,13 @@ With \(s=(n+1)/3\), one has \(4/n = 1/n + 1/s + 1/(ns)\).
 Classes \(n\equiv 0,2,3\pmod 4\) admit three-term identities; the
 hardest case is \(n\equiv 1\pmod 4\).
 When \(n\equiv 2\pmod 4\), the even identity applies with \(m=n/2\).
-When \(n\equiv 3\pmod 4\), Yamamoto~\cite{yamamoto1965} gives a uniform
-construction (\Cref{thm:mod4-lean}).
+When \(n\equiv 3\pmod 4\), the equation is always solvable, as Yamamoto
+notes~\cite[\S2, no.~3]{yamamoto1965}; \Cref{thm:mod4-lean} gives an explicit
+witness.
 
 \paragraph{Mordell's modular reduction.}
-Mordell~\cite{mordell1969} showed that~\eqref{eq:main} is solvable for every
+Yamamoto~\cite[\S3, (16)]{yamamoto1965} and Mordell~\cite{mordell1969}
+showed that~\eqref{eq:main} is solvable for every
 \(n\) outside the six residue classes
 \[
     n \equiv r \pmod{840}, \qquad
@@ -990,8 +992,8 @@ None of the four items is a proof of \Cref{conj:es}.
     \item \textbf{Modular barrier (classical and structural).}
           The elementary families, with lifting from \(\ES(3)\), cover all
           residue classes except \(n\equiv 1\pmod{24}\).
-          Mordell~\cite{mordell1969} showed that only six classes modulo~\(840\)
-          remain unsettled.
+          Yamamoto~\cite{yamamoto1965} and Mordell~\cite{mordell1969} showed
+          that only six classes modulo~\(840\) remain unsettled.
           All six satisfy \(n\equiv 1\pmod{24}\), and the
           families that do enter this congruence are quadratic non-residues
           modulo \(5\) or \(7\) (\Cref{rem:mod24}).
