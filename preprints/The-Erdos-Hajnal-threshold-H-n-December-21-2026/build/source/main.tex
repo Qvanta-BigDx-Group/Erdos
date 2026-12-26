@@ -6,6 +6,7 @@
 \usepackage{microtype}
 \usepackage{needspace}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{enumitem}
 \usepackage{url}
 \usepackage{xcolor}
@@ -38,43 +39,39 @@
 
 \begin{abstract}
 We survey Erd\H{o}s problem~\#624~\cite{EP624}: the threshold $H(n)$ of
-Erd\H{o}s and Hajnal,
-for which they proved $\log_2 n\leq H(n)<\log_2 n+O(\log_2\log_2 n)$ and
-conjectured $H(n)-\log_2 n\to\infty$.
+Erd\H{o}s and Hajnal, who proved
+$\log_2 n\leq H(n)<\log_2 n+O(\log_2\log_2 n)$ and conjectured
+$H(n)-\log_2 n\to\infty$.
 A written disproof of this conjecture, $H(n)\leq\log_2 n+O(1)$, with Lean
-formalisations of the formal statement, was made public in November and
+formalizations of the formal statement, was made public in November and
 December 2026 by Howe, Huffman, Kohlmeyer and Kruer~\cite{HHKK624}; it is not
 refereed and we have not checked its proof (\S\ref{sec:status-claim}).
 This note fixes notation (matching~\cite{EP624}), records equivalent
-reformulations, and gives elementary bounds that hold whether or not the
-disproof is correct: $\lceil\log_2 n\rceil\leq H(n)\leq n$, and
+reformulations, and proves $\lceil\log_2 n\rceil\leq H(n)\leq n$ and
 $H(2^k)\geq k+1$ for all $k\geq 2$. The latter is known~\cite{Ren635,herong624};
 we give a complete version of Noga Alon's pair-collision argument for
 $k\geq 4$ as an alternative proof (it fails at $k=1$, where $H(2)=1$).
-
-We also observe that Alon's argument extends the $+1$ from powers of two to
-a window just below each power: for $k\geq 4$ and
+Alon's argument also extends the $+1$ from powers of two to a window just
+below each power: for $k\geq 4$ and
 $2^k-\lfloor k/2\rfloor+2\leq n\leq 2^k$,
 $H(n)\geq\lceil\log_2 n\rceil+1$. This reaches non-powers such as
 $n\in\{63,127,254,255,\dots\}$; we have not found this bound in the literature.
-
-We analyse the limits of the method (with a sharp matching example), record
+We analyze the limits of the method (with a sharp matching example), record
 cited but unproved strengthenings (Erd\H{o}s--Gy\'arf\'as; Alon, personal
-communication), give an independent SAT computation of $H(n)$ for $n\leq 8$
-(these values were found earlier~\cite{herong624,EPaday624,chenhaoyu624}) with
-DRAT-checked certificates for the lower bounds (the values for $n\leq 6$ and
-the upper bounds for $n=7,8$ are also proved in Lean), and reduce \#624 to bounding
-$|\operatorname{Im}_f(Y)|$ on sets $Y$ of exact size
+communication), confirm the known values of $H(n)$ for
+$n\leq 8$~\cite{herong624,EPaday624,chenhaoyu624} by an independent SAT
+computation with DRAT-checked certificates for the lower bounds, and reduce
+\#624 to bounding $|\operatorname{Im}_f(Y)|$ on sets $Y$ of exact size
 $\lfloor\log_2 n\rfloor+R$.
-Scripts: \path{verification/}; Lean~4 formalisation of the proved results:
-\path{lean/Qvanta/Combinatorics/ErdosHajnalThreshold/}.
-On the Erd\H{o}s Problems site this statement is problem \#624.
+The results here are partial: elementary bounds and lower bounds at particular
+$n$, of which the counting bounds, Alon's bound, the window bound and the values
+$H(n)$ for $n\leq 6$ are checked in Lean, as are the upper bounds for $n=7,8$.
+None of them would be contradicted by the disproof of~\cite{HHKK624}, since the
+lower bounds give only $H(n)\geq\lceil\log_2 n\rceil+1$ for particular $n$.
 Problem \#623 is a different question of Erd\H{o}s and Hajnal, on set mappings
 of a set of cardinality $\aleph_\omega$.
-The results here are partial: lower bounds, checked in Lean. None of the results proved here would be contradicted by
-the disproof of~\cite{HHKK624}: they give only
-$H(n)\geq\lceil\log_2 n\rceil+1$ for particular $n$.
-
+Scripts: \path{verification/}; Lean~4 formalization of the main proved results:
+\path{lean/Qvanta/Combinatorics/ErdosHajnalThreshold/}.
 \end{abstract}
 \tableofcontents
 \section{Statement and background}
@@ -100,7 +97,7 @@ $Y\subseteq X$ with $\lvert Y\rvert\geq m$.
 \end{equation}
 
 \paragraph{Status of \#624 (as of 21 December 2026).}\label{sec:status-claim}
-A written disproof of~\eqref{eq:target}, with Lean formalisations whose
+A written disproof of~\eqref{eq:target}, with Lean formalizations whose
 statement matches the Formal Conjectures statement, has been made public. It
 is not refereed, and we have not checked its proof.
 Howe, Huffman, Kohlmeyer and Kruer~\cite{HHKK624} (manuscript dated
@@ -113,9 +110,10 @@ every sufficiently large multiple $d$ of $100$. Their repository contains a
 Lean~4 development, which we have not built; it was submitted to the Justin Sun
 Prize on 13 November 2026 (pull request \#5576, still open on
 21 December 2026)~\cite{JSP5576}.
-J.~Kohlmeyer submitted a Lean disproof to Conjectures.io~\cite{Kohlmeyer624}.
-Ying Chen packaged a separate Lean~4 formalisation~\cite{Palomar624}, which
-proves $H(2^{8k})\leq 8k+31$ for $k\geq 30$ and claims no mathematical
+J.~Kohlmeyer submitted a Lean formalization of the disproof to
+Conjectures.io~\cite{Kohlmeyer624}.
+Ying Chen packaged a separate Lean~4 formalization~\cite{Palomar624}, which
+asserts $H(2^{8k})\leq 8k+31$ for $k\geq 30$ and claims no mathematical
 originality; its challenge file copies the Formal Conjectures definitions and
 states the negation of \texttt{erdos\_624}, and its axiom audit lists only
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
@@ -133,7 +131,7 @@ Its revision history lists versions dated 20 October 2025,
 no open/solved label~\cite{EPchanges}. The current page has a
 ``Recent developments'' entry, introduced with the site's caveat that
 inclusion is not an endorsement of correctness, which links a Lean
-formalisation~\cite{Kohlmeyer624} and states that it ``claims a proof of
+formalization~\cite{Kohlmeyer624} and states that it ``claims a proof of
 $H(n)<\log_2 n+O(1)$''. Such a bound would resolve \#624 negatively.
 The community database~\cite{EPdb} records \#624 as ``open (Lean)'': the
 informal status is open, and the formal status ``Lean'' (updated
@@ -158,8 +156,8 @@ no \texttt{sorry}. A counterexample to \#624 is a sequence of ground sets
 along which $H(n)-\log_2 n$ stays bounded; this is what~\cite{HHKK624}
 claims, along $n=2^d$.
 
-The Lean~4 files in \path{lean/Qvanta/Combinatorics/ErdosHajnalThreshold/} are the partial proof named
-above. The limit~\eqref{eq:target} is not among the checked theorems, and
+The Lean~4 files in \path{lean/Qvanta/Combinatorics/ErdosHajnalThreshold/} formalize these partial
+results. The limit~\eqref{eq:target} is not among the checked theorems, and
 none of the checked theorems bears on the disproof of~\cite{HHKK624}
 beyond the consistency noted above.
 
@@ -197,7 +195,7 @@ For $n=2^k$,
 \end{equation}
 A short proof of~\eqref{eq:alon} for all $k\geq 2$ was given in Lean by
 Ren~\cite{Ren635} (17 September 2026) and in a forum post by
-herong~\cite{herong624} (18 September 2026) (Remark~\ref{rem:herong}). Proposition~\ref{prop:alon-k-plus-one} gives an
+herong~\cite{herong624} (18 September 2026); see Remark~\ref{rem:herong}. Proposition~\ref{prop:alon-k-plus-one} gives an
 alternative proof for $k\geq 4$; the cases $k\in\{2,3\}$ also follow from
 Proposition~\ref{prop:computed-H}. At $k=1$, \eqref{eq:alon} is false: $H(2)=1$.
 
@@ -206,11 +204,11 @@ For the same range $|X|=2^k$, Erd\H{o}s and Gy\'arf\'as
 sufficiently large $k$, every $f:\mathcal P(X)\to X$ admits $Y\subset X$ with
 $\lvert Y\rvert=k$ and
 $\#\operatorname{Im}_f(Y)<2^k-k^C$.
-Alon (personal communication, reported on~\cite{EP624} only; no published
-reference located here) proved the stronger form with an absolute constant
+Alon (personal communication, reported only on~\cite{EP624}; we have located
+no published reference) asserts the stronger form with an absolute constant
 $c>0$: for large $k$, some $\lvert Y\rvert=k$ satisfies
 $\#\operatorname{Im}_f(Y)<(1-c)\,2^k$.
-In the opposite direction, Alon also proved (same source) that for large $k$
+In the opposite direction, Alon also asserts (same source) that for large $k$
 there exists $f:\mathcal P(X)\to X$ such that every $Y\subset X$ with
 $\lvert Y\rvert=k$ satisfies
 $\#\operatorname{Im}_f(Y)>\tfrac14\cdot 2^k$.
@@ -245,7 +243,7 @@ The linked database records \#624 as ``open (Lean)''
 Formal Conjectures repository~\cite{FormalConjectures}, now in negated form.
 Companion Lean~4 code in \path{lean/Qvanta/Combinatorics/ErdosHajnalThreshold/},
 produced by Qvanta Group,
-formalises the proved results (counting bounds, fiber bound, Alon for
+formalizes the proved results (counting bounds, fiber bound, Alon for
 $k\geq 4$) but not~\eqref{eq:target}.
 Definition~\ref{def:H} matches the site: $H(n)$ is the minimum $m$ for which
 \emph{some} $f:\mathcal P(X)\to X$ satisfies $\operatorname{Im}_f(Y)=X$ for every
@@ -291,15 +289,15 @@ the guarantee $\lfloor k/2\rfloor$ cannot be improved by counting edges alone
 \item An independent confirmation of the known values $H(n)$ for $n\leq 8$,
 with explicit witnesses and \texttt{drat-trim}-checked DRAT/LRAT certificates
 (Table~\ref{tab:certificates}), a symmetry-reduction lemma
-(Lemma~\ref{lem:symmetry-empty}), and a companion Lean~4 formalisation of the
-proved results, including the general edge concentration lemma
+(Lemma~\ref{lem:symmetry-empty}), and a companion Lean~4 formalization of the
+main proved results, including the general edge concentration lemma
 (Lemma~\ref{lem:induced-edges-gen}) and the window bound
 (Corollary~\ref{thm:window-lower}), all machine-checked with no \texttt{sorry}.
 \end{enumerate}
 
 \noindent\emph{Organization.}
 Section~\ref{sec:proved} proves the elementary bounds and Alon's theorem.
-Section~\ref{sec:alon-obstructions} analyses the limits of the pair--fiber
+Section~\ref{sec:alon-obstructions} analyzes the limits of the pair--fiber
 method and proves the window extension (Corollary~\ref{thm:window-lower}).
 Section~\ref{sec:compute} reports the SAT computations and certificates.
 Section~\ref{sec:remains} reduces \#624 to a finite obstruction and lists
@@ -379,9 +377,9 @@ $\{A\in\mathcal P(Y):\ f(A)=z\}$ are collision classes; the fiber bound
 (Lemma~\ref{lem:fiber}) subtracts one image value per distinct colliding input
 in $\mathcal P(Y)$.
 \end{itemize}
-We do not use set-system VC dimension or standard Ramsey numbers directly, but
-induced subgraph density on a fixed $\lvert Y\rvert=k$ set is the bottleneck in
-\S\ref{sec:alon-obstructions}.
+We do not use set-system VC dimension or standard Ramsey numbers directly; the
+bottleneck in \S\ref{sec:alon-obstructions} is induced subgraph density on a
+fixed set $Y$ with $\lvert Y\rvert=k$.
 
 \subsection{Basic properties of \texorpdfstring{$H(n)$}{H(n)}}\label{sec:properties}
 
@@ -389,7 +387,8 @@ induced subgraph density on a fixed $\lvert Y\rvert=k$ set is the bottleneck in
 \caption{Status of statements about $H(n)$.}
 \label{tab:status}
 \centering
-\begin{tabular}{p{0.42\linewidth}lp{0.28\linewidth}}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}}
 \toprule
 Statement & Status & Where \\
 \midrule
@@ -413,7 +412,7 @@ $H(n)<\log_2 n+O(\log_2\log_2 n)$ & known~\cite{ErHa68}$^{\mathrm{a}}$ & \eqref{
 EG conjecture & cited, not proved & \cite{EP624}; \S\ref{sec:status-cited} \\
 Alon $(1-c)2^k$ (personal comm.) & cited, not proved & \cite{EP624}; \S\ref{sec:status-cited} \\
 Alon $\tfrac14\cdot 2^k$ lower example & cited, not proved & \cite{EP624}; \S\ref{sec:status-cited} \\
-Lean formalisation of proved parts & machine-checked &
+Lean formalization of proved parts & machine-checked &
 \path{lean/Qvanta/Combinatorics/ErdosHajnalThreshold/} (incl.\ Cor.~\ref{thm:window-lower}) \\
 \bottomrule
 \end{tabular}
@@ -422,7 +421,7 @@ Lean formalisation of proved parts & machine-checked &
 \noindent{\footnotesize $^{\mathrm{a}}$Theorem of~\cite{ErHa68}; proof omitted here
 (Remark~\ref{rem:eh-upper}).}
 \noindent{\footnotesize $^{\mathrm{c}}$Disproof of~\cite{HHKK624}, with Lean
-formalisations; unrefereed and not checked by us. Informally still open on the
+formalizations; unrefereed and not checked by us. Informally still open on the
 site and in the database (\S\ref{sec:status-claim}).}
 
 \begin{remark}[Monotonicity in $Y$]\label{rem:monotone}
@@ -576,9 +575,8 @@ $\lvert\varphi(U)\rvert\leq 1+\lvert\varphi(U_0)\rvert\leq 1+\lvert U_0\rvert
 =\lvert U\rvert-t+1$.
 \end{proof}
 
-\noindent The fiber bound needs only $t$ distinct inputs with a common image.
-Nothing else is assumed; when the inputs are pairs, for instance, they need not
-be disjoint.
+\noindent The fiber bound needs only $t$ distinct inputs with a common image; when the
+inputs are pairs, for instance, they need not be disjoint.
 
 \begin{lemma}[Edge concentration]\label{lem:induced-edges}
 Let $k\geq 4$, $n=2^k$, and let $G$ be a simple graph on a vertex set $X$ of size
@@ -604,7 +602,7 @@ Let $\Delta:=\Delta(G)$ and pick $v\in X$ with $\deg(v)=\Delta$.
 
 \smallskip
 \noindent\emph{Case 1: $\Delta\geq t$.}
-Choose distinct neighbours $w_1,\dots,w_t$ of $v$. Since $n=2^k\geq k$, we may
+Choose distinct neighbors $w_1,\dots,w_t$ of $v$. Since $n=2^k\geq k$, we may
 pick $S\subseteq X\setminus\{v,w_1,\dots,w_t\}$ with $\lvert S\rvert=k-t-1$, and
 set $Y:=\{v,w_1,\dots,w_t\}\cup S$, so $\lvert Y\rvert=k$. Each of the $t$ edges
 $\{v,w_1\},\dots,\{v,w_t\}$ lies in $G[Y]$.
@@ -644,7 +642,7 @@ $\lfloor k/2\rfloor$ matching edges (each needs both endpoints in $Y$), and a
 $Y$ consisting of $\lfloor k/2\rfloor$ full edges attains it. Thus the extremal
 configuration for \emph{total induced edges} is the matching, not the star of
 Remark~\ref{rem:not-matching} (which is extremal only for the matching
-\emph{number}). This sharpness is the quantitative root of the obstruction in
+\emph{number}). This sharpness is the source of the obstruction in
 Remark~\ref{rem:pair-limit}.
 \end{remark}
 
@@ -688,7 +686,7 @@ Table~\ref{tab:alon-small-k} records why the proof breaks down for $k\leq 3$.
 \end{remark}
 
 \begin{remark}[A shorter proof for all $k\geq 2$; Ren~\cite{Ren635}, herong~\cite{herong624}]\label{rem:herong}
-The following argument, formalised in Lean by Ren and posted by herong,
+The following argument, formalized in Lean by Ren and posted by herong,
 gives $H(2^k)\geq k+1$ for all $k\geq 2$. Suppose $f$ covers $X$ at threshold
 $k$, with $n=2^k$. By Lemma~\ref{lem:bijection-reformulation}, $f$ is injective
 on $\mathcal P(Y)$ for every $k$-set $Y$. Any two of the $n+1$ sets
@@ -781,13 +779,13 @@ $2^{k}-\binom{k}{2}+1<n$, which rearranges to~\eqref{eq:window}.
 \end{proof}
 
 \begin{remark}[The window is necessary, not sufficient]\label{rem:window}
-Condition~\eqref{eq:window} only counts \emph{available} pairs; realising
+Condition~\eqref{eq:window} only counts \emph{available} pairs; realizing
 $t$ collisions inside one $k$-set additionally requires the monochromatic-pair
 graph $G$ to be dense on those $k$ vertices, which pigeonhole alone does not
 supply (Remark~\ref{rem:not-matching}; Lemma~\ref{lem:induced-edges} forces
 only $\lfloor k/2\rfloor$ such edges).
 At $n=2^{k}$ the window~\eqref{eq:window} holds trivially and merely
-$\lfloor k/2\rfloor\geq 2$ collisions are needed---this is Alon's case.
+$\lfloor k/2\rfloor\geq 2$ collisions are needed; this is Alon's case.
 For $n\leq 2^{k}-\binom{k}{2}+1$ the method \emph{cannot} beat the trivial
 bound at threshold $k$, which is the quantitative content of
 Remark~\ref{rem:non-power}.
@@ -830,7 +828,7 @@ still satisfy $\operatorname{Im}_f(Y')=X$.
 
 The non-power case (Remark~\ref{rem:non-power}) is open in general, but the
 pair--fiber method \emph{does} extend to a nontrivial window of $n$ just below
-each power of two. We first generalise Lemma~\ref{lem:induced-edges} from
+each power of two. We first generalize Lemma~\ref{lem:induced-edges} from
 $n=2^k$ to arbitrary $n$, then combine it with the fiber bound.
 
 \begin{lemma}[Edge concentration, general $n$]\label{lem:induced-edges-gen}
@@ -849,7 +847,7 @@ The proof of Lemma~\ref{lem:induced-edges} uses $n=2^k$ in exactly two places,
 both now supplied by the hypotheses. Let $\Delta$ be the maximum degree and
 $v$ a vertex attaining it.
 
-\emph{Case 1: $\Delta\geq t$.} Pick $t$ neighbours $w_1,\dots,w_t$ of $v$ and,
+\emph{Case 1: $\Delta\geq t$.} Pick $t$ neighbors $w_1,\dots,w_t$ of $v$ and,
 since $n\geq k$, complete to $Y=\{v,w_1,\dots,w_t\}\cup S$ with
 $\lvert S\rvert=k-t-1\geq 0$ (as $t\leq k/2<k$). The $t$ edges $vw_i$ lie in
 $G[Y]$.
@@ -923,7 +921,7 @@ with no \texttt{sorry}; see \S\ref{sec:lean}.
 Each listed $n$ satisfies $H(n)\geq\lceil\log_2 n\rceil+1$; the non-powers are the cases not covered by Alon.}
 \label{tab:window}
 \centering
-\begin{tabular}{ccccl}
+\begin{tabular}{cccl}
 \toprule
 $k$ & $t=\lfloor k/2\rfloor$ & window $[2^{k}-t+2,\,2^{k}]$ & non-powers covered \\
 \midrule
@@ -987,14 +985,14 @@ $\sum_{j=0}^{k}\binom{k}{j}=2^{k}$.
 \begin{remark}[Pair case recovers the window bound]\label{rem:multisize-pairs}
 Bounding $q_j(Y)\leq\binom{k}{j}$ for all $j\neq 2$ in~\eqref{eq:multisize}
 gives $\#\operatorname{Im}_f(Y)\leq 2^{k}-\binom{k}{2}+q_2(Y)$, where $q_2(Y)$ is
-the number of colours on the pairs of $Y$; for $q_2(Y)=1$ this is the window
+the number of colors on the pairs of $Y$; for $q_2(Y)=1$ this is the window
 bound~\eqref{eq:window-bound}.
- Corollary~\ref{thm:window-lower} uses one colour with
+ Corollary~\ref{thm:window-lower} uses one color with
 $\lfloor k/2\rfloor$ pairs, i.e.\ $q_2(Y)\leq\binom{k}{2}-\lfloor k/2\rfloor+1$.
 \end{remark}
 
 \paragraph{Reduction to an anti-Ramsey problem.}
-Colour each pair $P\in\binom{X}{2}$ by $f(P)\in X$ ($n$ colours on $K_n$).
+Color each pair $P\in\binom{X}{2}$ by $f(P)\in X$ ($n$ colors on $K_n$).
 By Proposition~\ref{prop:multisize} (pair part), a $k$-clique $Y$ with
 $q_2(Y)\leq\binom{k}{2}-w$ forces $D_f(Y)\geq w$, hence
 $\#\operatorname{Im}_f(Y)\leq 2^{k}-w$. Thus
@@ -1003,29 +1001,29 @@ $n\geq 2^{k}-w+1$ ($k=\lceil\log_2 n\rceil$) is implied by the following
 statement, which is what the pair method needs (the converse implication
 does not follow):
 \begin{quote}\itshape
-in every colouring $\chi:E(K_n)\to[n]$ there is a $k$-clique using at most
-$\binom{k}{2}-w$ colours (a clique far from rainbow).
+in every coloring $\chi:E(K_n)\to[n]$ there is a $k$-clique using at most
+$\binom{k}{2}-w$ colors (a clique far from rainbow).
 \end{quote}
-This is an anti-Ramsey / canonical-colouring statement. Our
+This is an anti-Ramsey / canonical-coloring statement. Our
 Corollary~\ref{thm:window-lower} achieves $w=\lfloor k/2\rfloor-1$ via a single
-colour ($\lfloor k/2\rfloor$ pairs of one colour); Remark~\ref{rem:matching-tight}
-shows no single colour can do better (the near-perfect matching keeps every
-colour to $\lfloor k/2\rfloor$ edges in any $k$-clique).
+color ($\lfloor k/2\rfloor$ pairs of one color); Remark~\ref{rem:matching-tight}
+shows no single color can do better (the near-perfect matching keeps every
+color to $\lfloor k/2\rfloor$ edges in any $k$-clique).
 
 \begin{remark}[Why ``multiple values'' does not (yet) widen the window]\label{rem:multivalue}
-One might hope to add deficiencies across several colours or several sizes.
+One might hope to add deficiencies across several colors or several sizes.
 Two obstructions remain:
 \begin{enumerate}
-\item \emph{Different witnesses.} The $k$-clique that is dense in colour $z_1$
+\item \emph{Different witnesses.} The $k$-clique that is dense in color $z_1$
 need not be dense in $z_2$; \eqref{eq:multisize} adds the per-size deficiencies
 of \emph{one} fixed $Y$, but our concentration lemmas locate a possibly
-different $Y$ for each colour/size.
-\item \emph{Adversary colourings.} For even $n$, a $1$-factorization of $K_n$
-realises every colour as a perfect matching, so each colour has at most
-$\lfloor k/2\rfloor$ edges in a $k$-clique and the single-colour deficiency is
+different $Y$ for each color/size.
+\item \emph{Adversary colorings.} For even $n$, a $1$-factorization of $K_n$
+realizes every color as a perfect matching, so each color has at most
+$\lfloor k/2\rfloor$ edges in a $k$-clique and the single-color deficiency is
 at most $\lfloor k/2\rfloor-1$ (Remark~\ref{rem:matching-tight}); whether a
 
-\emph{combination} of colours is forced to concentrate on a common $k$-clique
+\emph{combination} of colors is forced to concentrate on a common $k$-clique
 is exactly the kind of statement the Erd\H{o}s--Gy\'arf\'as conjecture and
 Alon's $(1-c)2^{k}$ bound (\S\ref{sec:status-cited}) assert, and which we do
 not prove.
@@ -1038,10 +1036,10 @@ reduction rather than an improvement.
 The natural next size is $j=3$. Pigeonhole over the $\binom n3$ triples gives a
 value $z$ hit by $\geq\binom n3/n$ triples, i.e.\ a $3$-uniform hypergraph
 $\mathcal H$ on $X$ with $\geq\binom n3/n$ edges. A triple analogue of
-Lemma~\ref{lem:induced-edges-gen}---``some $k$-set induces many edges of
-$\mathcal H$''---would add to the deficiency through the $j=3$ term
+Lemma~\ref{lem:induced-edges-gen} (some $k$-set induces many edges of
+$\mathcal H$) would add to the deficiency through the $j=3$ term
 of~\eqref{eq:multisize}. Even $\lfloor k/3\rfloor$ pairwise-disjoint induced
-triples would contribute $\lfloor k/3\rfloor-1$. Two difficulties: (i) the
+triples would contribute $\lfloor k/3\rfloor-1$. There are two difficulties: (i) the
 hypergraph matching/cover argument is weaker than the graph case, and (ii) to
 \emph{add} the pair and triple deficiencies one needs a single $Y$ dense in
 both, which neither pigeonhole supplies. We leave a rigorous triple bound open
@@ -1056,7 +1054,7 @@ The values $H(n)$, $n\leq 8$, were found earlier by herong~\cite{herong624}
 chenhaoyu~\cite{chenhaoyu624} (with \texttt{cake\_lpr}-checked LRAT proofs for
 $(n,m)=(4,2),(7,3)$); this section is an independent confirmation, with
 explicit witnesses and DRAT certificates.
-All scripts live in \path{verification/}:
+All scripts are in \path{verification/}:
 \begin{center}
 \small
 \begin{tabular}{ll}
@@ -1093,9 +1091,9 @@ SAT at $m$ gives $H(n)\leq m$; UNSAT gives $H(n)>m$.
 By renaming $X$, we impose $f(\emptyset)=0$ (symmetry breaking; default in
 \texttt{h\_threshold\_sat.py}); Lemma~\ref{lem:symmetry-empty} justifies this
 for both upper- and lower-bound conclusions.
-Complexity is $2^{\Theta(n)}$ variables and clauses; $n\leq 6$ and $n=8$
+The encoding has $2^{\Theta(n)}$ variables and clauses; $n\leq 6$ and $n=8$
 take seconds or less, while $n=7$ at $m=3$ takes a few minutes on a laptop
-with either Glucose (via \texttt{python-sat}) or CaDiCaL, $n=16$ is infeasible
+with either Glucose (via \texttt{python-sat}) or CaDiCaL; $n=16$ is infeasible
 in the present encoding (instance build did not finish in $15$\,min).
 
 \begin{lemma}[Symmetry breaking at $\emptyset$]\label{lem:symmetry-empty}
@@ -1167,7 +1165,7 @@ Re-running \texttt{h\_threshold\_verify.py} reproduces the decisions, and
 re-checking each SAT model is elementary and human-feasible for $n\leq 8$.
 The remaining trust is in \texttt{drat-trim} itself; a formally verified
 checker such as \texttt{cake\_lpr}, already used for the cells $(4,2)$ and
-$(7,3)$ in~\cite{chenhaoyu624}, could be run on our LRAT files to remove it.
+$(7,3)$ in~\cite{chenhaoyu624}, could be run on our LRAT files to remove this dependence.
 \end{remark}
 
 \paragraph{Failed brute-force attempts.}
@@ -1185,8 +1183,9 @@ The following hold:
 \begin{proof}
 For $n\in\{2,3,5,6\}$ the lower bounds $H(n)\geq\lceil\log_2 n\rceil$ follow
 from counting (Proposition~\ref{prop:trivial}): threshold $m$ fails whenever
-$2^m<n$. Only $n=4$ (and $n=7,8$ in Proposition~\ref{prop:H7-H8}) need an
-UNSAT computation for the lower bound. For $n\leq 3$ the upper bounds are
+$2^m<n$. Only $n=4$ (and $n=7,8$ in Proposition~\ref{prop:H7-H8}) need more
+than counting for the lower bound; for $n=4$ the short argument of
+\S\ref{sec:lean} suffices, and an UNSAT computation confirms it. For $n\leq 3$ the upper bounds are
 given by $f(A)=\lvert A\rvert\bmod n$, which covers $X$ at threshold $n-1$
 since a set $Y$ with $\lvert Y\rvert\geq n-1$ has subsets of every size
 $0,\dots,n-1$.
@@ -1282,10 +1281,9 @@ SAT decision, a witness is checkable \emph{without any solver}: the script
 \texttt{h\_threshold\_witness.py} (and \texttt{--verify}) recomputes
 $\operatorname{Im}_f(Y)$ for every $Y$ with $\lvert Y\rvert\geq m$ and confirms
 it equals $X$. So the upper-bound halves of
-Proposition~\ref{prop:computed-H} no longer rest on trusting a solver
+Proposition~\ref{prop:computed-H} do not rest on trusting a solver
 (Table~\ref{tab:certificates}). The
 matching lower-bound halves ($H(n)>m-1$) are certified as well:
-
 \texttt{h\_threshold\_drat.py} emits DRAT proofs (CaDiCaL) verified by
 \texttt{drat-trim}~\cite{DRATtrim}, which also writes LRAT proofs, for
 $n=4,\dots,8$ (manifest in \path{verification/proofs/MANIFEST.md}). For $n\in\{4,5,6,8\}$
@@ -1309,7 +1307,7 @@ python verification/h_threshold_drat.py --n 7 --m 3 --fix-empty \
 For both, \texttt{drat-trim} should report \texttt{VERIFIED}; the CNF, DRAT
 and LRAT files are written to \path{verification/proofs/} as \texttt{H\_n8\_m3.*} and
 \texttt{H\_n7\_m3\_sym.*}.
-For instance the $n=5$ witness at $m=3$ is the
+For instance, the $n=5$ witness at $m=3$ is the
 vector
 \[
   f=(0,3,1,3,4,2,3,4,2,1,2,3,4,1,0,0,\dots,0)
@@ -1438,7 +1436,7 @@ For $\lvert X\rvert=2^k$:
 For every $C$, all large $k$, and every $f$, some $\lvert Y\rvert=k$ has
 $\#\operatorname{Im}_f(Y)<2^k-k^C$.
 \item \textbf{Alon (personal communication~\cite{EP624}).}
-Some absolute $c>0$ and all large $k$: some $\lvert Y\rvert=k$ has
+For some absolute $c>0$ and all large $k$, some $\lvert Y\rvert=k$ has
 $\#\operatorname{Im}_f(Y)<(1-c)\,2^k$.
 This concerns only $\lvert Y\rvert=k$ at $n=2^k$, so by itself it gives
 $H(2^k)\geq k+1$, the conclusion of~\eqref{eq:alon}, with a linear deficiency;
@@ -1459,7 +1457,7 @@ If the disproof of~\cite{HHKK624} is correct, no unbounded improvement exists:
 $0\leq H(n)-\log_2 n\leq 1317$ for all large $n$, and~\eqref{eq:target} is
 false. The natural questions are then the best constant $C$ with
 $H(n)\leq\log_2 n+C$ for all large $n$ (at most $1317$ by~\cite{HHKK624};
-Chen's formalisation gives $H(2^{8k})\leq 8k+31$ along $k\geq 30$), and the
+Chen's formalization asserts $H(2^{8k})\leq 8k+31$ along $k\geq 30$), and the
 values of
 \[
   \liminf_{n\to\infty}\bigl(H(n)-\log_2 n\bigr)
@@ -1487,8 +1485,8 @@ $m=\lfloor\log_2 n\rfloor+R$, so $H(n)\geq\lfloor\log_2 n\rfloor+R+1$.
 Since $R$ is arbitrary, Lemma~\ref{lem:equivalent} yields~\eqref{eq:target}.
 
 \smallskip\noindent
-An earlier draft used $\lvert Y\rvert\leq\lfloor\log_2 n\rfloor+R$ in~\eqref{eq:badY}.
-That is \emph{insufficient}: a bad $Y_0$ with $\lvert Y_0\rvert<m$ does not prevent
+The weaker condition $\lvert Y\rvert\leq\lfloor\log_2 n\rfloor+R$
+in~\eqref{eq:badY} would be \emph{insufficient}: a bad $Y_0$ with $\lvert Y_0\rvert<m$ does not prevent
 $\operatorname{Im}_f(Y)=X$ for supersets $Y\supseteq Y_0$ with $\lvert Y\rvert=m$.
 The size in~\eqref{eq:badY} must be exactly $\lfloor\log_2 n\rfloor+R$ (or,
 equivalently, at least that value).
@@ -1511,14 +1509,14 @@ compatible with~\eqref{eq:eh} for $c<3$).
 By contrast, $H(n)\geq(1+\varepsilon)\log_2 n$ is ruled out for large $n$ by
 the upper bound in~\eqref{eq:eh}.
 
-\noindent\textbf{EH upper bound.}
+\noindent\textbf{General $n$.}
 Establishing~\eqref{eq:badY} for arbitrary fixed $R$ requires many colliding
 subsets inside a single $Y$ of size $\lfloor\log_2 n\rfloor+R$, without
 assuming $n=2^m$.
-Remark~\ref{rem:non-power} marks extension to general $n$ as open, and
-Proposition~\ref{prop:window} quantifies the precise window
-$n\geq 2^{\lceil\log_2 n\rceil}-\binom{\lceil\log_2 n\rceil}{2}+2$ in which the
-pair--fiber method even has a chance at threshold $m=\lceil\log_2 n\rceil$.
+Remark~\ref{rem:non-power} marks the extension to general $n$ as open, and
+Proposition~\ref{prop:window} gives the window
+$n\geq 2^{\lceil\log_2 n\rceil}-\binom{\lceil\log_2 n\rceil}{2}+2$, the only range in which the
+pair--fiber method can succeed at threshold $m=\lceil\log_2 n\rceil$.
 
 \subsection{Research directions (prioritized)}\label{sec:directions}
 
@@ -1547,7 +1545,7 @@ $\liminf$, $\limsup$ of $H(n)-\log_2 n$ & open & both in $[0,1317]$ if~\cite{HHK
 Entropy / compression & heuristic & fiber bound is sharp per collision \\
 Reverse-engineer~\cite{ErHa68} & open & explains upper bound, not lower \\
 Published Alon $(1-c)2^k$ & verify literature & \S\ref{sec:status-cited}; \cite{EP624} \\
-Lean formalisations of the disproof & public &
+Lean formalizations of the disproof & public &
 \cite{HHKK624,Kohlmeyer624,Palomar624}; not checked by us; consistent with all
 results proved here \\
 \bottomrule
@@ -1564,18 +1562,18 @@ $n=4,\dots,8$, generated by \texttt{h\_threshold\_drat.py} and verified by
 \S\ref{sec:witnesses}.
 \item Decide $H(12),\dots,H(15)\in\{4,5\}$, i.e.\ the value of $p(4)$
 ($11\leq p(4)\leq 15$~\cite{EPaday624,chenhaoyu624}).
-\item Map all $n\leq 20$ with $H(n)>\lceil\log_2 n\rceil$ (known:
-$n\in\{4,7,8,16,17\}$, the last two from~\cite{chenhaoyu624});
+\item Map all $n\leq 20$ with $H(n)>\lceil\log_2 n\rceil$ (known so far:
+$n\in\{4,7,8,16\}$, while $H(n)=\lceil\log_2 n\rceil$ for $n\in\{9,10,11,17\}$
+by~\cite{EPaday624,chenhaoyu624});
 test $n=63$ against Corollary~\ref{thm:window-lower} once an encoding scales.
 \item Further symmetry breaking beyond $f(\emptyset)=0$ (Lemma~\ref{lem:symmetry-empty}).
 \end{enumerate}
 
-\noindent\textbf{Formalisation priorities.}
-The remaining Lean targets are the values $H(n)$ for $4\le n\le 8$
-(\S\ref{sec:lean}). Their upper bounds need the explicit witnesses of
-\S\ref{sec:witnesses} imported into Lean, and the lower bounds for
-$n\in\{4,7,8\}$ need the UNSAT certificates; for $n\in\{5,6\}$ the lower
-bounds are already proved by counting.
+\noindent\textbf{Formalization priorities.}
+The remaining Lean targets are the lower bounds $H(7)>3$ and $H(8)>3$
+(\S\ref{sec:lean}), which need the UNSAT certificates of
+\S\ref{sec:witnesses} imported into Lean. The values $H(n)$ for $n\leq 6$ and
+the upper bounds $H(7)\le 4$, $H(8)\le 4$ are already proved there.
 
 \noindent\textbf{Open questions from the data.}
 Is $H(n)=\lceil\log_2 n\rceil$ for infinitely many $n$? Among $n\leq 11$ this
@@ -1590,7 +1588,7 @@ thanks Noga Alon and Zach Hunter.
 
 We follow the problem statement and attributions on~\cite{EP624}.
 
-\subsection{Lean formalisation}\label{sec:lean}
+\subsection{Lean formalization}\label{sec:lean}
 
 The Lean~4 development (Lean v4.37.1 with Mathlib~\cite{Mathlib} v4.37.1) is in
 \path{lean/Qvanta/Combinatorics/ErdosHajnalThreshold/} of the repository's shared Lean library, under the
@@ -1615,7 +1613,7 @@ Their upper bounds are the witnesses of \S\ref{sec:witnesses}, written as
 decision trees and checked in Lean by \texttt{decide +kernel} on the sets of
 exactly $m$ elements, which suffices by Remark~\ref{rem:monotone}
 (\texttt{covers\_of\_card\_eq}). The lower bounds
-for $n=5,6$ are the counting bound. For $n=4$ it
+for $n=5,6$ are the counting bound. The lower bound for $n=4$
 needs no SAT input either: on a pair $\{a,b\}$ the four subsets must take all
 four values, so $f(\emptyset)$ and the four values $f(\{i\})$ would be five
 distinct elements of a $4$-element set. The corollary \texttt{H4\_sharp}

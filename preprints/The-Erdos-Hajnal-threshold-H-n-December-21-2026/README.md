@@ -77,7 +77,7 @@ python3 -B verification/h_threshold_drat.py --n 7 --m 3 --fix-empty
 For both, `drat-trim` reports `VERIFIED` and the script exits with status 0;
 the CNF, DRAT and LRAT files are written to `verification/proofs/` as
 `H_n8_m3.*` and `H_n7_m3_sym.*` (ignored by git). The `n = 8` run takes about
-15 seconds (DRAT about 25 MB, LRAT about 69 MB). The `n = 7` run certifies the
+15 seconds (DRAT about 24–25 MB depending on the CaDiCaL version, LRAT about 69 MB). The `n = 7` run certifies the
 symmetry-reduced instance `f(∅) = 0`, which implies the full bound by the
 symmetry lemma of the paper; it takes about 5 minutes in total (DRAT about
 260 MB, LRAT about 890 MB, so allow about 1.2 GB of free disk). The

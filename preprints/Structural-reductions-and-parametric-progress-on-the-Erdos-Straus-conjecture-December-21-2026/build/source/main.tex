@@ -41,46 +41,39 @@
 \begin{abstract}
 The Erd\H{o}s--Straus conjecture (1948) asserts that every integer \(n\ge 2\)
 admits a three-term Egyptian-fraction expansion \(4/n = 1/x + 1/y + 1/z\).
-Although exhaustive computation has verified all \(n\le 10^{18}\)
-\cite{mihnea2025}, a complete proof remains open.
+Although an exhaustive computation reports that all \(n\le 10^{18}\) satisfy
+it~\cite{mihnea2025}, a complete proof remains open.
 We approach it from two sides.
 First, elementary proofs show that any counterexample would be a prime, which
 cuts the search down to primes (\Cref{thm:prime-disproof,cor:search}).
-
 Second, we assemble and extend the classical parametric toolkit: infinite
 families for even \(n\), for \(n\equiv 2\pmod 3\), for \(n\equiv 3\pmod 4\)
 (Yamamoto), and for \(n\equiv 5\pmod 8\); piecewise Salez--Mordell templates
 for \(n=120t-23\) and \(n=56t+33\); and Chinese-remainder lemmas that
 propagate these identities to overlapping residue classes.
-Targeted \((L,M)\) search turns up six further families
+Targeted \((L,M)\) search finds six further families
 (\(n=72t+17\), \(120t+41\), \(24t+17\), \(168t+97\), \(168t+145\), \(56t+17\)),
-while bounded searches found no uniform template for \(n\equiv 9\pmod{20}\),
+while bounded searches find no uniform template for \(n\equiv 9\pmod{20}\),
 for several mod-\(80\), mod-\(120\) and mod-\(168\) sub-progressions with
 square offset, or for Mordell's six classes.
 We give a short self-contained proof (\Cref{thm:mordell-nogo}) that the
 standard \((L,M)\) template shapes, with \(L,M\) eventually positive, cannot
-cover \(n=840t+r\) for any of Mordell's six exceptional residues; this is an
-elementary special case of a classical theorem of Schinzel on polynomial
-identities in quadratic residue classes. The elementary families leave
-exactly \(n\equiv 1\pmod{24}\), the congruence every exceptional class
-satisfies, and each family that enters it sits in a quadratic non-residue
-class modulo \(5\) or \(7\) (\Cref{rem:mod24}).
-
-Every parametric identity above---including six newly formalized infinite
-families---the prime and search reductions, the dispatch of
-\Cref{thm:crt-ext}, and the no-go theorem \Cref{thm:mordell-nogo} are
-machine-checked in Lean~4 (no \texttt{sorry}).
-Companion Python scripts document discovery.
-We situate this work against Mordell's modular reduction, Vaughan's density
-bound, and published large-scale verification, and identify the six residue
-classes modulo~\(840\) as the outstanding analytic target.
-On Bloom's Erd\H{o}s Problems site the distinct-denominator form is
-problem~\#242. The results here are partial results toward the classical (not
-necessarily distinct) form of the conjecture underlying \#242; problem \#242
-itself asks, for every \(n>2\), for distinct denominators \(x<y<z\). Akaka's 2026 preprint gives a
-cubic lower bound for one restricted class of solutions at almost all primes;
-the six classes, and the conjecture for every \(n\ge 2\), remain open.
-
+cover \(n=840t+r\) for any of Mordell's six exceptional residues, an
+elementary special case of a classical theorem of Schinzel. The elementary
+families leave exactly \(n\equiv 1\pmod{24}\), the congruence every
+exceptional class satisfies, and each family that enters it lies in a
+quadratic non-residue class modulo \(5\) or \(7\) (\Cref{rem:mod24}).
+Every parametric identity above (the six new families among them) is
+machine-checked in Lean~4 with no \texttt{sorry}, together with the prime
+reduction, the second half of the search reduction, the dispatch of
+\Cref{thm:crt-ext}, and the no-go theorem \Cref{thm:mordell-nogo}; companion Python scripts record how the families were found.
+The results concern the classical form of the conjecture, in which
+denominators may repeat; problem~\#242 on Bloom's Erd\H{o}s Problems site asks,
+for every \(n>2\), for distinct denominators \(x<y<z\).
+Akaka's unrefereed 2026 preprint claims a cubic lower bound for one
+restricted class of solutions at almost all primes. The six residue classes
+modulo~\(840\), the outstanding target, and the conjecture for every
+\(n\ge 2\) remain open.
 \end{abstract}
 \tableofcontents
 \section{Introduction}\label{sec:intro}
@@ -132,7 +125,7 @@ The bound \(n>2\) is needed because distinct denominators give at most
 below allow repeats, and the case \(n=2\) holds there
 (\(4/2=1/1+1/2+1/2\)).
 Still, no proof covers all~\(n\) and no counterexample is known.
-Literature checks on 2026-10-23 and 2026-12-21 found no accepted complete
+Literature checks on October 23, 2026, and December 21, 2026, found no accepted complete
 proof. Mballa~\cite{mballa2025,mballa2026} and Bello-Hern\'andez, Benito
 and Fern\'andez~\cite{bellohernandez2026} give further partial
 constructions and parametrizations, not a cover of Mordell's six classes.
@@ -144,7 +137,7 @@ six classes.
 \paragraph{Erd\H{o}s problem \#242.}
 On Thomas Bloom's Erd\H{o}s Problems site~\cite{EPsite} the
 distinct-denominator form of~\eqref{eq:intro} is problem \#242~\cite{EP242}
-(page last edited 7 May 2026; accessed 21 December 2026). The page records the
+(page last edited May 7, 2026; accessed December 21, 2026). The page records the
 verification through \(10^{18}\), Mordell's six classes modulo \(840\),
 Terzi's refinement, Vaughan's exceptional-set bound, the equivalent
 congruence formulation for primes in Theorem~1 of Bloom and
@@ -158,14 +151,14 @@ distinct) form of the conjecture underlying \#242, checked in Lean~4 with no
 example the witness \((u,t,t)\) for \(n\equiv 3\pmod 4\), or
 \((43,258,258)\) for \(n=129\)), whereas \#242 asks for distinct
 denominators \(x<y<z\); we do not claim that the two forms are equivalent.
-On the problem's forum thread, Bloom (29 January 2026) wrote that a genuine
-formalisation of the known congruence-class cases would be
+On the problem's forum thread, Bloom (January 29, 2026) wrote that a genuine
+formalization of the known congruence-class cases would be
 valuable~\cite{EP242forum}; that remark motivates the Lean development here.
 An earlier Lean project announced in the same thread claimed every
 \(n\equiv 529\pmod{840}\); as Alexeev and Bloom pointed out there, it checks
 the conjecture for finitely many~\(n\) and appeals to ``periodicity'', which
 the problem does not have (the repository linked there no longer resolved
-on 21 December 2026). The Lean results of this paper are universally
+on December 21, 2026). The Lean results of this paper are universally
 quantified statements, namely polynomial identities valid for every value
 of the parameter and the prime reduction, not finite checks.
 A counterexample to the classical form would be
@@ -175,8 +168,8 @@ outside the certificate.
 
 
 \paragraph{A counting claim, and what is proved here.}
-On 27 October 2026 the proof-claim entry on~\cite{EP242} pointed to Akaka's
-working preprint v0.7~\cite{akaka2026} (14 September 2026,
+On October 27, 2026, the proof-claim entry on~\cite{EP242} pointed to Akaka's
+working preprint v0.7~\cite{akaka2026} (September 14, 2026,
 \url{https://doi.org/10.5281/zenodo.22754703}). For a prime \(p\), write
 \(R_{\mathrm{II}}(p)\) for the number of solutions \(1\le x<y<z\) of
 \(4/p=1/x+1/y+1/z\) with \(p\mid y\), \(p\mid z\) and \(p\nmid x\). Theorem~1
@@ -186,11 +179,11 @@ no numerical values, such that
 \#\{p\le N: p\text{ prime},\ R_{\mathrm{II}}(p)<c(\log p)^3\}
 \le \frac{CN}{(\log N)^4}
 \]
-for every integer \(N\ge N_0\). The same abstract calls this a multiplicity
+for every integer \(N\ge N_0\). The preprint's abstract calls this a multiplicity
 bound for that restricted class, and states that the universal conjecture
 stays open. The preprint states that machine assistance was used in the exploration,
-the drafting, and the formalization, and that the text awaits an independent
-specialist review. Version v0.8~\cite{akaka2026v08} (22 September 2026)
+the writing, and the formalization, and that the text awaits an independent
+specialist review. Version v0.8~\cite{akaka2026v08} (September 22, 2026)
 extends the theorem to numerators \(4\le m\le(\log X)^3\), one prime block
 \((X,2X]\) at a time, and keeps the same disclaimer. A related preprint of
 Jiang~\cite{jiang2026} on counts of Type~I and Type~II solutions has been
@@ -232,7 +225,7 @@ The theorems of this paper are the prime reduction
 (\Cref{thm:mordell-nogo}), an elementary instance of Schinzel's theorem.
 The identities and the prime reduction
 (\Cref{lem:lift,lem:prime-factor,prop:n1,thm:prime-disproof}) are
-machine-checked in Lean~4 with no \texttt{sorry}, as are both halves of
+machine-checked in Lean~4 with no \texttt{sorry}, as are the second half of
 \Cref{cor:search}, the case analysis in \Cref{thm:crt-ext}, and the no-go
 results \Cref{thm:mordell-nogo,rem:nogo-other}. Akaka's cubic count,
 Vaughan's exceptional-set bound, and the six residue classes modulo \(840\)
@@ -269,12 +262,9 @@ in Lean, plus piecewise templates found by search.
           \(5\) or \(7\) (\Cref{rem:mod24}).
           
     \item \textbf{Formal verification (\Cref{sec:formal}).}
-          Every parametric identity in item~(2) and the prime reduction
-          (\Cref{lem:lift,lem:prime-factor,prop:n1,thm:prime-disproof}) are
-          encoded in a sorry-free Lean~4 development, together with
-          \Cref{cor:search}, the case analysis in \Cref{thm:crt-ext}, and
-          \Cref{thm:mordell-nogo,rem:nogo-other}; the search
-          outcomes are computations in Python.
+          \Cref{sec:formal} pairs each Lean-checked result listed above
+          with its Lean declaration; the search outcomes are computations
+          in Python.
           \Cref{tab:verification} separates what is proved here
           from classical literature and external computation.
 \end{enumerate}
@@ -319,10 +309,10 @@ written \(\ES(n)\), if there exist positive integers \(x,y,z\) with
 
 \section{Structural reduction theorems}\label{sec:structural}
 
-These results are elementary, but they bind any disproof. The proofs follow;
+These results are elementary, but any disproof must respect them. The proofs follow;
 \Cref{sec:formal} lists the Lean counterparts of
-\Cref{lem:lift,lem:prime-factor,prop:n1,thm:prime-disproof} and of both
-halves of \Cref{cor:search}.
+\Cref{lem:lift,lem:prime-factor,prop:n1,thm:prime-disproof} and of the
+second half of \Cref{cor:search}.
 
 \begin{lemma}[Lifting]\label{lem:lift}
 If \(\ES(n)\) and \(m\ge 1\), then \(\ES(mn)\).
@@ -429,7 +419,7 @@ force a smaller one.
   Mordell: solvable except for six classes modulo \(840\)~\cite{mordell1969}.\\
   All six residues satisfy \(r\equiv 1\pmod{24}\)
   (\mbox{\Cref{rem:mod24}}).
-  Every \(n\le 10^{18}\) has been checked~\cite{mihnea2025}.};
+  A computation reports a check of every \(n\le 10^{18}\)~\cite{mihnea2025}.};
 \node[box, below=of mordell, thick] (left) {%
   What remains is a prime \(p>10^{18}\) in one of the classes
   \(1\), \(121\), \(169\), \(289\), \(361\), \(529\) modulo \(840\).
@@ -516,9 +506,9 @@ Earlier computations reached \(106128\) (Obl\'ath~\cite{oblath1950}),
 (Jollensten~\cite{jollensten1976}) and \(10^{10}\)
 (Kotsireas~\cite{kotsireas1999}); Table~1 of
 Elsholtz--Tao~\cite{elsholtztao2013} lists these and other checks.
-Salez~\cite{salez2014} verified all \(n\le 10^{17}\) by composing modular
+Salez~\cite{salez2014} reports verifying all \(n\le 10^{17}\) by composing modular
 filters. Mihnea and Dumitru~\cite{mihnea2025,mihneacode} extended the chain
-(adding modulus~\(29\)) and completed verification for all \(n\le 10^{18}\).
+(adding modulus~\(29\)) and report a complete verification for all \(n\le 10^{18}\).
 By \Cref{cor:search}, any counterexample requires a prime \(p>10^{18}\).
 
 \paragraph{Vaughan's density bound.}
@@ -529,7 +519,7 @@ some \(c>0\); \Cref{conj:es} asserts \(E(N)=0\). Li~Delang~\cite{li1981}
 later obtained, with Selberg's upper-bound sieve, the weaker bound
 \(E(N)\le c(k)\,N/(\log N)^k\) for every fixed \(k>0\).
 Vaughan's exponent \(2/3\) has recently been claimed to be improved to
-\(3/4\) by Trybushnyi~\cite{trybushnyi2026}, whose results are formalized in
+\(3/4\) by Trybushnyi~\cite{trybushnyi2026}, who reports a formalization in
 Lean~\cite{trybushnyilean}, and to \(5/7\) by Dahan~\cite{dahan2026}; these
 are unrefereed. Both concern the not-necessarily-distinct equation and bound
 the size of the exceptional set; neither addresses Mordell's six classes.
@@ -543,14 +533,14 @@ mean of \(f(p)\) over primes \(p\le N\) lies between constant multiples of
 pointwise.
 
 \paragraph{Poisson heuristic (not a theorem).}
-Modelling \(f(p)\) as Poisson with intensity \(\asymp \log^3 p\) suggests
+Modeling \(f(p)\) as Poisson with intensity \(\asymp \log^3 p\) suggests
 only finitely many ``unsolvable'' primes; dependence among events prevents a
 rigorous conclusion.
 
 \section{Parametric three-term representations}\label{sec:parametric-results}
 
 The identities below are the ones used in the rest of the paper.
-Each parametric identity is checked in Lean~4 (\Cref{sec:formal}); the
+Each parametric family stated as a theorem is checked in Lean~4 (\Cref{sec:formal}); the
 proofs are elementary substitutions into~\eqref{eq:symmetric}. The case
 analysis in \Cref{thm:crt-ext} and the results of the form ``no template
 exists'' (\Cref{thm:mordell-nogo,rem:nogo-other}) are checked in Lean as well.
@@ -661,7 +651,7 @@ them numerically.
 \(56t+17\)  & \(7t+3\)   & \(16t+5\)  & \((2,1,2)\) & \(17,73,129\) \\
 \bottomrule
 \end{tabular}
-\caption{\((L,M)\) template families, Python-verified and now formalized in Lean~4
+\caption{\((L,M)\) template families, verified in Python and formalized in Lean~4
 (\Cref{thm:new-six}).}
 \label{tab:lm-candidates}
 \end{table}
@@ -994,26 +984,23 @@ None of the four items is a proof of \Cref{conj:es}.
 
 \begin{enumerate}[leftmargin=*]
     \item \textbf{Computational barrier (external).}
-          All \(n\le 10^{18}\) satisfy the conjecture~\cite{mihnea2025,mihneacode}.
+          All \(n\le 10^{18}\) are reported to satisfy the conjecture~\cite{mihnea2025,mihneacode}.
           By \Cref{thm:prime-disproof,cor:search}, any counterexample is a
           prime \(p>10^{18}\).
     \item \textbf{Modular barrier (classical and structural).}
           The elementary families, with lifting from \(\ES(3)\), cover all
-          residue classes except \(n\equiv 1\pmod{24}\);
-          
+          residue classes except \(n\equiv 1\pmod{24}\).
           Mordell~\cite{mordell1969} showed that only six classes modulo~\(840\)
           remain unsettled.
-          All six satisfy \(n\equiv 1\pmod{24}\) (\Cref{rem:mod24}); the
+          All six satisfy \(n\equiv 1\pmod{24}\), and the
           families that do enter this congruence are quadratic non-residues
           modulo \(5\) or \(7\) (\Cref{rem:mod24}).
-          
           \Cref{thm:mordell-nogo,rem:nogo-other} show that the standard
           \((L,M)\) template shapes, with \(L,M\) eventually positive, miss
           \(n=840t+r\) for every exceptional~\(r\). This is a special case of
           Schinzel's theorem~\cite{schinzel2000}: since each~\(r\) is a
           square coprime to~\(840\), no polynomial identity of any shape or
           degree covers these classes.
-          
     \item \textbf{Structural barrier (proved here).}
           \Cref{thm:prime-disproof} reduces any disproof to a single prime;
           \Cref{lem:lift,cor:search} show that verifying primes up to a bound
@@ -1036,7 +1023,7 @@ None of the four items is a proof of \Cref{conj:es}.
 The Erd\H{o}s--Straus conjecture remains open, but the combination of
 structural reductions, classical parametric constructions, and exhaustive
 computation sharply constrains any counterexample (\Cref{sec:barriers}).
-What we add is to make two parts of that picture explicit and checkable.
+We make two parts of that picture explicit and checkable.
 
 On the structural side, \Cref{thm:prime-disproof} and \Cref{cor:search}
 formalize the folklore observation that verification reduces to primes.
@@ -1051,9 +1038,9 @@ CRT dispatch lemmas that propagate identities across overlapping congruence
 conditions. The searched gap classes with square offset, such as
 \(n=40t+9\) inside \(n\equiv 9\pmod{20}\), have no polynomial witnesses at
 all, by Schinzel's theorem, while ad hoc solutions (such as at \(n=149\))
-still exist. Six new \((L,M)\) templates on mod-\(72\), mod-\(120\),
+still exist. We found six new \((L,M)\) templates on mod-\(72\), mod-\(120\),
 mod-\(24\), mod-\(168\), and mod-\(56\) progressions
-(\Cref{tab:lm-candidates}) were found; four of them lie inside classes
+(\Cref{tab:lm-candidates}); four of them lie inside classes
 already covered by the elementary families, while \(168t+97\) and
 \(56t+17\) give new Lean-checked witnesses for integers
 \(n\equiv 1\pmod{24}\) in classes that Mordell's classical identities
@@ -1070,9 +1057,9 @@ existence for every~\(n\). Our work does not advance those analytic bounds;
 instead it (i)~certifies structural reductions and parametric identities in
 Lean~4, and (ii)~documents systematic search on residual congruence classes
 (\Cref{sec:search-outcomes}). Item~(i) answers, in part, Bloom's remark that
-a genuine formalisation of the known congruence-class cases would be
+a genuine formalization of the known congruence-class cases would be
 valuable~\cite{EP242forum}.
-The Python-verified templates in \Cref{tab:lm-candidates}---including
+The templates in \Cref{tab:lm-candidates}---including
 \(168t+97\) and \(168t+145\) on progressions tied to Mordell's
 modulus~\(840\)---show that piecewise identities can still be found by
 targeted search on non-square classes; for fixed \((a,b,c)\) the
@@ -1102,7 +1089,7 @@ square coprime to~\(Q\).
 \subsection{Outlook}
 
 A disproof, if it exists, would be a prime \(p>10^{18}\) in one of Mordell's
-six residue classes---a sharp, falsifiable target invisible to current
+six residue classes, a precise target beyond the reach of current
 exhaustive methods. A proof would require closing those six classes (or a
 fundamentally different approach). By Schinzel's theorem no finite set of
 polynomial identities can do this: quadratic \(L(t),M(t)\), other witness
@@ -1113,15 +1100,15 @@ on \(n\) in a non-polynomial way, for example through the factorization of
 \(n\) or of related integers, or an argument that is not
 constructive at all.
 Formal verification of further piecewise families, and eventually Mordell's
-modular classification, is a natural next step for integrating this
-problem into proof-assistant libraries.
+modular classification, would be the natural next step toward bringing
+this problem into proof-assistant libraries.
 
 \section{Machine-checked formalization}\label{sec:formal}
 
 The following are encoded in a sorry-free Lean~4 project (Lean v4.37.1, Mathlib
 v4.37.1): \Cref{def:es}; the prime reduction
 \Cref{lem:lift,lem:prime-factor,prop:n1,thm:prime-disproof}; every
-parametric identity of \Cref{sec:parametric-results}
+parametric family theorem of \Cref{sec:parametric-results}
 (\Cref{thm:even-lean,thm:mod3-lean,thm:mod4-lean,thm:mod8-lean,thm:salez-lean,thm:mordell56-lean,thm:new-six});
 the wrapper lemmas of \Cref{rem:crt-dispatch}; the second half of
 \Cref{cor:search}; the case analysis of \Cref{thm:crt-ext};
@@ -1177,14 +1164,14 @@ for discovery only.
 \midrule
 \Cref{lem:lift,lem:prime-factor,prop:n1,thm:prime-disproof}
   & Paper + Lean & \textbf{This work} \\
-\Cref{cor:search}
-  & Paper & \textbf{This work} \\
+\Cref{cor:search} (Lean: second half)
+  & Paper + Lean & \textbf{This work} \\
 Parametric families of \Cref{sec:parametric-results}
   & Paper + Lean & \textbf{This work} \\
 Case analysis of \Cref{thm:crt-ext}
-  & Paper & \textbf{This work} \\
+  & Paper + Lean & \textbf{This work} \\
 \Cref{thm:mordell-nogo,rem:nogo-other}
-  & Paper & \textbf{This work} (special case of Schinzel) \\
+  & Paper + Lean & \textbf{This work} (special case of Schinzel) \\
 \(\ES(p)\) for \(p\in\{2,3,5,7,11,13\}\) & Lean & \textbf{This work} \\
 Parametric families \(72t+17\), \(120t+41\), \(24t+17\),
 \(168t+97\), \(168t+145\), \(56t+17\) (\Cref{thm:new-six,tab:lm-candidates})
@@ -1211,7 +1198,7 @@ The Lean sources are the files \path{ErdosStraus.lean},
 in \path{verification/}
 (\texttt{verify\_identities.py}, \texttt{search\_parametric.py},
 \texttt{coverage\_report.py}, \texttt{mordell\_analysis.py}; each runs in a
-few seconds with the Python standard library).
+few seconds with Python~3.9+ and its standard library).
 Commands and expected output are listed in this preprint's \path{README.md} and in \path{lean/README.md}.
 Large-scale verification to \(10^{18}\) is maintained separately~\cite{mihnea2025,mihneacode}.
 
@@ -1219,21 +1206,28 @@ Large-scale verification to \(10^{18}\) is maintained separately~\cite{mihnea202
 
 We approached the Erd\H{o}s--Straus conjecture through structural reductions
 and parametric three-term representations.
- Any counterexample would be a prime
+Any counterexample would be a prime
 (\Cref{thm:prime-disproof}), hence beyond the published exhaustive range
 \(n\le 10^{18}\)~\cite{mihnea2025}; modulo classical constructions, only
-Mordell's six residue classes modulo~\(840\) remain unsettled. We proved and
-machine-checked the prime-reduction pipeline together with infinite and
-piecewise parametric families (\Cref{sec:parametric-results}), and we
-documented systematic search on residual congruence classes, including six
-new \((L,M)\) families (\Cref{tab:lm-candidates}) and an exhaustive
+Mordell's six residue classes modulo~\(840\) remain unsettled.
+The prime reduction
+(\Cref{lem:lift,lem:prime-factor,prop:n1,thm:prime-disproof}) and every
+parametric family theorem of \Cref{sec:parametric-results} (the infinite
+families, the six newly formalized \((L,M)\) families, and the base cases
+for small primes) are sorry-free Lean~4 proofs built on
+Mathlib~\cite{Mathlib}, as are the second half of \Cref{cor:search}, the
+case analysis in \Cref{thm:crt-ext}, and the no-go results
+\Cref{thm:mordell-nogo,rem:nogo-other}.
+We also documented systematic search on residual congruence classes,
+including six new \((L,M)\) families (\Cref{tab:lm-candidates}) and an exhaustive
 \((L,M)\) classification, within \(1\le a,b,c\le 40\), on
 \(n\equiv 9\pmod{20}\) and related mod-\(80\), mod-\(120\) and mod-\(168\)
 progressions (\Cref{tab:search-negative}). Where those searches find no
 template the offset is a square, and Schinzel's theorem explains the
 outcome.
-The conjecture remains open. The real work lies in the six Mordell classes:
-either close them or find a prime counterexample among them.
+The conjecture remains open. What remains is to settle the six Mordell
+classes, either by closing them or by finding a prime counterexample in one
+of them.
 
 \paragraph{Open problems.}
 \begin{enumerate}[leftmargin=*]
@@ -1254,26 +1248,9 @@ either close them or find a prime counterexample among them.
           modulus, so by Schinzel's theorem no polynomial identity covers
           them (\Cref{rem:mod24,rem:mod20,thm:mordell-nogo}).
           
-    \item \textit{(Resolved.)} The six Python-verified templates of
-          
-          \Cref{tab:lm-candidates} are now formalized in Lean~4
-          (\Cref{thm:new-six}).
-          The outstanding target is extending machine-checked coverage to
-          every class settled by Mordell's reduction; the six exceptional
-          classes themselves admit no polynomial identity
-          (\cite{schinzel2000}; \Cref{thm:mordell-nogo}).
     \item Connect elementary parametric methods to Vaughan's density bound
           and Salez's sieve framework in a proof assistant.
 \end{enumerate}
-
-Every parametric identity in this paper (the infinite families, the six
-newly formalized \((L,M)\) families, and the base cases for small primes)
-and the prime reduction
-(\Cref{lem:lift,lem:prime-factor,prop:n1,thm:prime-disproof}) are sorry-free
-Lean~4 proofs built on Mathlib~\cite{Mathlib}, as are both halves of
-\Cref{cor:search}, the case analysis in \Cref{thm:crt-ext}, and the no-go
-results \Cref{thm:mordell-nogo,rem:nogo-other}. Discovery scripts use
-Python~3.9+ (standard library only).
 
 \bibliographystyle{plain}
 \phantomsection

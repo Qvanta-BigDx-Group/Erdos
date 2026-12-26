@@ -41,30 +41,26 @@ theorem erdosStraus_7 : ErdosStraus 7 := ⟨2, 15, 210, by omega, by omega, by o
 theorem erdosStraus_11 : ErdosStraus 11 := ⟨3, 42, 154, by omega, by omega, by omega, by norm_num⟩
 theorem erdosStraus_13 : ErdosStraus 13 := ⟨4, 20, 130, by omega, by omega, by omega, by norm_num⟩
 
-/-! ### Key structural properties that make disproof extremely unlikely
+/-! ### Summary of the structural facts used in the paper
 
 1. **Reduction to primes** (formalized in `ErdosStraus.lean`):
-   Any counterexample can be reduced to a prime counterexample
+   any counterexample yields a prime counterexample
    (`ErdosStraus.counterexample_has_prime_counterexample`).
 
-2. **Modular coverage**: For each residue class of primes modulo small numbers,
-   explicit parametric families of solutions exist. For instance:
-   - If n ≡ 0 (mod 4): 4/n = 4/(4k) = 1/k, trivially representable.
-   - If n ≡ 2 (mod 4): 4/n = 2/(n/2), and 2/m = 1/m + 1/m.
-   - If n ≡ 3 (mod 4): 4/n = 1/n + 3/n, and n+1 is divisible by 4,
-     giving 4/n = 1/((n+1)/4) + 1/(n(n+1)/4).
-   - If n ≡ 1 (mod 4): Hardest case; further subdivision by residues
-     mod 3, 5, 7, etc. covers progressively more primes.
+2. **Elementary residue classes** (three-term identities, repeats allowed):
+   - `n = 4k`: `4/n = 1/k = 1/(2k) + 1/(3k) + 1/(6k)`.
+   - `n = 2m`: `4/n = 2/m = 1/m + 1/(2m) + 1/(2m)`.
+   - `n + 1 = 4t` (`n ≡ 3 mod 4`): `4/n = 1/t + 1/(2nt) + 1/(2nt)`.
+   - `n ≡ 1 (mod 4)` is the hard case: the families of
+     `ErdosStrausParametric.lean` cover further residue classes, and Mordell's six
+     classes modulo `840` remain uncovered.
 
-3. **Density argument**: The fraction of primes not covered by known parametric
-   families decreases rapidly with the modular coverage depth.
+3. **Computation**: Mihnea and Dumitru (2025) report a check of every `n ≤ 10^18`,
+   so a counterexample would be a prime above that bound. This is cited, not
+   formalized.
 
-4. **Computational verification**: Verified for all n ≤ 10^18
-   (Mihnea & Dumitru, 2025). Any counterexample prime must exceed this bound.
+4. **If the conjecture is false, a prime counterexample exists**
+   (`ErdosStraus.disproof_requires_prime_counterexample`).
 
-5. **If the conjecture is false, a prime counterexample must exist**
-   (formalized as `ErdosStraus.disproof_requires_prime_counterexample`).
-
-**Conclusion**: A disproof appears extremely unlikely but remains a logical
-possibility since no formal proof of the full conjecture exists.
+The conjecture itself is neither proved nor disproved here.
 -/
