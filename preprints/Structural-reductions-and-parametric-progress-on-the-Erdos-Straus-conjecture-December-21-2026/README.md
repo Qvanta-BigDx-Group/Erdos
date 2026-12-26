@@ -15,6 +15,12 @@ December 21, 2026
 }
 ```
 
+## Proof surface
+
+![Erdős–Straus proof surface](../../figures/erdos-straus.png)
+
+The paper's Lean proof drawn as a surface: 52 theorems and definitions, 80 dependencies, depth 3 (Mathlib and Lean core excluded). Open [`visualization/Proof.html`](../../visualization/Proof.html) in a browser to rotate it, pick a headline result and click any declaration to see its Lean check (axioms, comparator challenge, file time) and its source; a second view adds the 255 Mathlib declarations the proofs use first. The [repository README](../../README.md#two-views-of-the-proofs) explains how the shape and colors are computed.
+
 ## Verification
 
 The four scripts in `verification/` require Python 3.9 or later and use only

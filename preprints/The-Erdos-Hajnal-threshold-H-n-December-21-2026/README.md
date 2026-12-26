@@ -15,6 +15,12 @@ December 21, 2026
 }
 ```
 
+## Proof surface
+
+![Erdős–Hajnal threshold proof surface](../../figures/erdos-hajnal.png)
+
+The paper's Lean proof drawn as a surface: 67 theorems and definitions, 166 dependencies, depth 6 (Mathlib and Lean core excluded). Open [`visualization/Proof.html`](../../visualization/Proof.html) in a browser to rotate it, pick a headline result and click any declaration to see its Lean check (axioms, comparator challenge, file time) and its source; a second view adds the 380 Mathlib declarations the proofs use first. The [repository README](../../README.md#two-views-of-the-proofs) explains how the shape and colors are computed.
+
 ## Verification
 
 The scripts in `verification/` require Python 3.9 or later. The SAT-based

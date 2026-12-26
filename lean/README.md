@@ -5,6 +5,7 @@ They are organized in a single library, `Qvanta`, with one directory per paper.
 
 See the [Comparator README](ComparatorChallenges/README.md) for more information about how to verify the results.
 The [formalization catalogue](formalization.yaml) lists the catalogued statements, and [`docs/`](docs/) describes the scope of the formalization for each paper.
+[`visualization/Proof.html`](../visualization/Proof.html) draws each paper's declarations and dependencies as a surface, with the axioms and comparator challenge of each declaration; see [Two views of the proofs](../README.md#two-views-of-the-proofs).
 
 ## Contents
 
