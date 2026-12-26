@@ -1,1 +1,1 @@
-python-sat>=1.8.dev6
+python-sat>=1.9.dev27
