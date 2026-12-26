@@ -224,13 +224,34 @@ $\lvert S_1\rvert\geq H(n)$; Gy\'arf\'as~\cite[\S3.2]{Gyarfas13} gives the
 same definition on proper subsets. The site~\cite{EP624}, Formal
 Conjectures~\cite{FormalConjectures} and Definition~\ref{def:H} drop the
 condition $f(A)\notin A$. Write $H_{\mathrm{EH}}$ for the original threshold.
-By~\cite[Lemma~2.1]{HHKK624}, $H(n)\leq H_{\mathrm{EH}}(n)\leq H(n)+1$, so the
+By Lemma~\ref{lem:eh-convention} (also~\cite[Lemma~2.1]{HHKK624}),
+$H(n)\leq H_{\mathrm{EH}}(n)\leq H(n)+1$, so the
 two versions differ by at most $1$ and~\eqref{eq:target} has the same truth
 value for both.\footnote{Gy\'arf\'as~\cite[Problem~7]{Gyarfas13}, citing~\cite{Er99},
 asks to show $H_{\mathrm{EH}}(2^k)>k+1$. The values $H_{\mathrm{EH}}(4)=3$ and
 $H_{\mathrm{EH}}(8)=4$ reported by chenhaoyu~\cite{chenhaoyu624} show that
 this fails for $k=2,3$.}
 \end{remark}
+
+\begin{lemma}\label{lem:eh-convention}
+For every $n\geq 1$, $H(n)\leq H_{\mathrm{EH}}(n)\leq H(n)+1$.
+\end{lemma}
+
+\begin{proof}
+Let $\lvert X\rvert=n$. For the first inequality, take a set mapping $f$
+(defined on the proper subsets $A\subsetneq X$, with $f(A)\notin A$) whose
+threshold is $H_{\mathrm{EH}}(n)$, and extend it to $\mathcal P(X)$ by any value
+$f(X)\in X$. For $\lvert Y\rvert\geq H_{\mathrm{EH}}(n)$,
+$\operatorname{Im}_f(Y)\supseteq F(Y)=X$.
+
+For the second, let $g:\mathcal P(X)\to X$ attain $m=H(n)$. For a proper
+subset $A$ put $f(A)=g(A)$ if $g(A)\notin A$, and otherwise let $f(A)$ be any
+element of $X\setminus A$. Let $\lvert Y\rvert\geq m+1$ and $x\in X$. The
+set $Y'=Y\setminus\{x\}$ has $\lvert Y'\rvert\geq m$, so $g(A)=x$ for some
+$A\subseteq Y'$. Then $x\notin A$, so $A\neq X$ and $f(A)=g(A)=x$; hence
+$x\in F(Y)$. Thus $F(Y)=X$ whenever $\lvert Y\rvert\geq m+1$, and
+$H_{\mathrm{EH}}(n)\leq H(n)+1$.
+\end{proof}
 
 \begin{remark}[Consistency with~\cite{EP624}]\label{rem:ep624-consistency}
 The Erd\H{o}s Problems site~\cite{EP624} states the same target
