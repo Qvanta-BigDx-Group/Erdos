@@ -9,10 +9,12 @@ Certificates:
 Status: `H1`–`H6` are proved. `H4`–`H6` use the witnesses from
 `verification/witnesses/`, checked by `decide` (`decide +kernel` for `H6`, whose table is
 too deep for the elaborator); `H4`'s lower bound is a pigeonhole argument instead of the
-UNSAT certificate. `H7` and `H8` remain `sorry`
-placeholders: their upper bounds need the explicit witnesses of
-`preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/witnesses/` and the lower bounds of `H7`,
-`H8` need imported UNSAT certificates. No other file depends on them.
+UNSAT certificate. `H7_upper` ($H(7) \le 4$) is proved the same way, by
+`decide +kernel`. `H7_lower` and `H8` remain `sorry` placeholders: the lower bounds
+$H(7) > 3$ and $H(8) > 3$ are certified outside Lean by DRAT proofs (see
+`preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/proofs/MANIFEST.md`),
+and the upper bound $H(8) \le 4$ by the witness `verification/witnesses/H_n8_m4.json`.
+Only the corollary `H7_H8_sharp` depends on them.
 -/
 import Qvanta.Combinatorics.ErdosHajnalThreshold.Threshold
 
@@ -130,7 +132,37 @@ theorem H6 : isThreshold 6 3 := ⟨H6_upper, Or.inr H6_lower⟩
 
 
 
-theorem H7 : isThreshold 7 4 := by sorry
+/-- The witness for `H(7) ≤ 4`, from
+`preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026/verification/witnesses/H_n7_m4.json`.
+Sets not listed map to `0`. -/
+def f7 (A : Finset (Fin 7)) : Fin 7 :=
+  if A = {0} then 5 else if A = {1} then 1 else if A = {2} then 5 else if A = {3} then 3 else
+  if A = {4} then 4 else if A = {5} then 5 else if A = {6} then 6 else
+  if A = {0, 1} then 2 else if A = {0, 2} then 2 else if A = {0, 3} then 2 else
+  if A = {0, 4} then 2 else if A = {1, 2} then 2 else if A = {1, 3} then 1 else
+  if A = {1, 4} then 3 else if A = {2, 3} then 4 else if A = {2, 4} then 1 else
+  if A = {2, 5} then 6 else if A = {2, 6} then 3 else if A = {3, 4} then 2 else
+  if A = {3, 5} then 1 else if A = {0, 1, 5} then 6 else if A = {0, 2, 3} then 6 else
+  if A = {0, 2, 5} then 4 else if A = {0, 5, 6} then 3 else if A = {1, 3, 4} then 6 else
+  if A = {1, 3, 6} then 4 else if A = {0, 1, 2, 4} then 6 else if A = {0, 1, 2, 5} then 3 else
+  if A = {0, 1, 2, 6} then 4 else if A = {0, 1, 3, 5} then 4 else
+  if A = {0, 1, 5, 6} then 4 else if A = {0, 2, 3, 6} then 1 else
+  if A = {0, 2, 4, 5} then 3 else if A = {0, 2, 5, 6} then 1 else
+  if A = {0, 3, 4, 5} then 6 else if A = {0, 3, 4, 6} then 1 else
+  if A = {0, 3, 5, 6} then 4 else if A = {0, 4, 5, 6} then 1 else
+  if A = {1, 2, 5, 6} then 4 else if A = {1, 3, 4, 6} then 5 else
+  if A = {1, 3, 5, 6} then 2 else if A = {1, 4, 5, 6} then 2 else
+  if A = {2, 3, 5, 6} then 2 else if A = {2, 4, 5, 6} then 2 else 0
+
+theorem H7_upper : atMostThreshold 7 4 :=
+  ⟨f7, by unfold coversAtThreshold subsetImage f7; decide +kernel⟩
+
+/-- `H(7) > 3`. Certified outside Lean: UNSAT of the symmetry-reduced instance
+`H_n7_m3_sym.cnf` (DRAT proof checked by `drat-trim`, see `verification/proofs/MANIFEST.md`)
+together with the paper's symmetry lemma. -/
+theorem H7_lower : belowThreshold 7 3 := by sorry
+
+theorem H7 : isThreshold 7 4 := ⟨H7_upper, Or.inr H7_lower⟩
 
 theorem H8 : isThreshold 8 4 := by sorry
 

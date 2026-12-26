@@ -1677,8 +1677,11 @@ needs no SAT input either: on a pair $\{a,b\}$ the four subsets must take all
 four values, so $f(\emptyset)$ and the four values $f(\{i\})$ would be five
 distinct elements of a $4$-element set. The corollary \texttt{H4\_sharp}
 ($H(4)=3>\lceil\log_2 4\rceil$) is therefore sorry-free as well.
-The remaining unproved placeholders are \texttt{H7} and \texttt{H8}
-(the statements $H(7)=H(8)=4$), each closed by \texttt{sorry};
+The upper bound \texttt{H7\_upper} ($H(7)\le 4$) is proved the same way,
+by \texttt{decide +kernel} on the witness of \S\ref{sec:witnesses}.
+The remaining unproved placeholders are \texttt{H7\_lower} ($H(7)>3$, certified
+by the DRAT proof of the symmetry-reduced instance) and \texttt{H8}
+($H(8)=4$), each closed by \texttt{sorry};
 the corollary \texttt{H7\_H8\_sharp} depends on them. No result that this paper describes as
 machine-checked uses these placeholders.
 
@@ -1720,6 +1723,7 @@ $H(1)=0$, $H(2)=1$, $H(3)=2$ &
 \texttt{H1}, \texttt{H2}, \texttt{H3} (\texttt{SmallCases.lean}) \\
 $H(4)=3$, $H(5)=3$, $H(6)=3$ &
 \texttt{H4}, \texttt{H4\_sharp}, \texttt{H5}, \texttt{H6} (\texttt{SmallCases.lean}) \\
+$H(7)\le 4$ & \texttt{H7\_upper} (\texttt{SmallCases.lean}) \\
 \bottomrule
 \end{tabular}
 \end{table}
