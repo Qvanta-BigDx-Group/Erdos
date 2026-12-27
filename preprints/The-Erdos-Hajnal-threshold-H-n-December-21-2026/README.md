@@ -80,6 +80,10 @@ python3 -B verification/h_threshold_drat.py --n 8 --m 3
 python3 -B verification/h_threshold_drat.py --n 7 --m 3 --fix-empty
 ```
 
+The script uses the copies of CaDiCaL and `drat-trim` on `PATH` or in
+`verification/tools/`. The paper's `--cadical PATH/cadical` and
+`--drat-trim PATH/drat-trim` options choose between those copies.
+
 For both, `drat-trim` reports `VERIFIED` and the script exits with status 0;
 the CNF, DRAT and LRAT files are written to `verification/proofs/` as
 `H_n8_m3.*` and `H_n7_m3_sym.*` (ignored by git). The `n = 8` run takes about

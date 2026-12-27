@@ -41,11 +41,13 @@ Shipped here: the CNFs for all five instances and the DRAT/LRAT proofs for
 `.gitignore`); recreate and verify them with:
 
 ```bash
-git clone https://github.com/arminbiere/cadical && (cd cadical && ./configure && make)
-git clone https://github.com/marijnheule/drat-trim && cc -O2 -o drat-trim/drat-trim drat-trim/drat-trim.c
-cd ..   # back to verification/
-python h_threshold_drat.py --n 8 --m 3 --cadical ./cadical/build/cadical --drat-trim ./drat-trim/drat-trim              # n=8 (unconditional)
-python h_threshold_drat.py --n 7 --m 3 --fix-empty --cadical ./cadical/build/cadical --drat-trim ./drat-trim/drat-trim  # n=7 (symmetry-reduced)
+# from verification/; the script looks for the tools on PATH and in tools/
+git clone https://github.com/arminbiere/cadical tools/cadical
+(cd tools/cadical && ./configure && make)   # on macOS: CXX=clang++ ./configure
+git clone https://github.com/marijnheule/drat-trim tools/drat-trim
+cc -O2 -o tools/drat-trim/drat-trim tools/drat-trim/drat-trim.c
+python h_threshold_drat.py --n 8 --m 3              # n=8 (unconditional)
+python h_threshold_drat.py --n 7 --m 3 --fix-empty  # n=7 (symmetry-reduced)
 # n=4,5,6 (shipped), one at a time without --fix-empty, e.g.:
-python h_threshold_drat.py --n 4 --m 2 --cadical ./cadical/build/cadical --drat-trim ./drat-trim/drat-trim
+python h_threshold_drat.py --n 4 --m 2
 ```

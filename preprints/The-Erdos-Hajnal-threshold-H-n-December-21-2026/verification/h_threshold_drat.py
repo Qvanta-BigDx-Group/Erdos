@@ -26,7 +26,11 @@ Usage:
     python h_threshold_drat.py                 # default targets n=4..8
     python h_threshold_drat.py --n 7 --m 3
     python h_threshold_drat.py --fix-empty
-    python h_threshold_drat.py --drat-trim /path/to/drat-trim
+    python h_threshold_drat.py --drat-trim tools/drat-trim/drat-trim
+
+CaDiCaL and `drat-trim` are taken from PATH or from `tools/` next to this script
+(see the README for the build commands).  `--cadical` and `--drat-trim` only
+choose between those copies; no other program is run.
 """
 from __future__ import annotations
 
@@ -137,15 +141,17 @@ def emit_drat_cadical(n: int, m: int, *, fix_empty: bool, cadical: str):
 
 
 def _find_tool(explicit: str | None, name: str, cands: tuple[str, ...]) -> str | None:
-    if explicit:
-        return explicit if os.path.exists(explicit) else None
+    """Find a tool on PATH or in `tools/`. An explicit path must name one of those copies."""
     found = shutil.which(name)
-    if found:
-        return found
-    for cand in cands:
-        if os.path.exists(cand):
-            return cand
-    return None
+    known = [os.path.abspath(c) for c in (*([found] if found else []), *cands) if os.path.exists(c)]
+    if not explicit:
+        return known[0] if known else None
+    wanted = os.path.normpath(os.path.join(os.getcwd(), explicit))
+    for tool in known:
+        if tool == wanted:
+            return tool
+    raise SystemExit(f"Error: {explicit} is not a known copy of {name}. Put {name} on PATH, "
+                     f"or build it at {os.path.abspath(cands[0])}.")
 
 
 def find_drat_trim(explicit: str | None) -> str | None:
@@ -178,10 +184,10 @@ def main() -> None:
                     help="use symmetry-reduced instance f(empty)=0 (faster, needs lemma)")
     ap.add_argument("--solver", default="glucose3", help="PySAT solver (fallback backend)")
     ap.add_argument("--cadical", default=None,
-                    help="path to CaDiCaL binary (preferred; compact proofs)")
+                    help="which CaDiCaL to use: the one on PATH or in tools/ (preferred; compact proofs)")
     ap.add_argument("--glucose", action="store_true",
                     help="force the PySAT/Glucose backend even if CaDiCaL is present")
-    ap.add_argument("--drat-trim", default=None, help="path to drat-trim binary")
+    ap.add_argument("--drat-trim", default=None, help="which drat-trim to use: the one on PATH or in tools/")
     ap.add_argument("--no-verify", action="store_true", help="skip drat-trim check")
     args = ap.parse_args()
 
