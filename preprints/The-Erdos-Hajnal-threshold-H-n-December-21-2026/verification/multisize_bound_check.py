@@ -13,6 +13,7 @@ we check on random f (all Y) the two claims:
 
 Usage:  python multisize_bound_check.py [--nmax 6] [--trials 80]
 """
+
 from __future__ import annotations
 
 import argparse

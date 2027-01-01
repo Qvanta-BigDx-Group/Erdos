@@ -19,6 +19,7 @@ Usage:
     python h_threshold_witness.py --verify   # only re-verify saved witnesses
     python h_threshold_witness.py --n 8 --m 4
 """
+
 from __future__ import annotations
 
 import argparse

@@ -32,6 +32,7 @@ CaDiCaL and `drat-trim` are taken from PATH or from `tools/` next to this script
 (see the README for the build commands).  `--cadical` and `--drat-trim` only
 choose between those copies; no other program is run.
 """
+
 from __future__ import annotations
 
 import argparse

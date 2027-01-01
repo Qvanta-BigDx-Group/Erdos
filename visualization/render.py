@@ -2,6 +2,7 @@
 
 Usage: python3 visualization/render.py chromium
 """
+
 from pathlib import Path
 import os, shutil, subprocess, sys, tempfile
 

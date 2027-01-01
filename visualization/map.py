@@ -5,7 +5,16 @@ Run from the repository root after `lake build` in lean/:
     SKIP_EXTRACT=1 python3 visualization/map.py
     PROFILE=1 python3 visualization/map.py  # also re-measure file times
 """
+
 import glob, html, json, os, re, subprocess
+
+def load_json(path):
+    with open(path) as fh:
+        return json.load(fh)
+
+def write_text(path, text):
+    with open(path, 'w') as fh:
+        fh.write(text)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LEAN = os.path.join(HERE, '..', 'lean')
@@ -46,23 +55,24 @@ def profile():
             total = sum(float(v) * (1e-3 if u == 'ms' else 1)
                         for k, v, u in re.findall(r'\n\t(.+?) ([\d.]+)(ms|s)\b', block) if k != 'import')
             times[rel[:-5].replace('/', '.')] = round(total, 1)
-    json.dump(times, open(os.path.join(HERE, 'times.json'), 'w'), indent=1, sort_keys=True)
+    with open(os.path.join(HERE, 'times.json'), 'w') as fh:
+        json.dump(times, fh, indent=1, sort_keys=True)
 
 if os.environ.get('PROFILE'):
     profile()
 if not os.environ.get('SKIP_EXTRACT'):
     run(['lake', 'env', 'lean', '../visualization/Extract.lean'], LEAN)
 
-decls = json.load(open(os.path.join(HERE, 'decls.json')))
-times = json.load(open(os.path.join(HERE, 'times.json')))
+decls = load_json(os.path.join(HERE, 'decls.json'))
+times = load_json(os.path.join(HERE, 'times.json'))
 rev = run(['git', 'rev-parse', 'HEAD'], HERE).strip()
-mrev = next(p['rev'] for p in json.load(open(os.path.join(LEAN, 'lake-manifest.json')))['packages']
+mrev = next(p['rev'] for p in load_json(os.path.join(LEAN, 'lake-manifest.json'))['packages']
             if p['name'] == 'mathlib')
 REPO = f'https://github.com/Qvanta-BigDx-Group/Erdos/blob/{rev}/lean/'
 MATH = f'https://github.com/leanprover-community/mathlib4/blob/{mrev}/'
 comparator = {}
 for f in sorted(glob.glob(os.path.join(LEAN, 'ComparatorChallenges', '*.json'))):
-    for t in json.load(open(f))['theorem_names']:
+    for t in load_json(f)['theorem_names']:
         comparator[t] = os.path.basename(f)[:-5]
 
 def url(base, x):
@@ -108,8 +118,9 @@ for label, paper, name, thesis in THEOREMS:
 info = {'theorems': theorems, 'times': times,
         'comparator': {shorts[t][n]: c for t, _, _ in PAPERS for n, c in comparator.items() if n in shorts[t]}}
 options = ''.join(f'<option>{k + 1}　{html.escape(t[0])}</option>' for k, t in enumerate(THEOREMS))
-page = open(os.path.join(HERE, 'template.html')).read()
+with open(os.path.join(HERE, 'template.html')) as fh:
+    page = fh.read()
 page = page.replace('THEOREM_OPTIONS', options).replace('INFO_DATA', json.dumps(info, ensure_ascii=False)) \
            .replace('GRAPH_DATA', json.dumps(data, ensure_ascii=False, separators=(',', ':')))
-open(os.path.join(HERE, 'Proof.html'), 'w').write(page)
+write_text(os.path.join(HERE, 'Proof.html'), page)
 print('wrote Proof.html,', len(page.encode()), 'bytes')

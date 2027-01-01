@@ -17,6 +17,7 @@ covers. It verifies:
 
 Usage:  python window_bound_check.py [--kmax 16]
 """
+
 from __future__ import annotations
 
 import argparse
