@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compile the Python sources
+        run: |
+          set -euo pipefail
+          python3 -m py_compile visualization/map.py visualization/render.py
+          find preprints -name '*.py' -print0 | xargs -0 python3 -m py_compile
+      - name: Check the Erdos-Straus scripts
+        working-directory: preprints/Structural-reductions-and-parametric-progress-on-the-Erdos-Straus-conjecture-December-21-2026
+        run: |
+          set -euo pipefail
+          env -u PYTHONOPTIMIZE python3 -B verification/verify_identities.py
+          env -u PYTHONOPTIMIZE python3 -B verification/search_parametric.py
+          env -u PYTHONOPTIMIZE python3 -B verification/coverage_report.py
+          env -u PYTHONOPTIMIZE python3 -B verification/mordell_analysis.py
+      - name: Check the H(n) scripts
+        working-directory: preprints/The-Erdos-Hajnal-threshold-H-n-December-21-2026
+        run: |
+          set -euo pipefail
+          python3 -m pip install -r verification/requirements.txt
+          env -u PYTHONOPTIMIZE python3 -B verification/window_bound_check.py --kmax 16
+          env -u PYTHONOPTIMIZE python3 -B verification/multisize_bound_check.py
+          env -u PYTHONOPTIMIZE python3 -B verification/h_threshold_witness.py --verify
+          env -u PYTHONOPTIMIZE python3 -B verification/h_threshold_verify.py --quick
