@@ -1,5 +1,9 @@
 # Readme
 
+[![Code Scan](https://github.com/Qvanta-BigDx-Group/Erdos/actions/workflows/code-scan.yml/badge.svg)](https://github.com/Qvanta-BigDx-Group/Erdos/actions/workflows/code-scan.yml)
+[![Secret Scan](https://github.com/Qvanta-BigDx-Group/Erdos/actions/workflows/secret-scan.yml/badge.svg)](https://github.com/Qvanta-BigDx-Group/Erdos/actions/workflows/secret-scan.yml)
+[![AI security scan](https://github.com/Qvanta-BigDx-Group/Erdos/actions/workflows/github-code-scanning/ai-scan/badge.svg)](https://github.com/Qvanta-BigDx-Group/Erdos/actions/workflows/github-code-scanning/ai-scan)
+
 This repository contains mathematical manuscripts and supporting proof artifacts produced by Qvanta Group on open problems from Paul Erdős's collection, as catalogued at [erdosproblems.com](https://www.erdosproblems.com/) and tracked by [Erdős Problem a Day](https://erdosproblemaday.com/).
 
 We choose problems that are open on both sites and where computation or formal proof can make real progress. Before starting on a problem, we read the literature, the problem's discussion thread and other people's attempts, so that we do not repeat settled work and can credit earlier results. We explore with computation and AI tools, and a result counts as machine-checked only when the Lean kernel accepts it with no `sorry`, or when it ships with a certificate and an independent checker.
